@@ -131,13 +131,13 @@ final class AppDataStore: ObservableObject {
         var errorDescription: String? {
             switch self {
             case .emptyName:
-                return "タグ名を入力してください。"
+                return String(localized: "タグ名を入力してください。")
             case .nameTooLong(let max):
-                return "タグ名は\(max)文字以内で入力してください。"
+                return String(localized: "タグ名は\(max)文字以内で入力してください。")
             case .duplicateName:
-                return "同じ名前のタグが既にあります。"
+                return String(localized: "同じ名前のタグが既にあります。")
             case .tagNotFound:
-                return "対象のタグが見つかりませんでした。"
+                return String(localized: "対象のタグが見つかりませんでした。")
             }
         }
     }

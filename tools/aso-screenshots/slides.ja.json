@@ -1,0 +1,75 @@
+{
+  "triptych": {
+    "slide1": {
+      "id": "01-concept-hero",
+      "title": "毎日をこのアプリで",
+      "keywords": ["日記", "予定", "習慣", "健康", "買い物", "手紙"]
+    },
+    "slide2": {
+      "id": "02-review-calendar",
+      "title": "写真と気分で\n1ヶ月をひと目で振り返り",
+      "capture": "01-review-calendar.png"
+    },
+    "slide3": {
+      "id": "03-lockscreen-and-today",
+      "title": "アプリを開かなくても\nロック画面で予定を確認",
+      "lockscreenCapture": "03-wallpaper-lockscreen.png",
+      "todayCapture": "02-today.png"
+    }
+  },
+  "singles": [
+    {
+      "id": "04-schedule-calendar",
+      "title": "色分けカレンダーで\n予定とタスクを整理",
+      "theme": "lavender",
+      "layout": "hero-with-widget",
+      "capture": "04-schedule-month.png",
+      "widget": "widget-schedule.png"
+    },
+    {
+      "id": "05-review-map",
+      "title": "行った場所を\n世界地図にピン留め",
+      "theme": "aqua",
+      "layout": "hero-large",
+      "capture": "05-review-map.png"
+    },
+    {
+      "id": "06-habits-grass",
+      "title": "習慣の継続を\n草ヒートマップで可視化",
+      "theme": "mint",
+      "layout": "hero-with-widget",
+      "capture": "06-habits.png",
+      "widget": "widget-habit.png"
+    },
+    {
+      "id": "07-diary-health",
+      "title": "歩数・睡眠のグラフも\n写真つき日記もまとめて",
+      "theme": "warm",
+      "layout": "dual-overlap",
+      "capture": "07-diary-detail.png",
+      "secondaryCapture": "07b-health.png"
+    },
+    {
+      "id": "08-shopping-list",
+      "title": "お店ごとに分けて\n買い物リストを管理",
+      "theme": "teal",
+      "layout": "hero-large",
+      "capture": "09-shopping.png"
+    },
+    {
+      "id": "09-future-letter",
+      "title": "指定した日に届く\n未来への手紙・共有レター",
+      "theme": "amber",
+      "layout": "hero-large",
+      "capture": "08-letters.png"
+    },
+    {
+      "id": "10-countdown",
+      "title": "イベントや予定日まで\n残り日数をカウントダウン",
+      "theme": "rose",
+      "layout": "hero-with-widget",
+      "capture": "10-countdown.png",
+      "widget": "widget-anniversary.png"
+    }
+  ]
+}

@@ -199,7 +199,7 @@ struct HabitEditorView: View {
 
 private struct IconCategory: Identifiable {
     let id = UUID()
-    let title: String
+    let title: LocalizedStringKey
     let symbols: [String]
 }
 

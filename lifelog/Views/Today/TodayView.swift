@@ -277,7 +277,7 @@ struct TodayView: View {
 
     private func authorizeDiaryAccessIfNeeded() async -> Bool {
         guard isDiaryTextHidden, requiresDiaryOpenAuthentication else { return true }
-        return await appLockService.authenticateForSensitiveAction(reason: "日記を開くには認証が必要です")
+        return await appLockService.authenticateForSensitiveAction(reason: String(localized: "日記を開くには認証が必要です"))
     }
 
     private func openMemoEditor() {
@@ -289,7 +289,7 @@ struct TodayView: View {
 
     private func authorizeMemoAccessIfNeeded() async -> Bool {
         guard isMemoTextHidden, requiresMemoOpenAuthentication else { return true }
-        return await appLockService.authenticateForSensitiveAction(reason: "メモを開くには認証が必要です")
+        return await appLockService.authenticateForSensitiveAction(reason: String(localized: "メモを開くには認証が必要です"))
     }
 
     private var header: some View {

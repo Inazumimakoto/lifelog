@@ -295,6 +295,9 @@ struct ContentView: View {
         .onChange(of: showInitialPermissionsSetup) { _, showing in
             if !showing { presentMainContentIfNeeded() }
         }
+        .onChange(of: monetization.hasResolvedAccess) { _, resolved in
+            if resolved { presentMainContentIfNeeded() }
+        }
     }
 
     var body: some View {
@@ -376,6 +379,7 @@ struct ContentView: View {
     }
 
     private func handlePendingLetterIfNeeded(_ letterID: UUID?) {
+        guard monetization.hasResolvedAccess else { return }
         guard canPresentMainContent, let letterID else { return }
         guard monetization.canUseLetters else {
             deepLinkManager.clearPendingLetter()
@@ -392,6 +396,7 @@ struct ContentView: View {
     }
 
     private func handlePendingSharedLetterIfNeeded(_ letterID: String?) {
+        guard monetization.hasResolvedAccess else { return }
         guard canPresentMainContent, let letterID else { return }
         guard monetization.canUseLetters else {
             deepLinkManager.clearPendingSharedLetter()
@@ -443,7 +448,9 @@ struct ContentView: View {
                 selection = 1
             case .memo:
                 if isMemoTextHidden, requiresMemoOpenAuthentication, !hasAuthorizedPendingWidgetMemo {
-                    let isAuthorized = await appLockService.authenticateForSensitiveAction(reason: "メモを開くには認証が必要です")
+                    let isAuthorized = await appLockService.authenticateForSensitiveAction(
+                        reason: String(localized: "メモを開くには認証が必要です")
+                    )
                     guard isAuthorized else {
                         deepLinkManager.clearPendingWidgetDestination()
                         return

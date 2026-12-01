@@ -1,0 +1,82 @@
+{
+  "triptych": {
+    "slide1": {
+      "id": "01-concept-hero",
+      "title": "Keseharian Anda\ndalam satu aplikasi",
+      "keywords": [
+        "Jurnal",
+        "Kalender",
+        "Kebiasaan",
+        "Kesehatan",
+        "Belanja",
+        "Surat"
+      ]
+    },
+    "slide2": {
+      "id": "02-review-calendar",
+      "title": "Kenang bulan ini lewat\nfoto dan suasana hati",
+      "capture": "01-review-calendar.png"
+    },
+    "slide3": {
+      "id": "03-lockscreen-and-today",
+      "title": "Lihat jadwal di\nLayar Terkunci",
+      "lockscreenCapture": "03-wallpaper-lockscreen.png",
+      "todayCapture": "02-today.png"
+    }
+  },
+  "singles": [
+    {
+      "id": "04-schedule-calendar",
+      "title": "Bedakan acara dan tugas\ndengan warna",
+      "theme": "lavender",
+      "layout": "hero-with-widget",
+      "capture": "04-schedule-month.png",
+      "widget": "widget-schedule.png"
+    },
+    {
+      "id": "05-review-map",
+      "title": "Tandai tempat yang\ndikunjungi di peta",
+      "theme": "aqua",
+      "layout": "hero-large",
+      "capture": "05-review-map.png"
+    },
+    {
+      "id": "06-habits-grass",
+      "title": "Lihat pola kebiasaan\ndi petak berwarna",
+      "theme": "mint",
+      "layout": "hero-with-widget",
+      "capture": "06-habits.png",
+      "widget": "widget-habit.png"
+    },
+    {
+      "id": "07-diary-health",
+      "title": "Langkah, tidur,\ndan jurnal foto",
+      "theme": "warm",
+      "layout": "dual-overlap",
+      "capture": "07-diary-detail.png",
+      "secondaryCapture": "07b-health.png"
+    },
+    {
+      "id": "08-shopping-list",
+      "title": "Daftar belanja khusus\nuntuk setiap toko",
+      "theme": "teal",
+      "layout": "hero-large",
+      "capture": "09-shopping.png"
+    },
+    {
+      "id": "09-future-letter",
+      "title": "Surat untuk diri sendiri\ndan orang terkasih kelak",
+      "theme": "amber",
+      "layout": "hero-large",
+      "capture": "08-letters.png"
+    },
+    {
+      "id": "10-countdown",
+      "title": "Hitung mundur menuju\nhari istimewa",
+      "theme": "rose",
+      "layout": "hero-with-widget",
+      "capture": "10-countdown.png",
+      "widget": "widget-anniversary.png"
+    }
+  ]
+}

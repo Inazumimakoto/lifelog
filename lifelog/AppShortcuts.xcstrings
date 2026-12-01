@@ -47,6 +47,78 @@
               "更新 ${applicationName} 的鎖定畫面日曆"
             ]
           }
+        },
+        "de": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Aktualisiere den Hintergrundkalender mit ${applicationName}",
+              "Aktualisiere den Kalender auf dem Sperrbildschirm mit ${applicationName}"
+            ]
+          }
+        },
+        "fr": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Mets à jour le calendrier du fond d’écran avec ${applicationName}",
+              "Actualise le calendrier de l’écran verrouillé avec ${applicationName}"
+            ]
+          }
+        },
+        "es": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Actualiza el calendario del fondo de pantalla con ${applicationName}",
+              "Actualiza el calendario de la pantalla de bloqueo con ${applicationName}"
+            ]
+          }
+        },
+        "pt-BR": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Atualize o calendário do papel de parede com o ${applicationName}",
+              "Atualize o calendário da tela bloqueada com o ${applicationName}"
+            ]
+          }
+        },
+        "th": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "อัปเดตปฏิทินบนภาพพื้นหลังด้วย ${applicationName}",
+              "อัปเดตปฏิทินบนหน้าจอล็อกด้วย ${applicationName}"
+            ]
+          }
+        },
+        "it": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Aggiorna il calendario dello sfondo con ${applicationName}",
+              "Aggiorna il calendario della schermata di blocco con ${applicationName}"
+            ]
+          }
+        },
+        "vi": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Cập nhật lịch trên hình nền bằng ${applicationName}",
+              "Cập nhật lịch trên màn hình khóa bằng ${applicationName}"
+            ]
+          }
+        },
+        "id": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Perbarui kalender di wallpaper dengan ${applicationName}",
+              "Perbarui kalender di Layar Terkunci dengan ${applicationName}"
+            ]
+          }
         }
       }
     }

@@ -33,6 +33,54 @@
             "state": "translated",
             "value": "繼續"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ดำเนินการต่อ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continua"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiếp tục"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lanjutkan"
+          }
         }
       }
     },
@@ -67,6 +115,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "稍後"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Später"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus tard"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más tarde"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais tarde"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไว้ภายหลัง"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Più tardi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Để sau"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nanti"
           }
         }
       }
@@ -103,6 +199,54 @@
             "state": "translated",
             "value": "全部略過"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle überspringen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout passer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omitir todo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pular tudo"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ข้ามทั้งหมด"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salta tutto"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bỏ qua tất cả"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lewati semua"
+          }
         }
       }
     },
@@ -137,6 +281,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在確認⋯"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird geprüft …"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobando…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificando…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังตรวจสอบ…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica in corso…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang kiểm tra…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memeriksa…"
           }
         }
       }
@@ -173,6 +365,54 @@
             "state": "translated",
             "value": "在 lifelify 中查看裝置上的行程"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termine vom Gerät in lifelify ansehen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir les événements de vos calendriers dans lifelify"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver en lifelify los eventos de tu dispositivo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver no lifelify os eventos do dispositivo"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ดูกิจกรรมจากปฏิทินของอุปกรณ์ใน lifelify"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visualizza in lifelify gli eventi del dispositivo"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xem các sự kiện từ lịch trên thiết bị trong lifelify"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lihat acara dari kalender perangkat di lifelify"
+          }
         }
       }
     },
@@ -207,6 +447,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "為每個行事曆選擇類別"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für jeden Kalender eine Kategorie wählen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir une catégorie pour chaque calendrier"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir una categoría para cada calendario"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolher uma categoria para cada calendário"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกหมวดหมู่ให้แต่ละปฏิทิน"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli una categoria per ogni calendario"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn danh mục cho từng lịch"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih kategori untuk setiap kalender"
           }
         }
       }
@@ -243,6 +531,54 @@
             "state": "translated",
             "value": "在首頁查看今天的行程"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heutige Termine auf der Startseite sehen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir les événements du jour dans l’onglet Accueil"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver los eventos de hoy en Inicio"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver os eventos de hoje na aba Início"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ดูกิจกรรมของวันนี้บนหน้าหลัก"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consulta gli eventi di oggi nella Home"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xem các sự kiện hôm nay ở Trang chủ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lihat acara hari ini di Beranda"
+          }
         }
       }
     },
@@ -277,6 +613,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "lifelify 會讀取裝置行事曆中的行程，並在「首頁」和「日曆」中顯示。讀取行程需要行事曆的完整取用權限。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lifelify liest Termine aus den Kalendern auf deinem Gerät und zeigt sie auf der Startseite und im Kalender an. Dafür benötigt lifelify vollen Kalenderzugriff."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lifelify lit les événements des calendriers de votre appareil pour les afficher dans les onglets Accueil et Calendrier. Leur lecture nécessite un accès complet aux calendriers."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lifelify lee los eventos de los calendarios de tu dispositivo para mostrarlos en Inicio y Calendario. Para leerlos, necesita acceso completo a tus calendarios."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O lifelify lê os eventos dos calendários do dispositivo para exibi-los nas abas Início e Calendário. Para ler os eventos, o app precisa de acesso total aos calendários."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lifelify อ่านกิจกรรมจากปฏิทินบนอุปกรณ์เพื่อแสดงในหน้าหลักและหน้าปฏิทิน แอปต้องได้รับอนุญาตให้เข้าถึงปฏิทินโดยสมบูรณ์จึงจะอ่านกิจกรรมได้"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lifelify legge gli eventi dai calendari del dispositivo e li mostra nella Home e nella vista Calendario. Per leggerli, l’app ha bisogno dell’accesso completo ai calendari."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lifelify đọc các sự kiện từ lịch trên thiết bị để hiển thị ở Trang chủ và mục Lịch. Để đọc sự kiện, ứng dụng cần quyền truy cập đầy đủ vào lịch."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lifelify membaca acara dari kalender perangkat untuk menampilkannya di Beranda dan Kalender. Untuk membaca acara, lifelify memerlukan akses penuh ke kalender."
           }
         }
       }
@@ -313,6 +697,54 @@
             "state": "translated",
             "value": "連接裝置行事曆"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalender verbinden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecter vos calendriers"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecta tus calendarios"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecte seus calendários"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เชื่อมต่อปฏิทินของคุณ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collega i tuoi calendari"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết nối lịch của bạn"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hubungkan kalender Anda"
+          }
         }
       }
     },
@@ -347,6 +779,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "步數"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schrittzahl"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre de pas"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Número de pasos"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Número de passos"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จำนวนก้าว"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numero di passi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số bước chân"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jumlah langkah"
           }
         }
       }
@@ -383,6 +863,54 @@
             "state": "translated",
             "value": "睡眠時間"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlafdauer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durée du sommeil"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiempo de sueño"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo de sono"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ระยะเวลาที่นอนหลับ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo di sonno"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thời gian ngủ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durasi tidur"
+          }
         }
       }
     },
@@ -417,6 +945,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "活動、運動和站立"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewegen, Trainieren und Stehen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bouger, M’entraîner et Me lever"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Movimiento, Ejercicio y De pie"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Movimento, Exercício e Em Pé"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การเคลื่อนไหว การออกกำลังกาย และการยืน"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Movimento, Esercizio e In piedi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di chuyển, Thể dục và Đứng"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bergerak, Latihan, dan Berdiri"
           }
         }
       }
@@ -453,6 +1029,54 @@
             "state": "translated",
             "value": "你可以選擇允許 lifelify 從「健康」讀取哪些資料。這些資料會顯示在每日記錄和圖表中。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle aus, welche Daten lifelify aus der Health-App lesen darf. Die ausgewählten Daten erscheinen in deinen Tagesübersichten und Diagrammen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez les données que lifelify peut lire dans l’app Santé. Elles apparaîtront dans vos résumés quotidiens et vos graphiques."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige qué datos puede leer lifelify de la app Salud. Los verás en tus resúmenes diarios y gráficos."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha quais dados o lifelify pode ler do app Saúde. Eles aparecerão nos seus resumos diários e gráficos."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกข้อมูลที่อนุญาตให้ lifelify อ่านจากแอปสุขภาพ ข้อมูลที่เลือกจะแสดงในสรุปรายวันและกราฟของคุณ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli quali dati lifelify può leggere dall’app Salute. Li ritroverai nei riepiloghi giornalieri e nei grafici."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn dữ liệu mà lifelify được phép đọc từ ứng dụng Sức khỏe. Bạn sẽ thấy dữ liệu này trong bản tóm tắt hằng ngày và các biểu đồ."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih data yang boleh dibaca lifelify dari app Kesehatan. Data yang dipilih akan ditampilkan dalam ringkasan harian dan grafik Anda."
+          }
         }
       }
     },
@@ -487,6 +1111,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "連接「健康」"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Health verbinden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecter l’app Santé"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecta la app Salud"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecte o app Saúde"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เชื่อมต่อกับแอปสุขภาพ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collega l’app Salute"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết nối với ứng dụng Sức khỏe"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hubungkan ke app Kesehatan"
           }
         }
       }
@@ -523,6 +1195,54 @@
             "state": "translated",
             "value": "今日天氣"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Wetter heute"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Météo du jour"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El tiempo de hoy"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previsão do tempo para hoje"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สภาพอากาศวันนี้"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il meteo di oggi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thời tiết hôm nay"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuaca hari ini"
+          }
         }
       }
     },
@@ -557,6 +1277,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "最高和最低氣溫"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tageshöchst- und -tiefsttemperatur"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Températures maximale et minimale du jour"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temperaturas máxima y mínima del día"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temperaturas máxima e mínima do dia"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อุณหภูมิสูงสุดและต่ำสุดของวัน"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temperature massime e minime del giorno"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhiệt độ cao nhất và thấp nhất trong ngày"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suhu tertinggi dan terendah hari ini"
           }
         }
       }
@@ -593,6 +1361,54 @@
             "state": "translated",
             "value": "在日記地圖上顯示目前位置"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein aktueller Standort auf der Tagebuchkarte"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre position sur la carte du journal"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu ubicación actual en el mapa del diario"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua localização atual no mapa do diário"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตำแหน่งปัจจุบันบนแผนที่ในไดอารี"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tua posizione sulla mappa del diario"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vị trí hiện tại trên bản đồ nhật ký"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokasi Anda saat ini di peta jurnal"
+          }
         }
       }
     },
@@ -627,6 +1443,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "lifelify 可以使用你的位置在首頁顯示當地天氣，也可以在你為日記加入地點時，在地圖上顯示你的位置。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit deinem Standort kann lifelify das Wetter vor Ort auf der Startseite anzeigen. Wenn du deinem Tagebuch einen Ort hinzufügst, siehst du auf der Karte, wo du bist."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre position permet à lifelify d’afficher la météo locale dans l’onglet Accueil et de vous situer sur la carte lorsque vous ajoutez un lieu à votre journal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con tu ubicación, lifelify puede mostrar el tiempo de tu zona en Inicio y situarte en el mapa cuando añades un lugar al diario."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com a sua localização, o lifelify pode mostrar a previsão do tempo na aba Início e indicar onde você está no mapa ao adicionar um lugar ao diário."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lifelify ใช้ตำแหน่งของคุณเพื่อแสดงสภาพอากาศในพื้นที่บนหน้าหลัก และแสดงจุดที่คุณอยู่บนแผนที่เมื่อเพิ่มสถานที่ลงในไดอารี"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con la tua posizione, lifelify può mostrarti il meteo locale nella Home e indicarti dove ti trovi sulla mappa quando aggiungi un luogo al diario."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lifelify dùng vị trí của bạn để hiển thị thời tiết địa phương ở Trang chủ và xác định vị trí trên bản đồ khi bạn thêm địa điểm vào nhật ký."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dengan lokasi Anda, lifelify dapat menampilkan cuaca setempat di Beranda dan menunjukkan posisi Anda di peta saat Anda menambahkan tempat ke jurnal."
           }
         }
       }
@@ -663,6 +1527,54 @@
             "state": "translated",
             "value": "當地天氣與地圖"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wetter und Karten für deinen Standort"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Météo et cartes locales"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El tiempo y los mapas de tu zona"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previsão do tempo e mapas da sua região"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สภาพอากาศและแผนที่ในพื้นที่"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meteo e mappe locali"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thời tiết và bản đồ địa phương"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuaca dan peta setempat"
+          }
         }
       }
     },
@@ -697,6 +1609,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "行程和任務提醒"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erinnerungen an Termine und Aufgaben"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rappels pour vos événements et vos tâches"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordatorios de eventos y tareas"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lembretes de eventos e tarefas"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เตือนเมื่อมีกิจกรรมหรืองาน"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Promemoria per eventi e attività"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lời nhắc cho sự kiện và việc cần làm"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengingat acara dan tugas"
           }
         }
       }
@@ -733,6 +1693,54 @@
             "state": "translated",
             "value": "當天還沒寫日記時提醒你"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Erinnerung, wenn dein Tagebucheintrag noch fehlt"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un rappel si vous n’avez pas écrit dans votre journal"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un recordatorio si aún no has escrito en tu diario"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um lembrete se você ainda não escreveu no diário"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เตือนถ้าวันนี้ยังไม่ได้เขียนไดอารี"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un promemoria se non hai ancora scritto nel diario"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lời nhắc khi bạn chưa viết nhật ký trong ngày"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengingat jika Anda belum menulis jurnal hari ini"
+          }
         }
       }
     },
@@ -767,6 +1775,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "信件送達時通知你"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Mitteilung, wenn ein Brief ankommt"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une notification à l’arrivée d’une lettre"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una notificación cuando recibes una carta"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma notificação quando chegar uma carta"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แจ้งเตือนเมื่อมีจดหมายมาถึง"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una notifica quando arriva una lettera"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thông báo khi có thư đến"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemberitahuan saat surat tiba"
           }
         }
       }
@@ -803,6 +1859,54 @@
             "state": "translated",
             "value": "開啟通知後，即使沒有打開 lifelify，也能收到提醒。你可以在 lifelify 設定中選擇要接收的通知。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kannst auch dann Mitteilungen erhalten, wenn lifelify geschlossen ist. In den Einstellungen von lifelify wählst du aus, welche du erhalten möchtest."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous pouvez recevoir des notifications même lorsque lifelify est fermée. Choisissez celles qui vous intéressent dans les réglages de lifelify."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puedes recibir notificaciones aunque lifelify esté cerrada. Elige cuáles quieres recibir en los ajustes de lifelify."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você pode receber notificações mesmo com o lifelify fechado. Escolha quais deseja receber nos ajustes do lifelify."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คุณรับการแจ้งเตือนได้แม้ปิดแอป lifelify อยู่ เลือกการแจ้งเตือนที่ต้องการรับได้ในการตั้งค่าของ lifelify"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puoi ricevere notifiche anche quando lifelify è chiusa. Scegli quali ricevere nelle impostazioni di lifelify."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn vẫn có thể nhận thông báo khi lifelify đã đóng. Hãy chọn loại thông báo muốn nhận trong phần cài đặt của lifelify."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda tetap dapat menerima pemberitahuan saat lifelify ditutup. Pilih pemberitahuan yang ingin Anda terima di pengaturan lifelify."
+          }
         }
       }
     },
@@ -837,6 +1941,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "提醒和信件通知"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erinnerungen und Mitteilungen zu Briefen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rappels et notifications de lettres"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordatorios y avisos de cartas"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lembretes e avisos de cartas"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การเตือนและการแจ้งเตือนจดหมาย"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Promemoria e notifiche per le lettere"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lời nhắc và thông báo thư đến"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengingat dan pemberitahuan surat"
           }
         }
       }
@@ -873,6 +2025,54 @@
             "state": "translated",
             "value": "第 %1$lld 步，共 %2$lld 步"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schritt %1$lld von %2$lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Étape %1$lld sur %2$lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paso %1$lld de %2$lld"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etapa %1$lld de %2$lld"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ขั้นตอนที่ %1$lld จาก %2$lld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passaggio %1$lld di %2$lld"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bước %1$lld/%2$lld"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langkah %1$lld dari %2$lld"
+          }
         }
       }
     },
@@ -907,6 +2107,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "初始設定"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ersteinrichtung"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configuration initiale"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configuración inicial"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configuração inicial"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตั้งค่าเริ่มต้น"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configurazione iniziale"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết lập ban đầu"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengaturan awal"
           }
         }
       }

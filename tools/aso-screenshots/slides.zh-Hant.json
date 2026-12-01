@@ -1,0 +1,75 @@
+{
+  "triptych": {
+    "slide1": {
+      "id": "01-concept-hero",
+      "title": "用這一個 App 管理每一天",
+      "keywords": ["日記", "行程", "習慣", "健康", "購物", "信件"]
+    },
+    "slide2": {
+      "id": "02-review-calendar",
+      "title": "用照片和心情\n一眼回顧整個月份",
+      "capture": "01-review-calendar.png"
+    },
+    "slide3": {
+      "id": "03-lockscreen-and-today",
+      "title": "不必打開 App\n在鎖定畫面直接看行程",
+      "lockscreenCapture": "03-wallpaper-lockscreen.png",
+      "todayCapture": "02-today.png"
+    }
+  },
+  "singles": [
+    {
+      "id": "04-schedule-calendar",
+      "title": "用彩色分類行事曆\n整理行程與待辦",
+      "theme": "lavender",
+      "layout": "hero-with-widget",
+      "capture": "04-schedule-month.png",
+      "widget": "widget-schedule.png"
+    },
+    {
+      "id": "05-review-map",
+      "title": "把去過的地方\n標記在世界地圖上",
+      "theme": "aqua",
+      "layout": "hero-large",
+      "capture": "05-review-map.png"
+    },
+    {
+      "id": "06-habits-grass",
+      "title": "用熱力圖清楚記錄\n每天的習慣累積",
+      "theme": "mint",
+      "layout": "hero-with-widget",
+      "capture": "06-habits.png",
+      "widget": "widget-habit.png"
+    },
+    {
+      "id": "07-diary-health",
+      "title": "步數睡眠圖表與\n照片日記一站彙整",
+      "theme": "warm",
+      "layout": "dual-overlap",
+      "capture": "07-diary-detail.png",
+      "secondaryCapture": "07b-health.png"
+    },
+    {
+      "id": "08-shopping-list",
+      "title": "依店家分類整理\n日常購物清單",
+      "theme": "teal",
+      "layout": "hero-large",
+      "capture": "09-shopping.png"
+    },
+    {
+      "id": "09-future-letter",
+      "title": "在指定日期送達的\n未來信件與共享信",
+      "theme": "amber",
+      "layout": "hero-large",
+      "capture": "08-letters.png"
+    },
+    {
+      "id": "10-countdown",
+      "title": "旅行、考試與紀念日\n倒數剩餘天數",
+      "theme": "rose",
+      "layout": "hero-with-widget",
+      "capture": "10-countdown.png",
+      "widget": "widget-anniversary.png"
+    }
+  ]
+}

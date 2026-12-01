@@ -59,8 +59,8 @@ final class JournalViewModel: ObservableObject {
 
         var displayName: String {
             switch self {
-            case .week: return String(localized: "週")
-            case .month: return String(localized: "月")
+            case .week: return String(localized: "calendar.displayMode.week", defaultValue: "週")
+            case .month: return String(localized: "calendar.displayMode.month", defaultValue: "月")
             }
         }
     }

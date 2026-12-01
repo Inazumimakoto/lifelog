@@ -1,0 +1,7 @@
+"CFBundleName" = "lifelify";
+"NSCalendarsFullAccessUsageDescription" = "lifelify lit les événements de vos calendriers pour les afficher sur l’écran d’accueil et dans le calendrier de l’app.";
+"NSCalendarsUsageDescription" = "lifelify lit les événements de vos calendriers pour les afficher dans la vue du jour.";
+"NSFaceIDUsageDescription" = "Face ID vous permet de déverrouiller lifelify et de consulter vos entrées de journal et vos notes protégées.";
+"NSHealthShareUsageDescription" = "lifelify lit vos pas et vos données de sommeil et d’activité dans Santé pour afficher vos bilans quotidiens et vos graphiques.";
+"NSHealthUpdateUsageDescription" = "lifelify n’écrit aucune donnée dans Santé.";
+"NSLocationWhenInUseUsageDescription" = "lifelify utilise votre position pour afficher la météo locale sur l’écran d’accueil et vous situer sur la carte lorsque vous ajoutez un lieu à votre journal.";

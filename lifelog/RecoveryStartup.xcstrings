@@ -32,6 +32,54 @@
             "state": "translated",
             "value": "無法開啟已儲存的記錄"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Einträge konnten nicht geöffnet werden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d’ouvrir vos données"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se han podido abrir tus registros"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível abrir seus registros"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิดบันทึกของคุณไม่ได้"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile aprire i tuoi dati"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể mở bản ghi của bạn"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catatan Anda tidak dapat dibuka"
+          }
         }
       }
     },
@@ -65,6 +113,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "為保護您的記錄，已暫停讀取。請解鎖裝置後再試一次。如果問題持續發生，請保留此 App 並聯絡開發者。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Schutz deiner Einträge wurde das Laden angehalten. Entsperre dein Gerät und versuche es erneut. Wenn das Problem weiterhin besteht, lass die App installiert und wende dich an den Entwickler."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le chargement a été suspendu pour protéger vos données. Déverrouillez votre appareil et réessayez. Si le problème persiste, gardez l’app installée et contactez le développeur."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La carga se ha detenido para proteger tus registros. Desbloquea el dispositivo e inténtalo de nuevo. Si el problema persiste, mantén la app instalada y ponte en contacto con el desarrollador."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O carregamento foi pausado para proteger seus registros. Desbloqueie o dispositivo e tente novamente. Se o problema persistir, mantenha o app instalado e entre em contato com o desenvolvedor."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอปหยุดโหลดชั่วคราวเพื่อปกป้องบันทึกของคุณ โปรดปลดล็อกอุปกรณ์แล้วลองอีกครั้ง หากยังพบปัญหา โปรดติดต่อนักพัฒนาโดยเก็บแอปไว้ในอุปกรณ์"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il caricamento è stato sospeso per proteggere i tuoi dati. Sblocca il dispositivo e riprova. Se il problema persiste, lascia installata l’app e contatta lo sviluppatore."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ứng dụng đã tạm dừng tải để bảo vệ bản ghi của bạn. Hãy mở khóa thiết bị rồi thử lại. Nếu sự cố vẫn tiếp diễn, hãy giữ ứng dụng trên thiết bị và liên hệ với nhà phát triển."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemuatan dijeda untuk melindungi catatan Anda. Buka kunci perangkat, lalu coba lagi. Jika masalah berlanjut, biarkan app tetap terpasang dan hubungi pengembang."
           }
         }
       }
@@ -100,6 +196,54 @@
             "state": "translated",
             "value": "再試一次"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut versuchen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réessayer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a intentarlo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentar novamente"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ลองอีกครั้ง"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riprova"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thử lại"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coba lagi"
+          }
         }
       }
     },
@@ -133,6 +277,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "已找到先前的記錄檔案"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine frühere Datendatei wurde gefunden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un ancien fichier de données a été trouvé"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se ha encontrado un archivo de datos anterior"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um arquivo de dados anterior foi encontrado"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "พบไฟล์ข้อมูลเดิม"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È stato trovato un file di dati precedente"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã tìm thấy tệp dữ liệu cũ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File data sebelumnya ditemukan"
           }
         }
       }
@@ -168,6 +360,54 @@
             "state": "translated",
             "value": "查看記錄"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einträge prüfen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Examiner les données"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisar registros"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisar registros"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตรวจดูบันทึก"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esamina i dati"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xem lại bản ghi"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tinjau catatan"
+          }
         }
       }
     },
@@ -201,6 +441,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "您可以查看這部裝置上可回復的記錄，也可以稍後在設定中查看。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier kannst du prüfen, welche Einträge sich aus den Dateien auf diesem Gerät wiederherstellen lassen. Das geht auch später in den Einstellungen unter „Frühere Einträge wiederherstellen“."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez quelles données peuvent être récupérées à partir des fichiers de cet appareil. Vous pouvez aussi le faire plus tard dans les réglages, sous « Récupérer des données antérieures »."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba qué registros puedes recuperar de los archivos de este dispositivo. También puedes hacerlo más tarde en los ajustes, en «Recuperar registros anteriores»."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confira quais registros podem ser recuperados dos arquivos deste dispositivo. Você também pode fazer isso depois nos ajustes, em “Recuperar registros anteriores”."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตรวจดูว่ามีบันทึกใดบ้างที่กู้คืนได้จากไฟล์ในอุปกรณ์นี้ คุณยังตรวจดูภายหลังได้ที่ “กู้คืนบันทึกก่อนหน้า” ในการตั้งค่า"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica quali dati puoi recuperare dai file su questo dispositivo. Puoi farlo anche in seguito dalle impostazioni, alla voce “Recupera i dati precedenti”."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra những bản ghi có thể khôi phục từ các tệp trên thiết bị này. Bạn cũng có thể kiểm tra sau trong phần cài đặt, tại mục “Khôi phục bản ghi trước đây”."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa catatan yang dapat dipulihkan dari file di perangkat ini. Anda juga dapat memeriksanya nanti di pengaturan dengan memilih “Pulihkan catatan sebelumnya”."
           }
         }
       }

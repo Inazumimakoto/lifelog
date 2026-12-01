@@ -1,0 +1,7 @@
+"CFBundleName" = "lifelify";
+"NSCalendarsFullAccessUsageDescription" = "lifelify membaca acara dari kalender Anda untuk ditampilkan di beranda dan kalender aplikasi.";
+"NSCalendarsUsageDescription" = "lifelify membaca acara dari kalender Anda untuk ditampilkan di ringkasan hari ini.";
+"NSFaceIDUsageDescription" = "Gunakan Face ID untuk membuka kunci lifelify serta melihat entri jurnal dan memo yang dilindungi.";
+"NSHealthShareUsageDescription" = "lifelify membaca jumlah langkah, data tidur, dan aktivitas dari app Kesehatan untuk ditampilkan dalam ringkasan harian dan grafik.";
+"NSHealthUpdateUsageDescription" = "lifelify tidak menulis data ke app Kesehatan.";
+"NSLocationWhenInUseUsageDescription" = "lifelify menggunakan lokasi Anda untuk menampilkan cuaca setempat di beranda dan menunjukkan posisi Anda di peta saat menambahkan tempat ke jurnal.";

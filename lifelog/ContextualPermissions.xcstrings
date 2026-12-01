@@ -33,6 +33,54 @@
             "state": "translated",
             "value": "此裝置已限制行事曆的取用。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Kalenderzugriff ist auf diesem Gerät eingeschränkt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’accès aux calendriers est restreint sur cet appareil."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El acceso a los calendarios está restringido en este dispositivo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O acesso aos calendários está restrito neste dispositivo."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อุปกรณ์นี้จำกัดการเข้าถึงปฏิทิน"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’accesso ai calendari è limitato su questo dispositivo."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quyền truy cập lịch bị hạn chế trên thiết bị này."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akses kalender dibatasi di perangkat ini."
+          }
         }
       }
     },
@@ -67,6 +115,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "顯示目前位置"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktuellen Standort anzeigen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher ma position"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar mi ubicación"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar minha localização"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดงตำแหน่งปัจจุบัน"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra la mia posizione"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiển thị vị trí hiện tại"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilkan lokasi saat ini"
           }
         }
       }
@@ -103,6 +199,54 @@
             "state": "translated",
             "value": "若要在地圖上查看目前位置，請在「設定」中允許 lifelify 使用你的位置。你也可以搜尋並選取地點。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaube lifelify in den Einstellungen den Zugriff auf deinen Standort, um ihn auf der Karte zu sehen. Du kannst einen Ort auch über die Suche auswählen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour voir votre position sur la carte, autorisez lifelify à y accéder dans les réglages. Vous pouvez aussi rechercher un lieu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para ver tu ubicación en el mapa, permite que lifelify acceda a ella en Ajustes. También puedes buscar un lugar."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para ver sua localização no mapa, permita que o lifelify acesse sua localização nos Ajustes. Você também pode buscar um lugar."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หากต้องการดูตำแหน่งของคุณบนแผนที่ ให้เปิดการตั้งค่าและอนุญาตให้ lifelify เข้าถึงตำแหน่งของคุณ หรือจะค้นหาสถานที่เองก็ได้"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per vedere la tua posizione sulla mappa, consenti a lifelify di accedere alla posizione nelle Impostazioni. Puoi anche cercare un luogo."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Để xem vị trí của bạn trên bản đồ, hãy cho phép lifelify truy cập vị trí trong Cài đặt. Bạn cũng có thể tìm kiếm địa điểm."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk melihat lokasi Anda di peta, izinkan lifelify mengakses lokasi di Pengaturan. Anda juga dapat mencari tempat."
+          }
         }
       }
     },
@@ -137,6 +281,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "從「健康」App 讀取並顯示你的步數、睡眠和活動資料。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lifelify liest deine Schrittzahl, deinen Schlaf und deine Aktivitätsdaten aus der Health-App und zeigt sie dir an."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lifelify lit vos pas, votre sommeil et votre activité dans l’app Santé pour les afficher."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lifelify lee y muestra tus pasos, tus datos de sueño y tu actividad de la app Salud."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O lifelify lê e exibe os dados de passos, sono e atividade do app Saúde."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lifelify อ่านจำนวนก้าว ข้อมูลการนอนหลับ และกิจกรรมจากแอปสุขภาพมาแสดงให้คุณดู"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lifelify legge e mostra i dati su passi, sonno e attività dall’app Salute."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lifelify đọc và hiển thị số bước chân, dữ liệu giấc ngủ và hoạt động từ ứng dụng Sức khỏe."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lifelify membaca dan menampilkan data langkah, tidur, dan aktivitas Anda dari app Kesehatan."
           }
         }
       }
@@ -173,6 +365,54 @@
             "state": "translated",
             "value": "若要更改允許 lifelify 讀取的資料，請打開「健康」App 的個人檔案，點一下「App」，然後選擇 lifelify。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um den Lesezugriff zu ändern, öffne dein Profil in der Health-App. Tippe auf „Apps“ und wähle lifelify aus."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour modifier les données que lifelify peut lire, ouvrez votre profil dans l’app Santé, touchez « Apps », puis choisissez lifelify."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para cambiar los datos que lifelify puede leer, abre tu perfil en la app Salud, toca «Apps» y selecciona lifelify."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para alterar o que o lifelify pode ler, abra seu perfil no app Saúde, toque em Apps e escolha lifelify."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หากต้องการเปลี่ยนข้อมูลที่อนุญาตให้ lifelify อ่าน ให้เปิดโปรไฟล์ในแอปสุขภาพ แตะ “แอป” แล้วเลือก lifelify"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per modificare i dati che lifelify può leggere, apri il tuo profilo nell’app Salute, tocca “App” e scegli lifelify."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Để thay đổi dữ liệu mà lifelify được phép đọc, hãy mở hồ sơ của bạn trong ứng dụng Sức khỏe, chạm vào Ứng dụng rồi chọn lifelify."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk mengubah data yang boleh dibaca lifelify, buka profil Anda di app Kesehatan, ketuk App, lalu pilih lifelify."
+          }
         }
       }
     },
@@ -207,6 +447,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "無法要求取用「健康」資料。請再試一次。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Zugriff auf die Health-App konnte nicht angefragt werden. Versuche es erneut."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de demander l’accès à l’app Santé. Veuillez réessayer."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido solicitar acceso a la app Salud. Inténtalo de nuevo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível solicitar acesso ao app Saúde. Tente novamente."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ขอสิทธิ์เข้าถึงแอปสุขภาพไม่สำเร็จ โปรดลองอีกครั้ง"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile richiedere l’accesso all’app Salute. Riprova."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể yêu cầu quyền truy cập ứng dụng Sức khỏe. Vui lòng thử lại."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak dapat meminta akses ke app Kesehatan. Coba lagi."
           }
         }
       }
@@ -243,6 +531,54 @@
             "state": "translated",
             "value": "行程和任務列表"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termin- und Aufgabenlisten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listes des événements et des tâches"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listas de eventos y tareas"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listas de eventos e tarefas"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายการกิจกรรมและงาน"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elenchi di eventi e attività"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danh sách sự kiện và việc cần làm"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daftar acara dan tugas"
+          }
         }
       }
     },
@@ -277,6 +613,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "已關閉"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivadas"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desativadas"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ปิด"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disattivate"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tắt"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nonaktif"
           }
         }
       }
@@ -313,6 +697,54 @@
             "state": "translated",
             "value": "已開啟"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oui"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activadas"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ativadas"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิด"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attivate"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bật"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktif"
+          }
         }
       }
     },
@@ -347,6 +779,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "此裝置已限制位置資訊的取用。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Standortzugriff ist auf diesem Gerät eingeschränkt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’accès à votre position est restreint sur cet appareil."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El acceso a la ubicación está restringido en este dispositivo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O acesso à localização está restrito neste dispositivo."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อุปกรณ์นี้จำกัดการเข้าถึงตำแหน่งที่ตั้ง"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’accesso alla posizione è limitato su questo dispositivo."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quyền truy cập vị trí bị hạn chế trên thiết bị này."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akses lokasi dibatasi di perangkat ini."
           }
         }
       }
@@ -383,6 +863,54 @@
             "state": "translated",
             "value": "設定通知"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitteilungen einrichten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configurer les notifications"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configurar las notificaciones"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configurar notificações"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตั้งค่าการแจ้งเตือน"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configura le notifiche"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết lập thông báo"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atur pemberitahuan"
+          }
         }
       }
     },
@@ -417,6 +945,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "若要接收提醒和信件通知，請在裝置設定中開啟 lifelify 的通知。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiviere Mitteilungen für lifelify in den Geräteeinstellungen, um Erinnerungen und Hinweise auf neue Briefe zu erhalten."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour recevoir des rappels et savoir quand une lettre arrive, activez les notifications de lifelify dans les réglages de votre appareil."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para recibir recordatorios y avisos cuando llegue una carta, activa las notificaciones de lifelify en los ajustes del dispositivo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para receber lembretes e avisos de cartas, ative as notificações do lifelify nos ajustes do dispositivo."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หากต้องการรับการเตือนและการแจ้งเตือนเมื่อมีจดหมาย ให้เปิดการแจ้งเตือนสำหรับ lifelify ในการตั้งค่าอุปกรณ์"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per ricevere promemoria e avvisi quando arriva una lettera, attiva le notifiche di lifelify nelle impostazioni del dispositivo."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Để nhận lời nhắc và thông báo khi có thư đến, hãy bật thông báo cho lifelify trong phần cài đặt của thiết bị."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk menerima pengingat dan pemberitahuan saat surat tiba, aktifkan pemberitahuan lifelify di pengaturan perangkat."
           }
         }
       }
@@ -453,6 +1029,54 @@
             "state": "translated",
             "value": "通知已關閉"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitteilungen sind deaktiviert"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les notifications sont désactivées"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las notificaciones están desactivadas"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As notificações estão desativadas"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การแจ้งเตือนปิดอยู่"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le notifiche sono disattivate"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thông báo đang tắt"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemberitahuan dinonaktifkan"
+          }
         }
       }
     },
@@ -487,6 +1111,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "開啟通知設定"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitteilungseinstellungen öffnen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir les réglages de notifications"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir los ajustes de notificaciones"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir ajustes de notificações"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิดการตั้งค่าการแจ้งเตือน"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri le impostazioni delle notifiche"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở cài đặt thông báo"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka pengaturan pemberitahuan"
           }
         }
       }
@@ -523,6 +1195,54 @@
             "state": "translated",
             "value": "請稍後再試一次。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versuche es später erneut."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veuillez réessayer plus tard."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelve a intentarlo más tarde."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tente novamente mais tarde."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "โปรดลองอีกครั้งในภายหลัง"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riprova più tardi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vui lòng thử lại sau."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coba lagi nanti."
+          }
         }
       }
     },
@@ -557,6 +1277,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "無法設定通知"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitteilungen konnten nicht eingerichtet werden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de configurer les notifications"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se han podido configurar las notificaciones"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível configurar as notificações"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตั้งค่าการแจ้งเตือนไม่สำเร็จ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile configurare le notifiche"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể thiết lập thông báo"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak dapat mengatur pemberitahuan"
           }
         }
       }
@@ -593,6 +1361,54 @@
             "state": "translated",
             "value": "若要查看當地天氣，請在「設定」中允許 lifelify 使用你的位置。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaube lifelify in den Einstellungen den Zugriff auf deinen Standort, um das Wetter vor Ort zu sehen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour afficher la météo locale, autorisez lifelify à accéder à votre position dans les réglages."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para ver el tiempo de tu zona, permite que lifelify acceda a tu ubicación en Ajustes."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para ver a previsão do tempo da sua região, permita que o lifelify acesse sua localização nos Ajustes."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หากต้องการดูสภาพอากาศในพื้นที่ ให้เปิดการตั้งค่าและอนุญาตให้ lifelify เข้าถึงตำแหน่งของคุณ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per vedere il meteo locale, consenti a lifelify di accedere alla posizione nelle Impostazioni."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Để xem thời tiết địa phương, hãy cho phép lifelify truy cập vị trí trong Cài đặt."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk melihat cuaca setempat, izinkan lifelify mengakses lokasi Anda di Pengaturan."
+          }
         }
       }
     },
@@ -628,6 +1444,54 @@
             "state": "translated",
             "value": "重新整理天氣"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wetter aktualisieren"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualiser la météo"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizar el tiempo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atualizar previsão do tempo"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อัปเดตสภาพอากาศ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiorna il meteo"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cập nhật thời tiết"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perbarui cuaca"
+          }
         }
       }
     },
@@ -662,6 +1526,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "顯示當地天氣"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wetter am Standort anzeigen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher la météo locale"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar el tiempo de mi zona"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar previsão do tempo local"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดงสภาพอากาศในพื้นที่"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra il meteo locale"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiển thị thời tiết địa phương"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilkan cuaca setempat"
           }
         }
       }

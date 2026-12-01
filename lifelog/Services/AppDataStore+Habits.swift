@@ -232,7 +232,17 @@ extension AppDataStore {
     }
 
     func moveHabit(from source: IndexSet, to destination: Int) {
-        habits.move(fromOffsets: source, toOffset: destination)
+        // Both habit lists pass active-habit offsets. Keep archived habits in their saved slots.
+        let activeIndices = habits.indices.filter { !habits[$0].isArchived }
+        guard let last = source.last, last < activeIndices.count,
+              (0...activeIndices.count).contains(destination) else { return }
+        var activeHabits = activeIndices.map { habits[$0] }
+        activeHabits.move(fromOffsets: source, toOffset: destination)
+        var reorderedHabits = habits
+        for (index, habit) in zip(activeIndices, activeHabits) {
+            reorderedHabits[index] = habit
+        }
+        habits = reorderedHabits
 
         // Update SwiftData order
         for (index, habit) in habits.enumerated() {

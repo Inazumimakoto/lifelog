@@ -30,7 +30,7 @@ class AppLockService: ObservableObject {
 
     func authenticate() {
         _Concurrency.Task {
-            let success = await authenticateForSensitiveAction(reason: "アプリのロックを解除します")
+            let success = await authenticateForSensitiveAction(reason: String(localized: "アプリのロックを解除します"))
             // 失敗時（キャンセルなど）はロック画面のまま
             self.isUnlocked = success
         }

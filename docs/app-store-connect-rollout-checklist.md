@@ -1,26 +1,22 @@
 # App Store Connect 海外公開チェックリスト
 
-更新日: 2026-10-12
+更新日 2026-12-01
 
-対象ロケール: `ja`, `en`, `ko`, `zh-Hans`, `zh-Hant`。台湾向けは v1 では `zh-Hant` として扱う。
+対象ロケールは `ja`、`en`、`ko`、`zh-Hans`、`zh-Hant`、`de`、`fr`、`es`、`pt-BR`、`th`、`it`、`vi`、`id` の13言語。
 
 ## 1. リリース前提
 
 - アプリ内の独自言語切替 UI は作らず、iOS のアプリ言語設定に従う。
 - 既存ユーザーの本文、カテゴリ名、タグ名、場所名、手紙本文は翻訳・上書きしない。
-- JP storefront は無料フル解放、JP 以外は freemium / premium の制限を有効にする。
-- IAP は JP では販売不可、JP 以外では販売可にする。
-- push / PR はこの作業では行わない。
+- 日本の App Store ストアフロントでは全機能を無料で使える。StoreKit の `JPN` とロケールや Debug 用の `JP` はともに日本として判定する。
+- IAP は日本を除く対象地域で販売する。
+- 日本以外ではアプリテーマ・テーマ連動アイコンの変更と日記への新規動画添付が Premium。無料でも日記の写真添付は無制限で、既存動画の再生と iCloud 写真・動画同期を利用できる。
+- カレンダー表示設定、アプリロック、生体認証、日記・メモの本文非表示と閲覧時認証、買い物リスト、繰り返し予定、健康履歴、ストレージの復旧は無料。
 
 ## 2. App Store Connect 設定
 
 - Paid Apps Agreement、税務、銀行情報が有効か確認する。
-- アプリのローカライズを追加する:
-  - Japanese
-  - English
-  - Korean
-  - Simplified Chinese
-  - Traditional Chinese
+- 上記13言語のアプリ情報とバージョンのローカライズを作成する。App Store Connect で使う `en-US`、`de-DE`、`fr-FR`、`es-ES` などのコードは Apple の [ロケールコード一覧](https://developer.apple.com/documentation/appstoreconnectapi/managing-metadata-in-your-app-by-using-locale-shortcodes) を確認する。
 - `docs/app-store-localization.md` の App metadata を各ロケールに転記する。
 - スクリーンショットを各ロケールで用意する。スクショ文言はアプリ言語に合わせ、ユーザー保存データ由来の日本語を混ぜない。
 - Support URL / Privacy URL は `docs/lifelog-support.md` の公開先にする。
@@ -38,7 +34,7 @@
   - `com.inazumimakoto.lifelify.premium.monthly`
   - `com.inazumimakoto.lifelify.premium.yearly`
   - `com.inazumimakoto.lifelify.premium.lifetime`
-- 各商品の表示名・説明を `docs/app-store-localization.md` から5言語分入力する。
+- サブスクリプショングループの表示名と、3商品の表示名・説明を `docs/app-store-localization.md` から13言語分入力する。
 - Availability:
   - Japan: すべて販売不可。
   - Japan 以外: 販売可。
@@ -48,10 +44,17 @@
   - Lifetime: `US$29.99`
 - アプリ本体の審査提出時に IAP も一緒に提出する。
 
+### `asc` CLI
+
+1. `asc auth status --validate` で認証を確認する。`asc apps list --bundle-id com.inazumimakoto.lifelog` で対象を確認する。
+2. `asc metadata pull --app "$APP_ID" --version "$APP_VERSION" --dir "$METADATA_DIR"` で現行値を取得する。13言語の変更を反映したら、同じ引数で `asc metadata plan` を実行する。計画全体が意図どおりなら `asc metadata approve --all` で承認し、`asc metadata apply --app "$APP_ID" --version "$APP_VERSION" --dir "$METADATA_DIR" --review-dir .asc/metadata/review --confirm` で適用する。
+3. `asc subscriptions groups list --app "$APP_ID"`、`asc subscriptions list --group-id "$GROUP_ID"`、`asc iap list --app "$APP_ID"` で既存の商品を照合する。サブスクリプションと買い切りの価格・販売地域は `asc subscriptions pricing plan-availability show`、`asc iap pricing availability view` および各 `pricing summary` で確認する。
+4. `asc subscriptions groups versions localizations`、`asc subscriptions versions localizations`、`asc iap versions localizations` で該当するバージョンの翻訳を管理する。インポート時は `--dry-run` で差分を確認し、適用後は `list` で結果を確認する。
+
 ## 4. Build / Test
 
 - Release build:
-  - `xcodebuild -project lifelog.xcodeproj -scheme lifelog -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO`
+  - `xcodebuild -project lifelog.xcodeproj -scheme lifelog -configuration Release -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO`
 - Unit/UI tests:
   - `xcodebuild test -project lifelog.xcodeproj -scheme lifelog -destination 'platform=iOS Simulator,name=iPhone 17 Pro'`
   - 指定 Simulator がない場合は、利用可能な iPhone Simulator に置き換える。
@@ -61,7 +64,16 @@
 - ローカライズ検査:
   - `xcodebuild -exportLocalizations -project lifelog.xcodeproj -localizationPath /tmp/lifelog-loc-export -exportLanguage ja`
   - `rg "ja_JP|ja-JP" lifelog LifelogWidgets functions docs README.md`
-  - `.xcstrings` の5言語欠落と `%@` / `%lld` などのプレースホルダ差分を検査する。
+  - `.xcstrings` の13言語の欠落と `%@` / `%lld` などのプレースホルダ差分を検査する。
+
+### Xcode の StoreKit Testing
+
+1. リポジトリ直下の `Lifelify.storekit` を Xcode プロジェクトにファイル参照として追加する。ファイルのコピーと Target Membership はオフにする。
+2. `Product → Scheme → Edit Scheme → Run → Options → StoreKit Configuration` で `Lifelify.storekit` を選択する。初期ストアフロントは `USA`。
+3. Simulator で3商品の表示と購入、復元、サブスクリプション失効後の状態を確認する。Xcode の `Debug → StoreKit → Manage Transactions` でテスト取引を管理する。
+4. App Store Connect の Sandbox 商品で検証するときは、スキームの `StoreKit Configuration` を `None` に戻す。
+
+[Apple の StoreKit Testing 設定手順](https://developer.apple.com/documentation/xcode/setting-up-storekit-testing-in-xcode)
 
 ## 5. Simulator QA
 
@@ -72,6 +84,7 @@
 - `ko`: 한국어、KR storefront、主要タブと通知文言。
 - `zh-Hans`: 简体中文、CN/US storefront、Widget と壁紙カレンダー導線。
 - `zh-Hant`: 繁體中文、TW storefront 想定、手紙導線と App Intent。
+- `de`、`fr`、`es`、`pt-BR`、`th`、`it`、`vi`、`id` は主要タブ、購入画面、通知、ウィジェットの表示を確認する。
 
 確認画面:
 
@@ -91,22 +104,25 @@
 ## 6. TestFlight / Sandbox QA
 
 - Sandbox Tester を作成する。
-- JP storefront:
+- 日本ストアフロント（`JP` / `JPN`）:
   - 課金商品が販売不可でも全機能が利用できる。
-  - Paywall が日本ストア無料案内になる。
+  - 設定に Premium セクションが表示されない。購入画面を開いた場合は日本ストアの無料案内が表示される。
 - 非JP storefront:
   - 無料上限が有効。
   - 月額 / 年額 / 買い切り購入が通る。
   - 復元後に entitlement が復旧する。
   - Widget / Letter / Review Map / Wallpaper Calendar の lock が解除される。
+  - 無料状態でそれぞれのメディアピッカーから写真と動画を一緒に選ぶと、写真が追加され、動画添付の Premium 案内が出る。保存済み動画の再生・同期ができる。
+  - Premium の失効時にシステムの外観と標準アイコンに戻り、再購入後に保存済みのテーマとアイコン設定が反映される。
+  - 価格、利用期間、自動更新・解約条件、利用規約とプライバシーポリシーのリンク、購入復元、サブスクリプション管理を確認する。
 - FCM:
   - `users.preferredLanguageCode` が保存される。
-  - Functions が `ja/en/ko/zh-Hans/zh-Hant` の通知文言を出し分ける。
+  - Functions が13言語の通知文言を出し分ける。
 
 ## 7. 提出直前
 
-- App Store screenshots と metadata が5言語で揃っている。
-- IAP 商品が5言語でローカライズ済み。
+- App Store のスクリーンショットとメタデータが13言語で揃っている。
+- サブスクリプショングループと IAP 商品が13言語でローカライズ済み。
 - Support / Privacy URL が公開 URL でアクセスできる。
 - Firebase Functions を本番へ deploy するタイミングを決める。
 - Push notification capability、Associated Domains、App Groups、Keychain / Sign in with Apple entitlement を確認する。

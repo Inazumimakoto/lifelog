@@ -1,0 +1,82 @@
+{
+  "triptych": {
+    "slide1": {
+      "id": "01-concept-hero",
+      "title": "Seu dia a dia\nem um só app",
+      "keywords": [
+        "Diário",
+        "Agenda",
+        "Hábitos",
+        "Saúde",
+        "Compras",
+        "Cartas"
+      ]
+    },
+    "slide2": {
+      "id": "02-review-calendar",
+      "title": "Seu mês em fotos\ne emoções",
+      "capture": "01-review-calendar.png"
+    },
+    "slide3": {
+      "id": "03-lockscreen-and-today",
+      "title": "Sua agenda na\ntela bloqueada",
+      "lockscreenCapture": "03-wallpaper-lockscreen.png",
+      "todayCapture": "02-today.png"
+    }
+  },
+  "singles": [
+    {
+      "id": "04-schedule-calendar",
+      "title": "Eventos e tarefas\norganizados por cor",
+      "theme": "lavender",
+      "layout": "hero-with-widget",
+      "capture": "04-schedule-month.png",
+      "widget": "widget-schedule.png"
+    },
+    {
+      "id": "05-review-map",
+      "title": "Marque no mapa\nos lugares que visitou",
+      "theme": "aqua",
+      "layout": "hero-large",
+      "capture": "05-review-map.png"
+    },
+    {
+      "id": "06-habits-grass",
+      "title": "Seus hábitos em um\nmapa de atividade",
+      "theme": "mint",
+      "layout": "hero-with-widget",
+      "capture": "06-habits.png",
+      "widget": "widget-habit.png"
+    },
+    {
+      "id": "07-diary-health",
+      "title": "Passos, sono e\ndiário com fotos",
+      "theme": "warm",
+      "layout": "dual-overlap",
+      "capture": "07-diary-detail.png",
+      "secondaryCapture": "07b-health.png"
+    },
+    {
+      "id": "08-shopping-list",
+      "title": "Uma lista de compras\npara cada loja",
+      "theme": "teal",
+      "layout": "hero-large",
+      "capture": "09-shopping.png"
+    },
+    {
+      "id": "09-future-letter",
+      "title": "Cartas para o futuro,\npara você e quem ama",
+      "theme": "amber",
+      "layout": "hero-large",
+      "capture": "08-letters.png"
+    },
+    {
+      "id": "10-countdown",
+      "title": "Conte os dias até\numa data especial",
+      "theme": "rose",
+      "layout": "hero-with-widget",
+      "capture": "10-countdown.png",
+      "widget": "widget-anniversary.png"
+    }
+  ]
+}

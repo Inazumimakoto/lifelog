@@ -20,6 +20,10 @@ struct AppTheme: Equatable {
         // its system color; an explicitly saved system pair overrides legacy data.
         var storedValue: String { backgroundHex + "|" + accentHex }
 
+        func effective(canUseCustomTheme: Bool) -> Self {
+            canUseCustomTheme ? self : .system
+        }
+
         init(storedValue: String?, legacyBackground: String) {
             if let storedValue {
                 let parts = storedValue.components(separatedBy: "|")
@@ -161,6 +165,7 @@ private struct AppThemeBackground: ViewModifier {
 
 struct AppThemeAppearance: ViewModifier {
     let canChangeIcon: Bool
+    @ObservedObject private var monetization = MonetizationService.shared
     @AppStorage(AppTheme.selectionKey) private var storedSelection: String?
     @AppStorage(AppTheme.legacyBackgroundKey) private var legacyBackground = ""
     @AppStorage(AppIconPalette.followsThemeKey) private var iconFollowsTheme = true
@@ -171,6 +176,9 @@ struct AppThemeAppearance: ViewModifier {
 
     private final class ObservedSceneCache {
         var scheme: ColorScheme?
+
+        // SwiftUI can release the modifier during a task-local lookup.
+        nonisolated deinit {}
     }
 
     private struct IconUpdate: Equatable {
@@ -180,11 +188,20 @@ struct AppThemeAppearance: ViewModifier {
 
     func body(content: Content) -> some View {
         let selection = AppTheme.Selection(storedValue: storedSelection, legacyBackground: legacyBackground)
+            .effective(canUseCustomTheme: monetization.canUseCustomTheme)
         let resolvedObserved = sceneScheme ?? observedSceneCache.scheme
         let systemScheme = resolvedObserved ?? inheritedScheme
         let theme = AppTheme(selection: selection, systemColorScheme: systemScheme)
-        let palette = AppIconPalette.resolve(selection: selection, followsTheme: iconFollowsTheme, systemColorScheme: systemScheme)
-        let update = IconUpdate(name: palette.alternateName, isActive: canChangeIcon && resolvedObserved != nil)
+        let palette = AppIconPalette.resolve(
+            selection: selection,
+            followsTheme: monetization.canUseCustomTheme && iconFollowsTheme,
+            systemColorScheme: systemScheme
+        )
+        // Wait for the first storefront and entitlement lookup before changing the installed icon.
+        let update = IconUpdate(
+            name: palette.alternateName,
+            isActive: canChangeIcon && resolvedObserved != nil && monetization.hasResolvedAccess
+        )
         content
             .environment(\.appTheme, theme)
             .environment(\.deviceColorScheme, systemScheme)

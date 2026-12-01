@@ -8,6 +8,7 @@
 import SwiftUI
 import PhotosUI
 import MapKit
+import UniformTypeIdentifiers
 import _Concurrency
 
 struct DiaryEditorView: View {
@@ -30,6 +31,7 @@ struct DiaryEditorView: View {
     @State private var isImportingPhotos = false
     @State private var photoLinkContext: PhotoLinkContext?
     @State private var showPaywall = false
+    @State private var showDiaryVideoPremiumAlert = false
     @State private var linkedPhotoPathsCache: Set<String> = []
     @State private var selectedEmotionTagHashes: Set<String> = []
     
@@ -115,8 +117,10 @@ struct DiaryEditorView: View {
         }
         .onChange(of: selection) { _, newSelection in
             guard newSelection.isEmpty == false else { return }
-            let items = newSelection
             selection = []
+            let items = DiaryMediaPicker.importableItems(from: newSelection, canUseDiaryVideo: monetization.canUseDiaryVideo)
+            showDiaryVideoPremiumAlert = items.count < newSelection.count
+            guard !items.isEmpty else { return }
             isImportingPhotos = true
             _Concurrency.Task {
                 let summary = await viewModel.importPhotos(from: items)
@@ -152,13 +156,17 @@ struct DiaryEditorView: View {
         .sheet(isPresented: $showPaywall) {
             PremiumPaywallView()
         }
+        .diaryVideoPremiumAlert(isPresented: $showDiaryVideoPremiumAlert, showPaywall: $showPaywall)
         .sheet(isPresented: $showLocationPicker, onDismiss: {
-            if let pendingLocationSelection {
-                if let locationID = viewModel.addLocation(pendingLocationSelection) {
-                    locationTagEditorContext = LocationTagEditorContext(locationID: locationID,
-                                                                        isPromptForNewLocation: true)
-                }
-                self.pendingLocationSelection = nil
+            guard let pendingLocationSelection else { return }
+            self.pendingLocationSelection = nil
+            guard monetization.canUseDiaryLocation else {
+                showPaywall = true
+                return
+            }
+            if let locationID = viewModel.addLocation(pendingLocationSelection) {
+                locationTagEditorContext = LocationTagEditorContext(locationID: locationID,
+                                                                    isPromptForNewLocation: true)
             }
         }) {
             DiaryLocationPickerView(isPresented: $showLocationPicker,
@@ -422,6 +430,10 @@ struct DiaryEditorView: View {
                                                 selectedPhoto = PhotoSelection(index: index)
                                             },
                                             onLink: { path in
+                                                guard monetization.canUseDiaryLocation else {
+                                                    showPaywall = true
+                                                    return
+                                                }
                                                 photoLinkContext = .photo(path)
                                             },
                                             onDelete: nil)
@@ -848,7 +860,7 @@ private struct LocationVisitTagPickerSheet: View {
             return
         }
         guard workingTags.count < maxTags else {
-            messageText = "1つの場所訪問には最大\(maxTags)件まで設定できます。"
+            messageText = String(localized: "1つの場所訪問には最大\(maxTags)件まで設定できます。")
             return
         }
         workingTags.append(name)
@@ -863,7 +875,8 @@ private struct LocationVisitTagPickerSheet: View {
                 toggleTag(created.name)
             }
         } catch {
-            messageText = (error as? AppDataStore.LocationVisitTagError)?.errorDescription ?? "タグの追加に失敗しました。"
+            messageText = (error as? AppDataStore.LocationVisitTagError)?.errorDescription
+                ?? String(localized: "タグの追加に失敗しました。")
         }
     }
     
@@ -957,7 +970,8 @@ private struct LocationVisitTagManagerView: View {
                                 _ = try store.createLocationVisitTag(named: draftTagName)
                                 draftTagName = ""
                             } catch {
-                                messageText = (error as? AppDataStore.LocationVisitTagError)?.errorDescription ?? "タグの追加に失敗しました。"
+                                messageText = (error as? AppDataStore.LocationVisitTagError)?.errorDescription
+                                    ?? String(localized: "タグの追加に失敗しました。")
                             }
                         }
                         .buttonStyle(.borderedProminent)
@@ -969,9 +983,9 @@ private struct LocationVisitTagManagerView: View {
                     Button("初期タグを追加") {
                         let added = store.reAddDefaultLocationVisitTags()
                         if added == 0 {
-                            messageText = "追加できる初期タグはありません。"
+                            messageText = String(localized: "追加できる初期タグはありません。")
                         } else {
-                            messageText = "初期タグを\(added)件追加しました。"
+                            messageText = String(localized: "初期タグを\(added)件追加しました。")
                         }
                     }
                 }
@@ -1008,7 +1022,8 @@ private struct LocationVisitTagManagerView: View {
                         onTagRenamed(oldName, renameDraft.trimmingCharacters(in: .whitespacesAndNewlines))
                         renameTarget = nil
                     } catch {
-                        messageText = (error as? AppDataStore.LocationVisitTagError)?.errorDescription ?? "タグ名の変更に失敗しました。"
+                        messageText = (error as? AppDataStore.LocationVisitTagError)?.errorDescription
+                            ?? String(localized: "タグ名の変更に失敗しました。")
                     }
                 }
             }, message: {
@@ -1100,11 +1115,33 @@ private enum PhotoLinkContext: Identifiable {
     }
 }
 
+private enum DiaryMediaPicker {
+    static func importableItems(from items: [PhotosPickerItem], canUseDiaryVideo: Bool) -> [PhotosPickerItem] {
+        guard !canUseDiaryVideo else { return items }
+        // Match the diary importer's movie detection so mixed selections still import their photos.
+        return items.filter { item in
+            !item.supportedContentTypes.contains { $0.conforms(to: .movie) }
+        }
+    }
+}
+
+private extension View {
+    func diaryVideoPremiumAlert(isPresented: Binding<Bool>, showPaywall: Binding<Bool>) -> some View {
+        alert("プレミアム機能", isPresented: isPresented) {
+            Button("プレミアムプランを見る") { showPaywall.wrappedValue = true }
+            Button("あとで", role: .cancel) { }
+        } message: {
+            Text("日記に新しく動画を添付するには、プレミアムプランが必要です。")
+        }
+    }
+}
+
 private struct PhotoLocationLinkSheet: View {
     let context: PhotoLinkContext
     @ObservedObject var viewModel: DiaryViewModel
     let onImportSummary: (DiaryViewModel.PhotoImportSummary) -> Void
     @Environment(\.dismiss) private var dismiss
+    @ObservedObject private var monetization = MonetizationService.shared
 
     @State private var selectedPhotoPaths: Set<String> = []
     @State private var selectedLocationIDs: Set<UUID> = []
@@ -1112,6 +1149,8 @@ private struct PhotoLocationLinkSheet: View {
     @State private var isImportingLocationPhotos = false
     @State private var isPreparingSelection = true
     @State private var touchedLocationIDs: Set<UUID> = []
+    @State private var showPaywall = false
+    @State private var showDiaryVideoPremiumAlert = false
 
     private var isLocationMode: Bool {
         if case .location = context { return true }
@@ -1161,8 +1200,10 @@ private struct PhotoLocationLinkSheet: View {
             }
             .onChange(of: locationSelection) { _, newSelection in
                 guard newSelection.isEmpty == false else { return }
-                let items = newSelection
                 locationSelection = []
+                let items = DiaryMediaPicker.importableItems(from: newSelection, canUseDiaryVideo: monetization.canUseDiaryVideo)
+                showDiaryVideoPremiumAlert = items.count < newSelection.count
+                guard !items.isEmpty else { return }
                 isImportingLocationPhotos = true
                 _Concurrency.Task {
                     let summary = await viewModel.importLocationPhotos(from: items, forLocation: currentLocation?.id)
@@ -1175,6 +1216,10 @@ private struct PhotoLocationLinkSheet: View {
                     }
                 }
             }
+            .sheet(isPresented: $showPaywall) {
+                PremiumPaywallView()
+            }
+            .diaryVideoPremiumAlert(isPresented: $showDiaryVideoPremiumAlert, showPaywall: $showPaywall)
         }
     }
 

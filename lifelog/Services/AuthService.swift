@@ -101,20 +101,20 @@ class AuthService: ObservableObject {
         switch result {
         case .success(let authorization):
             guard let appleIDCredential = authorization.credential as? ASAuthorizationAppleIDCredential else {
-                errorMessage = "無効な認証情報です"
+                errorMessage = String(localized: "無効な認証情報です")
                 isLoading = false
                 return
             }
             
             guard let nonce = currentNonce else {
-                errorMessage = "認証エラー: nonceが見つかりません"
+                errorMessage = String(localized: "認証エラー: nonceが見つかりません")
                 isLoading = false
                 return
             }
             
             guard let appleIDToken = appleIDCredential.identityToken,
                   let idTokenString = String(data: appleIDToken, encoding: .utf8) else {
-                errorMessage = "認証トークンの取得に失敗しました"
+                errorMessage = String(localized: "認証トークンの取得に失敗しました")
                 isLoading = false
                 return
             }
@@ -134,7 +134,7 @@ class AuthService: ObservableObject {
                 
                 if isNewUser {
                     // 新規ユーザー: プロフィール設定が必要
-                    let displayName = buildDisplayName(from: appleIDCredential.fullName) ?? "ユーザー"
+                    let displayName = buildDisplayName(from: appleIDCredential.fullName) ?? String(localized: "ユーザー")
                     await createNewUser(userId: authResult.user.uid, displayName: displayName)
                 } else {
                     // 既存ユーザー: データを取得
@@ -146,7 +146,7 @@ class AuthService: ObservableObject {
             } catch {
                 // セキュリティ上、詳細なエラー情報は表示しない
                 AppLogger.auth.error("Sign in error: \(error)")
-                errorMessage = "サインインに失敗しました。しばらくしてから再度お試しください。"
+                errorMessage = String(localized: "サインインに失敗しました。しばらくしてから再度お試しください。")
             }
 
         case .failure(let error):
@@ -156,7 +156,7 @@ class AuthService: ObservableObject {
                 errorMessage = nil
             } else {
                 AppLogger.auth.error("Apple Sign In error: \(error)")
-                errorMessage = "サインインに失敗しました。しばらくしてから再度お試しください。"
+                errorMessage = String(localized: "サインインに失敗しました。しばらくしてから再度お試しください。")
             }
         }
         
@@ -189,7 +189,7 @@ class AuthService: ObservableObject {
             
         } catch {
             AppLogger.auth.error("Create user error: \(error)")
-            errorMessage = "ユーザー作成に失敗しました。しばらくしてから再度お試しください。"
+            errorMessage = String(localized: "ユーザー作成に失敗しました。しばらくしてから再度お試しください。")
         }
     }
     
@@ -210,10 +210,10 @@ class AuthService: ObservableObject {
                 ])
             } else {
                 // ドキュメントがない場合は新規作成
-                await createNewUser(userId: userId, displayName: "ユーザー")
+                await createNewUser(userId: userId, displayName: String(localized: "ユーザー"))
             }
         } catch {
-            errorMessage = "ユーザーデータの取得に失敗しました"
+            errorMessage = String(localized: "ユーザーデータの取得に失敗しました")
         }
     }
     
@@ -315,7 +315,8 @@ class AuthService: ObservableObject {
     func blockUser(_ userId: String) async throws {
         guard !PersistenceController.isSimulatorDemoMode else { return }
         guard let currentUserId = Auth.auth().currentUser?.uid else {
-            throw NSError(domain: "AuthService", code: -1, userInfo: [NSLocalizedDescriptionKey: "ログインが必要です"])
+            throw NSError(domain: "AuthService", code: -1,
+                          userInfo: [NSLocalizedDescriptionKey: String(localized: "ログインが必要です")])
         }
         
         try await db.collection("users").document(currentUserId).updateData([
@@ -337,7 +338,8 @@ class AuthService: ObservableObject {
     func unblockUser(_ userId: String) async throws {
         guard !PersistenceController.isSimulatorDemoMode else { return }
         guard let currentUserId = Auth.auth().currentUser?.uid else {
-            throw NSError(domain: "AuthService", code: -1, userInfo: [NSLocalizedDescriptionKey: "ログインが必要です"])
+            throw NSError(domain: "AuthService", code: -1,
+                          userInfo: [NSLocalizedDescriptionKey: String(localized: "ログインが必要です")])
         }
         
         try await db.collection("users").document(currentUserId).updateData([
@@ -382,7 +384,7 @@ class AuthService: ObservableObject {
     /// Firestore データをパース
     private func parseUserData(data: [String: Any], userId: String) -> LetterUser {
         let emoji = data["emoji"] as? String ?? "😊"
-        let displayName = data["displayName"] as? String ?? "ユーザー"
+        let displayName = data["displayName"] as? String ?? String(localized: "ユーザー")
         let publicKey = data["publicKey"] as? String ?? ""
         let fcmToken = data["fcmToken"] as? String
         let blockedUsers = data["blockedUsers"] as? [String] ?? []
@@ -398,21 +400,29 @@ class AuthService: ObservableObject {
     }
 
     static func normalizedPreferredLanguageCode() -> String {
-        let preferred = Locale.preferredLanguages.first ?? Locale.autoupdatingCurrent.identifier
+        let preferred = Bundle.main.preferredLocalizations.first ?? Locale.preferredLanguages.first
+            ?? Locale.autoupdatingCurrent.identifier
         return normalizedLanguageCode(preferred)
     }
 
     static func normalizedLanguageCode(_ identifier: String) -> String {
-        let normalized = identifier.replacingOccurrences(of: "_", with: "-").lowercased()
-        if normalized.hasPrefix("ja") { return "ja" }
-        if normalized.hasPrefix("ko") { return "ko" }
-        if normalized.hasPrefix("zh-hant") || normalized.contains("-tw") || normalized.contains("-hk") || normalized.contains("-mo") {
-            return "zh-Hant"
+        let language = Locale.Language.Components(identifier: identifier.trimmingCharacters(in: .whitespacesAndNewlines))
+        let code = language.languageCode?.identifier.lowercased() ?? "en"
+        switch code {
+        case "ja", "en", "ko", "de", "fr", "es", "th", "it", "vi", "id":
+            return code
+        case "pt":
+            return "pt-BR"
+        case "zh":
+            switch language.script?.identifier {
+            case "Hant": return "zh-Hant"
+            case "Hans": return "zh-Hans"
+            default:
+                return ["TW", "HK", "MO"].contains(language.region?.identifier ?? "") ? "zh-Hant" : "zh-Hans"
+            }
+        default:
+            return "en"
         }
-        if normalized.hasPrefix("zh") {
-            return "zh-Hans"
-        }
-        return "en"
     }
     
     /// PersonNameComponentsから表示名を構築

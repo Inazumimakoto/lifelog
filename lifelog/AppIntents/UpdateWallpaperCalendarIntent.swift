@@ -15,6 +15,7 @@ struct UpdateWallpaperCalendarIntent: AppIntent {
     static var openAppWhenRun = false
 
     func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> & ProvidesDialog {
+        await MonetizationService.shared.resolveAccessIfNeeded()
         let canUseWallpaperCalendar = await MainActor.run {
             MonetizationService.shared.canUseWallpaperCalendar
         }

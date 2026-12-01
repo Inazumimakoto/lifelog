@@ -1,0 +1,75 @@
+{
+  "triptych": {
+    "slide1": {
+      "id": "01-concept-hero",
+      "title": "用这一个应用管理每一天",
+      "keywords": ["日记", "日程", "习惯", "健康", "购物", "信件"]
+    },
+    "slide2": {
+      "id": "02-review-calendar",
+      "title": "用照片和心情\n一眼回顾整个月份",
+      "capture": "01-review-calendar.png"
+    },
+    "slide3": {
+      "id": "03-lockscreen-and-today",
+      "title": "不用打开应用\n在锁屏直接看日程",
+      "lockscreenCapture": "03-wallpaper-lockscreen.png",
+      "todayCapture": "02-today.png"
+    }
+  },
+  "singles": [
+    {
+      "id": "04-schedule-calendar",
+      "title": "用彩色分类日历\n整理日程与待办",
+      "theme": "lavender",
+      "layout": "hero-with-widget",
+      "capture": "04-schedule-month.png",
+      "widget": "widget-schedule.png"
+    },
+    {
+      "id": "05-review-map",
+      "title": "把去过的地方\n标记在世界地图上",
+      "theme": "aqua",
+      "layout": "hero-large",
+      "capture": "05-review-map.png"
+    },
+    {
+      "id": "06-habits-grass",
+      "title": "用热力图清晰记录\n每天的习惯坚持",
+      "theme": "mint",
+      "layout": "hero-with-widget",
+      "capture": "06-habits.png",
+      "widget": "widget-habit.png"
+    },
+    {
+      "id": "07-diary-health",
+      "title": "步数睡眠图表与\n照片日记一站汇总",
+      "theme": "warm",
+      "layout": "dual-overlap",
+      "capture": "07-diary-detail.png",
+      "secondaryCapture": "07b-health.png"
+    },
+    {
+      "id": "08-shopping-list",
+      "title": "按店铺分类整理\n日常购物清单",
+      "theme": "teal",
+      "layout": "hero-large",
+      "capture": "09-shopping.png"
+    },
+    {
+      "id": "09-future-letter",
+      "title": "在指定日期送达的\n未来信件与共享信",
+      "theme": "amber",
+      "layout": "hero-large",
+      "capture": "08-letters.png"
+    },
+    {
+      "id": "10-countdown",
+      "title": "旅行、考试与纪念日\n倒数剩余天数",
+      "theme": "rose",
+      "layout": "hero-with-widget",
+      "capture": "10-countdown.png",
+      "widget": "widget-anniversary.png"
+    }
+  ]
+}

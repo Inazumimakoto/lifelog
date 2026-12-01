@@ -1,7 +1,7 @@
 "CFBundleName" = "lifelify";
 "NSCalendarsFullAccessUsageDescription" = "外部カレンダーの予定を読み取ってホームとカレンダーに表示するために使用します。";
 "NSCalendarsUsageDescription" = "外部カレンダーの予定を読み取ってTodayで表示するために使用します。";
-"NSFaceIDUsageDescription" = "アプリのロック解除に使用します";
+"NSFaceIDUsageDescription" = "lifelifyのロックを解除し、保護された日記やメモを表示するために使用します。";
 "NSHealthShareUsageDescription" = "ヘルスケアの歩数、睡眠、アクティビティを読み取り、日ごとの記録やグラフに表示します。";
 "NSHealthUpdateUsageDescription" = "このアプリはヘルスケアデータを書き込みません。";
 "NSLocationWhenInUseUsageDescription" = "現在地を使ってホームに天気を表示したり、日記に記録する場所を地図で選んだりできます。";

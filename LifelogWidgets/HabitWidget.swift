@@ -533,7 +533,13 @@ struct HabitWidgetEntryView: View {
     @Environment(\.colorScheme) private var colorScheme
     var entry: HabitProvider.Entry
 
-    private let dayLabels = ["日", "月", "火", "水", "木", "金", "土"]
+    private var dayLabels: [String] {
+        let calendar = Calendar.autoupdatingCurrent
+        let symbols = calendar.veryShortStandaloneWeekdaySymbols
+        let labels = symbols.count == 7 ? symbols : (1...7).map { $0.formatted() }
+        let firstWeekdayIndex = max(0, min(6, calendar.firstWeekday - 1))
+        return Array(labels[firstWeekdayIndex...]) + labels.prefix(firstWeekdayIndex)
+    }
 
     var body: some View {
         GeometryReader { proxy in
@@ -612,7 +618,7 @@ struct HabitWidgetEntryView: View {
     private func dayHeader(metrics: HabitWidgetLayoutMetrics) -> some View {
         HStack(spacing: metrics.columnSpacing) {
             Spacer().frame(width: metrics.leadingColumnWidth)
-            ForEach(dayLabels, id: \.self) { day in
+            ForEach(Array(dayLabels.enumerated()), id: \.offset) { _, day in
                 Text(day)
                     .font(.system(size: metrics.dayFontSize, weight: .semibold, design: .rounded))
                     .foregroundStyle(.secondary)

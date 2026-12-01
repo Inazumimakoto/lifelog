@@ -1,0 +1,7 @@
+"CFBundleName" = "lifelify";
+"NSCalendarsFullAccessUsageDescription" = "lifelify อ่านกิจกรรมจากปฏิทินของคุณเพื่อแสดงในหน้าหลักและปฏิทินของแอป";
+"NSCalendarsUsageDescription" = "lifelify อ่านกิจกรรมจากปฏิทินของคุณเพื่อแสดงในหน้าสรุปวันนี้";
+"NSFaceIDUsageDescription" = "ใช้ Face ID เพื่อปลดล็อก lifelify และเปิดดูไดอารีและโน้ตที่มีการป้องกัน";
+"NSHealthShareUsageDescription" = "lifelify อ่านจำนวนก้าว ข้อมูลการนอนหลับ และกิจกรรมจากแอปสุขภาพเพื่อแสดงในสรุปรายวันและกราฟ";
+"NSHealthUpdateUsageDescription" = "lifelify จะไม่เขียนข้อมูลลงในแอปสุขภาพ";
+"NSLocationWhenInUseUsageDescription" = "lifelify ใช้ตำแหน่งของคุณเพื่อแสดงสภาพอากาศในหน้าหลัก และแสดงจุดที่คุณอยู่บนแผนที่เมื่อเพิ่มสถานที่ในไดอารี";

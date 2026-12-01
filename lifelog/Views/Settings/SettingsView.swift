@@ -7,6 +7,7 @@
 
 import SwiftUI
 import MessageUI
+import StoreKit
 import WidgetKit
 
 struct SettingsView: View {
@@ -36,6 +37,9 @@ struct SettingsView: View {
     @State private var showPATHelp = false
     @State private var showPaywall = false
     @State private var premiumAlertMessage: String?
+    @State private var showManageSubscriptions = false
+    @State private var isRestoringPurchases = false
+    @State private var restorePurchasesError: String?
     @State private var currentStorageSize: Int64 = 0
     @State private var didHandleInitialWallpaperCalendarNavigation = false
     @State private var showStartupDiagnostics = false
@@ -72,6 +76,9 @@ struct SettingsView: View {
     
     var body: some View {
         Form {
+            if !monetization.isJapanStorefront {
+                premiumSection
+            }
             calendarSettingsSection
             appSettingsSection
             
@@ -334,6 +341,9 @@ struct SettingsView: View {
                     Text("日本 (JP)").tag("JP")
                     Text("米国 (US)").tag("US")
                     Text("英国 (GB)").tag("GB")
+                    if let code = monetization.debugStorefrontCountryCode, !["JP", "US", "GB"].contains(code) {
+                        Text(verbatim: code).tag(code)
+                    }
                 }
 
                 Toggle("プレミアム強制ON", isOn: debugForcePremiumBinding)
@@ -458,6 +468,15 @@ struct SettingsView: View {
         }
         .sheet(isPresented: $showPaywall) {
             PremiumPaywallView()
+        }
+        .manageSubscriptionsSheet(isPresented: $showManageSubscriptions)
+        .alert("お知らせ", isPresented: Binding(
+            get: { restorePurchasesError != nil },
+            set: { if !$0 { restorePurchasesError = nil } }
+        )) {
+            Button("OK") { }
+        } message: {
+            Text(restorePurchasesError ?? "")
         }
         .alert("プレミアム機能", isPresented: Binding(
             get: { premiumAlertMessage != nil },
@@ -595,6 +614,39 @@ struct SettingsView: View {
                 }
             }
             .foregroundStyle(.primary)
+        }
+    }
+
+    private var premiumSection: some View {
+        Section("lifelify Premium") {
+            if monetization.isPremiumUnlocked {
+                Label("プレミアムが有効です", systemImage: "checkmark.seal.fill")
+                Button("サブスクリプションを管理") {
+                    showManageSubscriptions = true
+                }
+                Button {
+                    _Concurrency.Task { await restorePremiumPurchases() }
+                } label: {
+                    HStack {
+                        Text("購入を復元")
+                        if isRestoringPurchases { ProgressView() }
+                    }
+                }
+                .disabled(isRestoringPurchases)
+            } else {
+                Button("プレミアムプランを見る") { showPaywall = true }
+            }
+        }
+    }
+
+    private func restorePremiumPurchases() async {
+        guard !isRestoringPurchases else { return }
+        isRestoringPurchases = true
+        defer { isRestoringPurchases = false }
+        if await monetization.restorePurchases() {
+            ToastManager.shared.show(emoji: "✓", message: String(localized: "購入を復元しました。"))
+        } else {
+            restorePurchasesError = monetization.errorMessage
         }
     }
 

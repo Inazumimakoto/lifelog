@@ -2,7 +2,7 @@ import Foundation
 
 /// Product limits shared by native capture and editing. Existing data is never truncated.
 nonisolated struct MonetizationPolicy: Equatable, Sendable {
-    static let isBillingTemporarilyDisabled = true
+    static let isBillingTemporarilyDisabled = false
     static let freeHabitLimit = 3
     static let freeCountdownLimit = 1
 
@@ -10,8 +10,23 @@ nonisolated struct MonetizationPolicy: Equatable, Sendable {
 
     init(billingDisabled: Bool = Self.isBillingTemporarilyDisabled,
          storefrontCountryCode: String, hasPremiumEntitlement: Bool) {
-        isPremiumUnlocked = billingDisabled || storefrontCountryCode.uppercased() == "JP" || hasPremiumEntitlement
+        isPremiumUnlocked = billingDisabled || Self.isJapanStorefront(countryCode: storefrontCountryCode)
+            || hasPremiumEntitlement
     }
+
+    static func isJapanStorefront(countryCode: String) -> Bool {
+        let code = countryCode.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+        return code == "JP" || code == "JPN"
+    }
+
+    var canUseHabitGrass: Bool { isPremiumUnlocked }
+    var canUseReviewMap: Bool { isPremiumUnlocked }
+    var canUseDiaryLocation: Bool { isPremiumUnlocked }
+    var canUseLetters: Bool { isPremiumUnlocked }
+    var canUseWallpaperCalendar: Bool { isPremiumUnlocked }
+    var canUseWidgets: Bool { isPremiumUnlocked }
+    var canUseCustomTheme: Bool { isPremiumUnlocked }
+    var canUseDiaryVideo: Bool { isPremiumUnlocked }
 
     var activeHabitLimit: Int? { isPremiumUnlocked ? nil : Self.freeHabitLimit }
     // The existing native "countdown" screen counts all anniversary rows, including "since".

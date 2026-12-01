@@ -33,6 +33,54 @@
             "state": "translated",
             "value": "復原記錄"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einträge wiederherstellen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récupérer les données"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperar registros"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperar registros"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กู้คืนบันทึก"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recupera i dati"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khôi phục bản ghi"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulihkan catatan"
+          }
         }
       }
     },
@@ -67,6 +115,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "副本儲存時間"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gespeichert am"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date de sauvegarde"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fecha de la copia"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data da cópia"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วันที่บันทึกสำเนา"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data di salvataggio"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thời điểm lưu bản sao"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waktu penyimpanan"
           }
         }
       }
@@ -103,6 +199,54 @@
             "state": "translated",
             "value": "保留的記錄"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesicherte Kopien"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copies sauvegardées"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copias guardadas"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cópias salvas"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สำเนาที่บันทึกไว้"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie salvate"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bản sao đã lưu"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salinan tersimpan"
+          }
         }
       }
     },
@@ -137,6 +281,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "取消"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbrechen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยกเลิก"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annulla"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hủy"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batalkan"
           }
         }
       }
@@ -173,6 +365,54 @@
             "state": "translated",
             "value": "要從這份副本復原記錄嗎？"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einträge aus dieser Kopie wiederherstellen?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récupérer les données de cette copie ?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Recuperar los registros de esta copia?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperar os registros desta cópia?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กู้คืนบันทึกจากสำเนานี้หรือไม่"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperare i dati da questa copia?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khôi phục bản ghi từ bản sao này?"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulihkan catatan dari salinan ini?"
+          }
         }
       }
     },
@@ -207,6 +447,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "日記"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tagebucheinträge"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrées du journal"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entradas del diario"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entradas do diário"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายการไดอารี"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voci del diario"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bài nhật ký"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entri jurnal"
           }
         }
       }
@@ -243,6 +531,54 @@
             "state": "translated",
             "value": "此裝置上找不到可用於復原的檔案。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf diesem Gerät wurden keine Dateien zur Wiederherstellung gefunden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun fichier de récupération trouvé sur cet appareil."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se han encontrado archivos de recuperación en este dispositivo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhum arquivo de recuperação foi encontrado neste dispositivo."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่พบไฟล์สำหรับกู้คืนในอุปกรณ์นี้"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun file di recupero trovato su questo dispositivo."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tìm thấy tệp khôi phục trên thiết bị này."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ditemukan berkas pemulihan di perangkat ini."
+          }
         }
       }
     },
@@ -277,6 +613,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "行程"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termine"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Événements"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eventos"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eventos"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กิจกรรม"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eventi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sự kiện"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acara"
           }
         }
       }
@@ -313,6 +697,54 @@
             "state": "translated",
             "value": "系統會優先保留現有記錄，並從這份副本補上缺少的記錄。原始復原檔案也會保留在裝置上。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine aktuellen Einträge haben Vorrang. Fehlende Einträge werden aus dieser Kopie ergänzt. Die ursprünglichen Wiederherstellungsdateien bleiben auf deinem Gerät."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos données actuelles sont prioritaires. Seuls les éléments manquants seront ajoutés depuis cette copie. Les fichiers de récupération d’origine resteront sur cet appareil."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus registros actuales tienen prioridad. Se añadirán los que falten a partir de esta copia. Los archivos de recuperación originales se conservarán en el dispositivo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus registros atuais têm prioridade. Os registros que faltam serão adicionados a partir desta cópia. Os arquivos de recuperação originais ficarão no dispositivo."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ระบบจะเก็บบันทึกปัจจุบันไว้ แล้วเพิ่มเฉพาะบันทึกที่ขาดหายจากสำเนานี้ ไฟล์กู้คืนต้นฉบับจะยังอยู่ในอุปกรณ์"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I dati attuali hanno la precedenza. Da questa copia verranno aggiunti solo i dati mancanti. I file di recupero originali resteranno sul dispositivo."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các bản ghi hiện tại được ưu tiên. Chỉ những bản ghi còn thiếu mới được thêm từ bản sao này. Các tệp khôi phục gốc vẫn được giữ trên thiết bị."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catatan saat ini diutamakan. Catatan yang belum ada akan ditambahkan dari salinan ini. Berkas pemulihan asli tetap tersimpan di perangkat."
+          }
         }
       }
     },
@@ -347,6 +779,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在讀取記錄的副本…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopie deiner Einträge wird gelesen …"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture de la copie de vos données…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leyendo la copia de tus registros…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lendo a cópia dos seus registros…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังอ่านสำเนาบันทึก…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lettura della copia dei dati…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang đọc bản sao của các bản ghi…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membaca salinan catatan…"
           }
         }
       }
@@ -383,6 +863,54 @@
             "state": "translated",
             "value": "無法讀取這份副本。如需復原協助，請透過設定中的意見回饋與我們聯絡。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Kopie konnte nicht gelesen werden. Wenn du Hilfe bei der Wiederherstellung brauchst, kontaktiere uns über die Feedbackfunktion in den Einstellungen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de lire cette copie. Pour obtenir de l’aide, contactez-nous via la rubrique de commentaires dans les réglages de l’app."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido leer esta copia. Si necesitas ayuda para recuperarla, escríbenos desde la sección de comentarios de los ajustes de la app."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível ler esta cópia. Para obter ajuda com a recuperação, fale conosco pela opção de feedback nos ajustes do app."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อ่านสำเนานี้ไม่ได้ หากต้องการความช่วยเหลือในการกู้คืน โปรดติดต่อเราผ่านเมนูส่งความคิดเห็นในการตั้งค่าแอป"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile leggere questa copia. Per ricevere assistenza, contattaci dalla sezione dedicata al feedback nelle impostazioni dell’app."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể đọc bản sao này. Nếu cần hỗ trợ khôi phục, hãy liên hệ qua mục góp ý trong phần cài đặt của ứng dụng."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salinan ini tidak dapat dibaca. Untuk mendapatkan bantuan pemulihan, hubungi kami melalui menu masukan di pengaturan aplikasi."
+          }
         }
       }
     },
@@ -417,6 +945,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "找不到這個日期的資料庫檔案。如果有其他日期的副本，請查看其他副本。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datenbankdatei für dieses Datum fehlt. Falls eine weitere Kopie aufgeführt ist, prüfe diese."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier de base de données de cette date est introuvable. Si une autre copie figure dans la liste, consultez-la."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta el archivo de base de datos de esta fecha. Si hay otra copia en la lista, consúltala."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O arquivo de banco de dados desta data não foi encontrado. Se houver outra cópia na lista, verifique-a."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่พบไฟล์ฐานข้อมูลของวันที่นี้ หากมีสำเนาของวันอื่นในรายการ ให้ลองเปิดสำเนานั้น"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manca il file del database per questa data. Se è disponibile un’altra copia, controlla quella."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tìm thấy tệp cơ sở dữ liệu của ngày này. Nếu có bản sao của ngày khác trong danh sách, hãy kiểm tra bản đó."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berkas basis data untuk tanggal ini tidak ditemukan. Jika ada salinan lain dalam daftar, periksa salinan tersebut."
           }
         }
       }
@@ -453,6 +1029,54 @@
             "state": "translated",
             "value": "沒有可加入的記錄。您可以繼續使用現有記錄。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es gibt keine fehlenden Einträge. Du kannst deine aktuellen Einträge weiterverwenden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune donnée à ajouter. Vous pouvez continuer à utiliser vos données actuelles."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay registros que añadir. Puedes seguir usando tus registros actuales."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não há registros para adicionar. Você pode continuar usando seus registros atuais."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่มีบันทึกที่ต้องเพิ่ม คุณใช้บันทึกปัจจุบันต่อได้เลย"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun dato da aggiungere. Puoi continuare a usare i dati attuali."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có bản ghi nào cần thêm. Bạn có thể tiếp tục dùng các bản ghi hiện tại."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada catatan yang perlu ditambahkan. Anda dapat terus menggunakan catatan saat ini."
+          }
         }
       }
     },
@@ -487,6 +1111,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "這份副本中沒有可讀取的記錄。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Kopie enthält keine lesbaren Einträge."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette copie ne contient aucune donnée lisible."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta copia no contiene registros legibles."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta cópia não contém registros legíveis."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สำเนานี้ไม่มีบันทึกที่อ่านได้"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa copia non contiene dati leggibili."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bản sao này không có bản ghi nào đọc được."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salinan ini tidak berisi catatan yang dapat dibaca."
           }
         }
       }
@@ -523,6 +1195,54 @@
             "state": "translated",
             "value": "其他記錄與設定"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weitere Einträge und Einstellungen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autres données et réglages"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otros registros y ajustes"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outros registros e ajustes"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกและการตั้งค่าอื่น ๆ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altri dati e impostazioni"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bản ghi và cài đặt khác"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catatan dan pengaturan lainnya"
+          }
         }
       }
     },
@@ -557,6 +1277,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "從副本讀取的記錄"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einträge in dieser Kopie"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Données trouvées dans cette copie"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registros encontrados en esta copia"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registros encontrados nesta cópia"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกที่พบในสำเนานี้"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dati trovati in questa copia"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bản ghi tìm thấy trong bản sao này"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catatan yang ditemukan dalam salinan ini"
           }
         }
       }
@@ -593,6 +1361,54 @@
             "state": "translated",
             "value": "復原的記錄已儲存。請結束 lifelify，再重新開啟查看。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die wiederhergestellten Einträge wurden gespeichert. Beende lifelify und öffne die App erneut, um sie zu sehen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les données récupérées ont été enregistrées. Quittez lifelify, puis rouvrez l’app pour les consulter."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se han guardado los registros recuperados. Cierra lifelify y vuelve a abrir la app para verlos."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os registros recuperados foram salvos. Feche o lifelify e abra o app novamente para vê-los."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกข้อมูลที่กู้คืนแล้ว ปิด lifelify แล้วเปิดอีกครั้งเพื่อดูบันทึก"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I dati recuperati sono stati salvati. Chiudi lifelify e riapri l’app per visualizzarli."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã lưu các bản ghi vừa khôi phục. Hãy thoát lifelify rồi mở lại để xem."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catatan yang dipulihkan sudah disimpan. Tutup lifelify, lalu buka kembali untuk melihatnya."
+          }
         }
       }
     },
@@ -627,6 +1443,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在復原記錄…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einträge werden wiederhergestellt …"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récupération de vos données…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperando tus registros…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperando seus registros…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังกู้คืนบันทึก…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recupero dei dati in corso…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang khôi phục bản ghi…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memulihkan catatan…"
           }
         }
       }
@@ -663,6 +1527,54 @@
             "state": "translated",
             "value": "重新檢查"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut prüfen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier à nouveau"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a comprobar"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificar novamente"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตรวจสอบอีกครั้ง"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla di nuovo"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra lại"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa lagi"
+          }
         }
       }
     },
@@ -697,6 +1609,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "無法完成記錄復原。請確認裝置的可用空間，再試一次。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Wiederherstellung konnte nicht abgeschlossen werden. Prüfe den freien Speicherplatz und versuche es erneut."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La récupération a échoué. Vérifiez l’espace disponible sur votre appareil et réessayez."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido completar la recuperación. Comprueba el espacio disponible en el dispositivo e inténtalo de nuevo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível concluir a recuperação. Verifique o espaço disponível no dispositivo e tente novamente."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กู้คืนไม่สำเร็จ โปรดตรวจสอบพื้นที่ว่างในอุปกรณ์แล้วลองอีกครั้ง"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile completare il recupero. Controlla lo spazio disponibile sul dispositivo e riprova."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể hoàn tất khôi phục. Hãy kiểm tra dung lượng trống trên thiết bị rồi thử lại."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemulihan tidak dapat diselesaikan. Periksa ruang kosong di perangkat, lalu coba lagi."
           }
         }
       }
@@ -733,6 +1693,54 @@
             "state": "translated",
             "value": "無法開啟儲存位置。請解鎖裝置後再試一次。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Speicherort konnte nicht geöffnet werden. Entsperre dein Gerät und versuche es erneut."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d’accéder au dossier de stockage. Déverrouillez votre appareil et réessayez."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido abrir la ubicación de almacenamiento. Desbloquea el dispositivo e inténtalo de nuevo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível abrir o local de armazenamento. Desbloqueie o dispositivo e tente novamente."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิดตำแหน่งจัดเก็บไม่ได้ โปรดปลดล็อกอุปกรณ์แล้วลองอีกครั้ง"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile accedere alla cartella di archiviazione. Sblocca il dispositivo e riprova."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể mở nơi lưu trữ. Hãy mở khóa thiết bị rồi thử lại."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokasi penyimpanan tidak dapat dibuka. Buka kunci perangkat, lalu coba lagi."
+          }
         }
       }
     },
@@ -767,6 +1775,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在尋找此裝置上保留的副本…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerät wird nach gesicherten Kopien durchsucht …"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche de copies sauvegardées sur cet appareil…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando copias guardadas en este dispositivo…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando cópias salvas neste dispositivo…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังค้นหาสำเนาที่บันทึกไว้ในอุปกรณ์นี้…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricerca delle copie salvate sul dispositivo…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang tìm bản sao đã lưu trên thiết bị này…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mencari salinan tersimpan di perangkat ini…"
           }
         }
       }
@@ -803,6 +1859,54 @@
             "state": "translated",
             "value": "請選擇日期與時間，查看該份副本中的記錄。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle ein Datum, um die Einträge in dieser Kopie zu sehen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez une date pour voir les données de la copie correspondante."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una fecha para ver los registros que contiene esa copia."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha uma data para ver quais registros a cópia contém."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกวันที่เพื่อดูบันทึกที่อยู่ในสำเนานั้น"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli una data per vedere i dati contenuti nella copia."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn một ngày để xem các bản ghi trong bản sao tương ứng."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih tanggal untuk melihat catatan yang ada dalam salinan tersebut."
+          }
         }
       }
     },
@@ -837,6 +1941,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "已復原 %lld 筆記錄。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederhergestellte Einträge: %lld."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Données récupérées : %lld."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registros recuperados: %lld."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registros recuperados: %lld."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กู้คืนบันทึกแล้ว %lld รายการ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dati recuperati: %lld."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số bản ghi đã khôi phục: %lld."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jumlah catatan yang dipulihkan: %lld."
           }
         }
       }
@@ -873,6 +2025,54 @@
             "state": "translated",
             "value": "待辦事項"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufgaben"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tâches"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tareas"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarefas"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "งาน"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attività"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Việc cần làm"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tugas"
+          }
         }
       }
     },
@@ -908,6 +2108,54 @@
             "state": "translated",
             "value": "復原先前的記錄"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frühere Einträge wiederherstellen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récupérer des données antérieures"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperar registros anteriores"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperar registros anteriores"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กู้คืนบันทึกก่อนหน้า"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recupera i dati precedenti"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khôi phục bản ghi trước đây"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulihkan catatan sebelumnya"
+          }
         }
       }
     },
@@ -942,6 +2190,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "無法複製復原檔案。請解鎖裝置並確認可用空間，再試一次。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Wiederherstellungsdateien konnten nicht kopiert werden. Entsperre dein Gerät, prüfe den freien Speicherplatz und versuche es erneut."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de copier les fichiers de récupération. Déverrouillez votre appareil, vérifiez l’espace disponible et réessayez."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se han podido copiar los archivos de recuperación. Desbloquea el dispositivo, comprueba el espacio disponible e inténtalo de nuevo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível copiar os arquivos de recuperação. Desbloqueie o dispositivo, verifique o espaço disponível e tente novamente."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คัดลอกไฟล์กู้คืนไม่ได้ โปรดปลดล็อกอุปกรณ์ ตรวจสอบพื้นที่ว่าง แล้วลองอีกครั้ง"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile copiare i file di recupero. Sblocca il dispositivo, controlla lo spazio disponibile e riprova."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể sao chép các tệp khôi phục. Hãy mở khóa thiết bị, kiểm tra dung lượng trống rồi thử lại."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berkas pemulihan tidak dapat disalin. Buka kunci perangkat, periksa ruang kosong, lalu coba lagi."
           }
         }
       }

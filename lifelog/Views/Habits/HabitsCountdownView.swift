@@ -29,6 +29,7 @@ struct HabitsCountdownView: View {
     @State private var showSettings = false
     @State private var showHabitReorder = false
     @State private var showAnniversaryReorder = false
+    @State private var pendingAddLimitMessage: String?
     @State private var premiumAlertMessage: String?
     @State private var showPaywall = false
     @AppStorage("githubUsername") private var githubUsername: String = ""
@@ -58,16 +59,24 @@ struct HabitsCountdownView: View {
             .padding()
         }
         .navigationTitle("習慣とカウントダウン")
-        .sheet(isPresented: $showHabitEditor) {
+        .sheet(isPresented: $showHabitEditor, onDismiss: presentAddLimitAlertIfNeeded) {
             NavigationStack {
                 HabitEditorView { habit in
+                    guard monetization.canAddHabit(activeHabitCount: habitsViewModel.habits.count) else {
+                        pendingAddLimitMessage = monetization.habitLimitMessage()
+                        return
+                    }
                     habitsViewModel.addHabit(habit)
                 }
             }
         }
-        .sheet(isPresented: $showAnniversaryEditor) {
+        .sheet(isPresented: $showAnniversaryEditor, onDismiss: presentAddLimitAlertIfNeeded) {
             NavigationStack {
                 AnniversaryEditorView { anniversary in
+                    guard monetization.canAddCountdown(currentCount: anniversaryViewModel.rows.count) else {
+                        pendingAddLimitMessage = monetization.countdownLimitMessage()
+                        return
+                    }
                     anniversaryViewModel.add(anniversary)
                 }
             }
@@ -113,15 +122,17 @@ struct HabitsCountdownView: View {
         }
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
-                Button {
-                    if displayMode == .habits {
-                        showHabitReorder = true
-                    } else {
-                        showAnniversaryReorder = true
+                if canReorder {
+                    Button {
+                        if displayMode == .habits {
+                            showHabitReorder = true
+                        } else {
+                            showAnniversaryReorder = true
+                        }
+                    } label: {
+                        Image(systemName: "arrow.up.arrow.down")
+                            .foregroundStyle(.primary)
                     }
-                } label: {
-                    Image(systemName: "arrow.up.arrow.down")
-                        .foregroundStyle(.primary)
                 }
                 Button {
                     showSettings = true
@@ -161,6 +172,20 @@ struct HabitsCountdownView: View {
         } message: {
             Text(premiumAlertMessage ?? "")
         }
+    }
+
+    private var canReorder: Bool {
+        switch displayMode {
+        case .habits: visibleHabitStatuses.count > 1
+        case .countdown: visibleCountdownRows.count > 1
+        case .github: false
+        }
+    }
+
+    private func presentAddLimitAlertIfNeeded() {
+        guard let pendingAddLimitMessage else { return }
+        premiumAlertMessage = pendingAddLimitMessage
+        self.pendingAddLimitMessage = nil
     }
 
     private var yearlyHeatmapSection: some View {
@@ -302,10 +327,11 @@ struct HabitsCountdownView: View {
                             .cornerRadius(8)
                         }
                         .dropDestination(for: String.self) { items, _ in
+                            let visibleStatuses = visibleHabitStatuses
                             guard let draggedID = items.first,
                                   let draggedUUID = UUID(uuidString: draggedID),
-                                  let fromIndex = habitsViewModel.statuses.firstIndex(where: { $0.habit.id == draggedUUID }),
-                                  let toIndex = habitsViewModel.statuses.firstIndex(where: { $0.habit.id == status.habit.id }) else {
+                                  let fromIndex = visibleStatuses.firstIndex(where: { $0.habit.id == draggedUUID }),
+                                  let toIndex = visibleStatuses.firstIndex(where: { $0.habit.id == status.habit.id }) else {
                                 return false
                             }
                             if fromIndex != toIndex {
@@ -467,19 +493,19 @@ extension HabitsCountdownView {
         // ストリークに応じた絵文字とメッセージ
         let (emoji, message): (String, String?) = {
             if current > 365 {
-                return ("🌟", "限界突破中！")
+                return ("🌟", String(localized: "限界突破中！"))
             } else if current == 365 {
-                return ("🌟", "1年達成！")
+                return ("🌟", String(localized: "1年達成！"))
             } else if current >= 200 {
-                return ("🎖️", "レジェンド！")
+                return ("🎖️", String(localized: "レジェンド！"))
             } else if current >= 100 {
-                return ("👑", "100日突破！")
+                return ("👑", String(localized: "100日突破！"))
             } else if current >= 50 {
-                return ("🏆", "すごい！")
+                return ("🏆", String(localized: "すごい！"))
             } else if current >= 30 {
-                return ("🔥", "1ヶ月！")
+                return ("🔥", String(localized: "1ヶ月！"))
             } else if current >= 21 {
-                return ("🔥", "3週間！")
+                return ("🔥", String(localized: "3週間！"))
             } else if current >= 14 {
                 return ("🔥", nil)
             } else if current >= 7 {
@@ -487,7 +513,7 @@ extension HabitsCountdownView {
             } else if current >= 3 {
                 return ("💪", nil)
             } else if current == 0 && best > 0 {
-                return ("📈", "最高\(best)日")
+                return ("📈", nil)
             } else {
                 return ("", nil)
             }
@@ -855,19 +881,28 @@ struct HabitDaySummarySheet: View {
 // MARK: - 習慣並び替えビュー
 private struct HabitReorderView: View {
     @Environment(\.dismiss) private var dismiss
+    @ObservedObject private var monetization = MonetizationService.shared
     @ObservedObject var habitsViewModel: HabitsViewModel
-    
+
+    private var visibleHabits: ArraySlice<Habit> {
+        let habits = habitsViewModel.habits
+        return habits.prefix(monetization.isPremiumUnlocked ? habits.count : monetization.freeHabitLimit)
+    }
+
     var body: some View {
         List {
-            ForEach(habitsViewModel.habits) { habit in
+            ForEach(visibleHabits) { habit in
                 HStack {
                     Circle()
                         .fill(Color(hex: habit.colorHex) ?? .accentColor)
                         .frame(width: 10, height: 10)
                     Text(habit.title)
                 }
+                .moveDisabled(visibleHabits.count <= 1)
             }
             .onMove { source, destination in
+                let count = visibleHabits.count
+                guard count > 1, let last = source.last, last < count, (0...count).contains(destination) else { return }
                 habitsViewModel.moveHabit(from: source, to: destination)
             }
         }
@@ -885,14 +920,23 @@ private struct HabitReorderView: View {
 // MARK: - カウントダウン並び替えビュー
 private struct AnniversaryReorderView: View {
     @Environment(\.dismiss) private var dismiss
+    @ObservedObject private var monetization = MonetizationService.shared
     @ObservedObject var anniversaryViewModel: AnniversaryViewModel
-    
+
+    private var visibleRows: ArraySlice<AnniversaryViewModel.Row> {
+        let rows = anniversaryViewModel.rows
+        return rows.prefix(monetization.isPremiumUnlocked ? rows.count : monetization.freeCountdownLimit)
+    }
+
     var body: some View {
         List {
-            ForEach(anniversaryViewModel.rows) { row in
+            ForEach(visibleRows) { row in
                 Text(row.anniversary.title)
+                    .moveDisabled(visibleRows.count <= 1)
             }
             .onMove { source, destination in
+                let count = visibleRows.count
+                guard count > 1, let last = source.last, last < count, (0...count).contains(destination) else { return }
                 anniversaryViewModel.move(from: source, to: destination)
             }
         }

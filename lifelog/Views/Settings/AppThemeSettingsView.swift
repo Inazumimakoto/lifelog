@@ -6,13 +6,27 @@ struct AppThemeSettingsView: View {
     @AppStorage(AppIconPalette.followsThemeKey) private var iconFollowsTheme = true
     @Environment(\.deviceColorScheme) private var deviceColorScheme
     @EnvironmentObject private var appIconCoordinator: AppIconCoordinator
+    @ObservedObject private var monetization = MonetizationService.shared
+    @State private var showPaywall = false
+    @State private var isEditingIcon = false
 
     private var selection: AppTheme.Selection {
         AppTheme.Selection(storedValue: storedSelection, legacyBackground: legacyBackground)
+            .effective(canUseCustomTheme: monetization.canUseCustomTheme)
     }
 
     var body: some View {
         Form {
+            if !monetization.canUseCustomTheme {
+                Section {
+                    PremiumLockCard(
+                        title: String(localized: "アプリテーマ・アイコン変更を解放"),
+                        message: String(localized: "アプリのテーマやアイコンを変更するには、プレミアムプランが必要です。"),
+                        actionTitle: String(localized: "プレミアムプランを見る"),
+                        action: { showPaywall = true }
+                    )
+                }
+            }
             iconSection
             Section {
                 themeButton("appTheme.system", choice: .system) {
@@ -34,7 +48,9 @@ struct AppThemeSettingsView: View {
             }
             Section {
                 ColorPicker("背景色", selection: backgroundColor, supportsOpacity: false)
+                    .disabled(!monetization.canUseCustomTheme)
                 ColorPicker("appTheme.accentColor", selection: accentColor, supportsOpacity: false)
+                    .disabled(!monetization.canUseCustomTheme)
             } header: {
                 Text("appTheme.custom")
             } footer: {
@@ -44,18 +60,38 @@ struct AppThemeSettingsView: View {
         .appThemeBackground()
         .navigationTitle("appTheme.title")
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear { appIconCoordinator.beginEditing() }
-        .onDisappear { appIconCoordinator.endEditing() }
+        .onAppear { updateIconEditing(monetization.canUseCustomTheme) }
+        .onChange(of: monetization.canUseCustomTheme) { _, canUseCustomTheme in
+            updateIconEditing(canUseCustomTheme)
+        }
+        .onDisappear { updateIconEditing(false) }
+        .sheet(isPresented: $showPaywall) {
+            PremiumPaywallView()
+        }
+    }
+
+    private func updateIconEditing(_ editing: Bool) {
+        guard editing != isEditingIcon else { return }
+        isEditingIcon = editing
+        if editing {
+            appIconCoordinator.beginEditing()
+        } else {
+            appIconCoordinator.endEditing()
+        }
     }
 
     private var iconSection: some View {
+        let followsTheme = Binding(
+            get: { monetization.canUseCustomTheme && iconFollowsTheme },
+            set: { if monetization.canUseCustomTheme { iconFollowsTheme = $0 } }
+        )
         let palette = AppIconPalette.resolve(
             selection: selection,
-            followsTheme: iconFollowsTheme,
+            followsTheme: followsTheme.wrappedValue,
             systemColorScheme: deviceColorScheme
         )
         return Section {
-            Toggle(isOn: $iconFollowsTheme) {
+            Toggle(isOn: followsTheme) {
                 HStack(spacing: 12) {
                     AppIconPreview(palette: palette)
                         .frame(width: 48, height: 48)
@@ -63,6 +99,7 @@ struct AppThemeSettingsView: View {
                     Text("appTheme.iconFollowsTheme")
                 }
             }
+            .disabled(!monetization.canUseCustomTheme)
             if let failure = appIconCoordinator.failure {
                 switch failure {
                 case .unsupported:
@@ -85,7 +122,7 @@ struct AppThemeSettingsView: View {
         Binding {
             AppTheme.color(hex: selection.backgroundHex)
         } set: { color in
-            if let hex = AppTheme.hex(from: color) {
+            if monetization.canUseCustomTheme, let hex = AppTheme.hex(from: color) {
                 storedSelection = AppTheme.Selection(backgroundHex: hex, accentHex: selection.accentHex).storedValue
             }
         }
@@ -95,7 +132,7 @@ struct AppThemeSettingsView: View {
         Binding {
             Color(hex: selection.accentHex) ?? .accentColor
         } set: { color in
-            if let hex = AppTheme.hex(from: color) {
+            if monetization.canUseCustomTheme, let hex = AppTheme.hex(from: color) {
                 storedSelection = AppTheme.Selection(backgroundHex: selection.backgroundHex, accentHex: hex).storedValue
             }
         }
@@ -107,8 +144,13 @@ struct AppThemeSettingsView: View {
         @ViewBuilder swatch: () -> some View
     ) -> some View {
         let selected = selection == choice
+        let locked = choice != .system && !monetization.canUseCustomTheme
         return Button {
-            storedSelection = choice.storedValue
+            if locked {
+                showPaywall = true
+            } else if monetization.canUseCustomTheme {
+                storedSelection = choice.storedValue
+            }
         } label: {
             HStack(spacing: 12) {
                 swatch()
@@ -120,6 +162,10 @@ struct AppThemeSettingsView: View {
                     Image(systemName: "checkmark")
                         .fontWeight(.semibold)
                         .accessibilityHidden(true)
+                } else if locked {
+                    Image(systemName: "lock")
+                        .foregroundStyle(.secondary)
+                        .accessibilityLabel(Text("プレミアム機能"))
                 }
             }
             .contentShape(Rectangle())

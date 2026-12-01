@@ -32,15 +32,17 @@ enum SharedPremiumAccess {
 @MainActor
 final class MonetizationService: ObservableObject {
     static let shared = MonetizationService()
+    static let lastConfirmedStorefrontCountryCodeKey = "monetization.lastConfirmedStorefrontCountryCode"
+
+    private static var storefrontDefaults: UserDefaults {
+        UserDefaults(suiteName: PersistenceController.appGroupIdentifier) ?? .standard
+    }
 
     private let subscriptionProductIDs: Set<String> = [
         "com.inazumimakoto.lifelify.premium.monthly",
         "com.inazumimakoto.lifelify.premium.yearly"
     ]
     private let lifetimeProductID = "com.inazumimakoto.lifelify.premium.lifetime"
-    // Temporary release mode: all premium features are unlocked and billing is disabled.
-    private let isBillingTemporarilyDisabled = MonetizationPolicy.isBillingTemporarilyDisabled
-
     private var allPremiumProductIDs: Set<String> {
         var ids = subscriptionProductIDs
         ids.insert(lifetimeProductID)
@@ -48,16 +50,29 @@ final class MonetizationService: ObservableObject {
     }
 
     private var transactionUpdatesTask: _Concurrency.Task<Void, Never>?
+    private var subscriptionUpdatesTask: _Concurrency.Task<Void, Never>?
+    private var storefrontUpdatesTask: _Concurrency.Task<Void, Never>?
+    private var accessResolutionTask: _Concurrency.Task<Void, Never>?
+    private var storeKitStorefrontCountryCode: String?
+    private var storefrontRevision = 0
+    private var productLoadGeneration = 0
+    private var entitlementRefreshGeneration = 0
+    private var appliedEntitlementRefreshGeneration = 0
+    private var verifiedPremiumEntitlement = false
 
-    @Published private var storefrontCountryCode: String = "JP" {
+    @Published private var storefrontCountryCode = MonetizationService.fallbackStorefrontCountryCode() {
         didSet { syncSharedPremiumAccessIfNeeded() }
     }
-    @Published private(set) var hasPremiumEntitlement = MonetizationPolicy.isBillingTemporarilyDisabled {
+    @Published private(set) var hasPremiumEntitlement = false {
+        didSet { syncSharedPremiumAccessIfNeeded() }
+    }
+    @Published private(set) var hasResolvedAccess = MonetizationService.billingDisabled {
         didSet { syncSharedPremiumAccessIfNeeded() }
     }
     @Published private(set) var availableProducts: [Product] = []
     @Published private(set) var isLoadingProducts: Bool = false
-    @Published private(set) var hasLoadedProducts = MonetizationPolicy.isBillingTemporarilyDisabled
+    @Published private(set) var hasLoadedProducts = false
+    @Published private(set) var productLoadErrorMessage: String?
     @Published var errorMessage: String?
 
     let freeHabitLimit = MonetizationPolicy.freeHabitLimit
@@ -69,13 +84,25 @@ final class MonetizationService: ObservableObject {
 #endif
 
     var isJapanStorefront: Bool {
-        // While billing is paused, only the paywall needs the actual storefront.
-        let country = isBillingDisabled ? currentStorefrontCountry() : storefrontCountryCode
-        return country.uppercased() == "JP"
+        MonetizationPolicy.isJapanStorefront(countryCode: storefrontCountryCode)
+    }
+
+    private static var billingDisabled: Bool {
+#if DEBUG && targetEnvironment(simulator)
+        if ASOScreenshotShowcase.isEnabled { return true }
+#endif
+        return MonetizationPolicy.isBillingTemporarilyDisabled
     }
 
     var isBillingDisabled: Bool {
-        isBillingTemporarilyDisabled
+        Self.billingDisabled
+    }
+
+    private var canSyncSharedPremiumAccess: Bool {
+#if DEBUG
+        if debugStorefrontCountryCode != nil || debugForcePremiumEntitlement { return true }
+#endif
+        return hasResolvedAccess
     }
 
     var isPremiumUnlocked: Bool {
@@ -88,27 +115,35 @@ final class MonetizationService: ObservableObject {
     }
 
     var canUseHabitGrass: Bool {
-        isPremiumUnlocked
+        policy.canUseHabitGrass
     }
 
     var canUseReviewMap: Bool {
-        isPremiumUnlocked
+        policy.canUseReviewMap
     }
 
     var canUseDiaryLocation: Bool {
-        isPremiumUnlocked
+        policy.canUseDiaryLocation
     }
 
     var canUseLetters: Bool {
-        isPremiumUnlocked
+        policy.canUseLetters
     }
 
     var canUseWallpaperCalendar: Bool {
-        isPremiumUnlocked
+        policy.canUseWallpaperCalendar
     }
 
     var canUseWidgets: Bool {
-        isPremiumUnlocked
+        policy.canUseWidgets
+    }
+
+    var canUseCustomTheme: Bool {
+        policy.canUseCustomTheme
+    }
+
+    var canUseDiaryVideo: Bool {
+        policy.canUseDiaryVideo
     }
 
     var diaryPhotoLimit: Int? {
@@ -116,13 +151,15 @@ final class MonetizationService: ObservableObject {
     }
 
     private init() {
-        if isBillingDisabled {
-            syncSharedPremiumAccessIfNeeded()
-            return
-        }
-        storefrontCountryCode = currentStorefrontCountry()
-        syncSharedPremiumAccessIfNeeded()
+#if DEBUG
+        storefrontCountryCode = debugStorefrontCountryCode ?? storefrontCountryCode
+        hasPremiumEntitlement = debugForcePremiumEntitlement
+#endif
+        if canSyncSharedPremiumAccess { syncSharedPremiumAccessIfNeeded() }
+        guard !isBillingDisabled else { return }
         startTransactionListener()
+        startSubscriptionListener()
+        startStorefrontListener()
         _Concurrency.Task {
             await refreshStatus()
         }
@@ -130,20 +167,50 @@ final class MonetizationService: ObservableObject {
 
     deinit {
         transactionUpdatesTask?.cancel()
+        subscriptionUpdatesTask?.cancel()
+        storefrontUpdatesTask?.cancel()
+        accessResolutionTask?.cancel()
     }
 
     func refreshStatus() async {
         guard !isBillingDisabled else { return }
-        errorMessage = nil
-        storefrontCountryCode = currentStorefrontCountry()
-        await refreshEntitlements()
-        if isJapanStorefront == false {
-            await loadProductsIfNeeded(force: false)
-        } else {
-            availableProducts = []
-            // Force a fresh fetch if storefront later switches from JP to non-JP.
-            hasLoadedProducts = false
+        await refreshAccess()
+        guard !_Concurrency.Task.isCancelled else { return }
+        await loadProductsIfNeeded(force: false)
+    }
+
+    func resolveAccessIfNeeded() async {
+        guard !hasResolvedAccess else { return }
+        await refreshAccess()
+    }
+
+    private func refreshAccess() async {
+        if let accessResolutionTask {
+            await accessResolutionTask.value
+            return
         }
+
+        let task = _Concurrency.Task { [weak self] in
+            guard let self else { return }
+            defer { accessResolutionTask = nil }
+
+            let revision = storefrontRevision
+            let countryCode = await Storefront.current?.countryCode
+            guard !_Concurrency.Task.isCancelled else { return }
+            // An update received during the lookup is newer than this snapshot.
+            if revision == storefrontRevision {
+                if let countryCode, !countryCode.isEmpty {
+                    recordStoreKitStorefrontCountryCode(countryCode)
+                } else {
+                    updateStorefrontCountryCode()
+                }
+            }
+            await refreshEntitlements()
+            guard !_Concurrency.Task.isCancelled else { return }
+            if !hasResolvedAccess { hasResolvedAccess = true }
+        }
+        accessResolutionTask = task
+        await task.value
     }
 
     func canAddHabit(activeHabitCount: Int) -> Bool {
@@ -155,11 +222,11 @@ final class MonetizationService: ObservableObject {
     }
 
     func habitLimitMessage() -> String {
-        String(localized: "海外版の無料プランでは習慣は\(freeHabitLimit)件までです。プレミアムで無制限になります。")
+        String(localized: "無料プランでは習慣は\(freeHabitLimit)件までです。プレミアムで無制限になります。")
     }
 
     func countdownLimitMessage() -> String {
-        String(localized: "海外版の無料プランではカウントダウンは\(freeCountdownLimit)件までです。プレミアムで無制限になります。")
+        String(localized: "無料プランではカウントダウンは\(freeCountdownLimit)件までです。プレミアムで無制限になります。")
     }
 
     func diaryLocationMessage() -> String {
@@ -187,31 +254,23 @@ final class MonetizationService: ObservableObject {
     }
 
     func loadProductsIfNeeded(force: Bool) async {
-        guard !isBillingDisabled else { return }
-
-        if isJapanStorefront {
-            availableProducts = []
-            // Keep products disabled in JP while allowing non-JP to fetch later.
-            hasLoadedProducts = false
-            return
-        }
-
-        if isLoadingProducts {
-            return
-        }
-        if hasLoadedProducts && force == false {
-            return
-        }
-
+        guard !isBillingDisabled, !isJapanStorefront, !isLoadingProducts,
+              force || !hasLoadedProducts else { return }
+        let generation = productLoadGeneration
         isLoadingProducts = true
-        defer { isLoadingProducts = false }
+        productLoadErrorMessage = nil
+        defer {
+            if generation == productLoadGeneration { isLoadingProducts = false }
+        }
 
         do {
             let products = try await Product.products(for: Array(allPremiumProductIDs))
+            guard generation == productLoadGeneration, !_Concurrency.Task.isCancelled else { return }
             availableProducts = sortProducts(products)
-            hasLoadedProducts = true
+            hasLoadedProducts = !products.isEmpty
         } catch {
-            errorMessage = String(localized: "プラン情報の取得に失敗しました。時間をおいて再試行してください。")
+            guard generation == productLoadGeneration, !_Concurrency.Task.isCancelled else { return }
+            productLoadErrorMessage = String(localized: "プラン情報の取得に失敗しました。時間をおいて再試行してください。")
         }
     }
 
@@ -219,14 +278,15 @@ final class MonetizationService: ObservableObject {
         if isBillingDisabled {
             return true
         }
+        guard !isJapanStorefront else { return false }
+        errorMessage = nil
 
         do {
             let result = try await product.purchase()
             switch result {
             case .success(let verification):
                 let transaction = try verify(verification)
-                await transaction.finish()
-                await refreshEntitlements()
+                await processVerifiedTransaction(transaction)
                 return isPremiumUnlocked
             case .pending:
                 errorMessage = String(localized: "購入は保留中です。承認後に有効化されます。")
@@ -246,40 +306,76 @@ final class MonetizationService: ObservableObject {
         if isBillingDisabled {
             return true
         }
+        errorMessage = nil
 
         do {
             try await AppStore.sync()
             await refreshEntitlements()
-            if isPremiumUnlocked == false {
+            if !verifiedPremiumEntitlement {
                 errorMessage = String(localized: "復元できる購入が見つかりませんでした。")
             }
-            return isPremiumUnlocked
+            return verifiedPremiumEntitlement
         } catch {
             errorMessage = String(localized: "購入の復元に失敗しました。しばらくして再試行してください。")
             return false
         }
     }
 
-    private func currentStorefrontCountry() -> String {
+    private static func fallbackStorefrontCountryCode() -> String {
+        fallbackStorefrontCountryCode(paymentQueueCountryCode: SKPaymentQueue.default().storefront?.countryCode,
+                                      defaults: storefrontDefaults,
+                                      localeRegionCode: Locale.current.region?.identifier)
+    }
+
+    static func fallbackStorefrontCountryCode(paymentQueueCountryCode: String?, defaults: UserDefaults,
+                                             localeRegionCode: String?) -> String {
+        if let code = paymentQueueCountryCode, !code.isEmpty {
+            defaults.set(code, forKey: lastConfirmedStorefrontCountryCodeKey)
+            return code
+        }
+        if let code = defaults.string(forKey: lastConfirmedStorefrontCountryCodeKey), !code.isEmpty {
+            return code
+        }
+        return localeRegionCode ?? "JP"
+    }
+
+    private func recordStoreKitStorefrontCountryCode(_ code: String) {
+        storeKitStorefrontCountryCode = code
+        Self.storefrontDefaults.set(code, forKey: Self.lastConfirmedStorefrontCountryCodeKey)
+        updateStorefrontCountryCode()
+    }
+
+    private func updateStorefrontCountryCode() {
+        let actualCountryCode = storeKitStorefrontCountryCode ?? Self.fallbackStorefrontCountryCode()
 #if DEBUG
-        if let debugCode = debugStorefrontCountryCode, debugCode.isEmpty == false {
-            return debugCode
-        }
+        let effectiveCountryCode = debugStorefrontCountryCode ?? actualCountryCode
+#else
+        let effectiveCountryCode = actualCountryCode
 #endif
+        guard effectiveCountryCode != storefrontCountryCode else { return }
+        storefrontCountryCode = effectiveCountryCode
+        productLoadGeneration += 1
+        availableProducts = []
+        hasLoadedProducts = false
+        isLoadingProducts = false
+        productLoadErrorMessage = nil
+    }
 
-        if let code = SKPaymentQueue.default().storefront?.countryCode,
-           code.isEmpty == false {
-            return code.uppercased()
+    private func processVerifiedTransaction(_ transaction: Transaction) async {
+        if transaction.revocationDate == nil, allPremiumProductIDs.contains(transaction.productID) {
+            // A refresh that started before this transaction must not undo its grant.
+            appliedEntitlementRefreshGeneration = entitlementRefreshGeneration
+            verifiedPremiumEntitlement = true
+            updatePremiumEntitlement()
         }
-
-        return (Locale.current.region?.identifier ?? "JP").uppercased()
+        await refreshEntitlements()
+        await transaction.finish()
     }
 
     private func refreshEntitlements() async {
-        if isBillingDisabled {
-            hasPremiumEntitlement = true
-            return
-        }
+        guard !_Concurrency.Task.isCancelled else { return }
+        entitlementRefreshGeneration += 1
+        let generation = entitlementRefreshGeneration
 
         var premium = false
         for await entitlement in Transaction.currentEntitlements {
@@ -289,12 +385,19 @@ final class MonetizationService: ObservableObject {
                 break
             }
         }
+        guard generation > appliedEntitlementRefreshGeneration, !_Concurrency.Task.isCancelled else { return }
+        appliedEntitlementRefreshGeneration = generation
+        verifiedPremiumEntitlement = premium
+        updatePremiumEntitlement()
+    }
+
+    private func updatePremiumEntitlement() {
 #if DEBUG
-        if debugForcePremiumEntitlement {
-            premium = true
-        }
+        let premium = verifiedPremiumEntitlement || debugForcePremiumEntitlement
+#else
+        let premium = verifiedPremiumEntitlement
 #endif
-        hasPremiumEntitlement = premium
+        if hasPremiumEntitlement != premium { hasPremiumEntitlement = premium }
     }
 
     private func sortProducts(_ products: [Product]) -> [Product] {
@@ -323,24 +426,42 @@ final class MonetizationService: ObservableObject {
     }
 
     private func syncSharedPremiumAccessIfNeeded() {
+        guard canSyncSharedPremiumAccess else { return }
         if SharedPremiumAccess.updateUnlocked(isPremiumUnlocked) {
             WidgetCenter.shared.reloadAllTimelines()
         }
     }
 
     private func startTransactionListener() {
-        if isBillingDisabled {
-            transactionUpdatesTask?.cancel()
-            transactionUpdatesTask = nil
-            return
-        }
-
-        transactionUpdatesTask = _Concurrency.Task {
+        transactionUpdatesTask = _Concurrency.Task { [weak self] in
             for await update in Transaction.updates {
-                if case .verified(let transaction) = update {
-                    await transaction.finish()
+                guard let self else { return }
+                if case .verified(let transaction) = update, allPremiumProductIDs.contains(transaction.productID) {
+                    await processVerifiedTransaction(transaction)
                 }
-                await refreshEntitlements()
+            }
+        }
+    }
+
+    private func startSubscriptionListener() {
+        subscriptionUpdatesTask = _Concurrency.Task { [weak self] in
+            for await status in Product.SubscriptionInfo.Status.updates {
+                guard let self else { return }
+                if case .verified(let transaction) = status.transaction, subscriptionProductIDs.contains(transaction.productID) {
+                    await refreshEntitlements()
+                }
+            }
+        }
+    }
+
+    private func startStorefrontListener() {
+        storefrontUpdatesTask = _Concurrency.Task { [weak self] in
+            for await storefront in Storefront.updates {
+                guard let self else { return }
+                guard !storefront.countryCode.isEmpty else { continue }
+                storefrontRevision += 1
+                recordStoreKitStorefrontCountryCode(storefront.countryCode)
+                _Concurrency.Task { await self.loadProductsIfNeeded(force: false) }
             }
         }
     }
@@ -380,17 +501,18 @@ extension MonetizationService {
     func applyDebugStorefrontCountryCode(_ code: String?) {
         objectWillChange.send()
         debugStorefrontCountryCode = code
+        updateStorefrontCountryCode()
+        syncSharedPremiumAccessIfNeeded()
         _Concurrency.Task {
-            await refreshStatus()
+            await loadProductsIfNeeded(force: false)
         }
     }
 
     func applyDebugForcePremiumEntitlement(_ enabled: Bool) {
         objectWillChange.send()
         debugForcePremiumEntitlement = enabled
-        _Concurrency.Task {
-            await refreshStatus()
-        }
+        updatePremiumEntitlement()
+        syncSharedPremiumAccessIfNeeded()
     }
 }
 #endif

@@ -31,6 +31,23 @@ final class HabitsViewModelTests: XCTestCase {
                                                              calendar: calendar), 2)
     }
 
+    func testMoveWithinFreePrefix_preservesHiddenAndArchivedHabitOrder() throws {
+        let active = (1...5).map { makeHabit(title: "Habit \($0)") }
+        var archived = makeHabit(title: "Archived")
+        archived.isArchived = true
+        let store = try makeStore(habits: [active[0], archived] + active.dropFirst())
+        let model = HabitsViewModel(store: store)
+
+        model.moveHabit(from: IndexSet(integer: 0), to: MonetizationPolicy.freeHabitLimit)
+
+        let expectedActive = [active[1], active[2], active[0], active[3], active[4]]
+        let expectedStored = [active[1], archived, active[2], active[0], active[3], active[4]]
+        XCTAssertEqual(model.habits.map(\.id), expectedActive.map(\.id))
+        XCTAssertEqual(store.habits.map(\.id), expectedStored.map(\.id))
+        let reloaded = AppDataStore(container: store.modelContext.container, startsBackgroundServices: false)
+        XCTAssertEqual(reloaded.habits.map(\.id), expectedStored.map(\.id))
+    }
+
     func testCompletion_updatesOnlyChangedDayAndHabitWithoutRepublishingMetadata() async throws {
         let today = date(2030, 3, 15)
         let yesterday = shifted(today, by: -1)

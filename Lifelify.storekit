@@ -1,0 +1,80 @@
+{
+  "identifier": "36FD8C2B",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "1B835CEE",
+      "localizations": [
+        {
+          "description": "Unlock all Premium features with a one-time purchase.",
+          "displayName": "Lifelify Premium Lifetime",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.inazumimakoto.lifelify.premium.lifetime",
+      "referenceName": "Lifelify Premium Lifetime",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_storefront": "USA",
+    "_timeRate": 0
+  },
+  "subscriptionGroups": [
+    {
+      "id": "22194008",
+      "localizations": [],
+      "name": "Lifelify Premium",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "1.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "D2660DE4",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Unlock all Premium features with a monthly subscription.",
+              "displayName": "Lifelify Premium Monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.inazumimakoto.lifelify.premium.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Lifelify Premium Monthly",
+          "subscriptionGroupID": "22194008",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "14.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6BAF5A80",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Unlock all Premium features with a yearly subscription.",
+              "displayName": "Lifelify Premium Yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.inazumimakoto.lifelify.premium.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Lifelify Premium Yearly",
+          "subscriptionGroupID": "22194008",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 2,
+    "minor": 0
+  }
+}

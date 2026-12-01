@@ -30,98 +30,131 @@ const db = getFirestore();
 // Global options for cost control
 setGlobalOptions({ maxInstances: 10 });
 
-type SupportedLanguageCode = "ja" | "en" | "ko" | "zh-Hans" | "zh-Hant";
+type SupportedLanguageCode =
+  | "ja" | "en" | "ko" | "zh-Hans" | "zh-Hant" | "de" | "fr"
+  | "es" | "pt-BR" | "th" | "it" | "vi" | "id";
 
+/**
+ * Normalizes a stored locale identifier into one of the 13 supported language codes.
+ * @param {unknown} value Stored user language preference.
+ * @return {SupportedLanguageCode} Normalized language code.
+ */
 function normalizedLanguageCode(value: unknown): SupportedLanguageCode {
-  if (typeof value !== "string") {
-    return "en";
-  }
-  const normalized = value.replace(/_/g, "-").toLowerCase();
-  if (normalized.startsWith("ja")) return "ja";
-  if (normalized.startsWith("ko")) return "ko";
-  if (normalized.startsWith("zh-hant") ||
-      normalized.includes("-tw") ||
-      normalized.includes("-hk") ||
-      normalized.includes("-mo")) {
-    return "zh-Hant";
-  }
-  if (normalized.startsWith("zh")) return "zh-Hans";
-  return "en";
-}
-
-function fallbackSenderName(languageCode: SupportedLanguageCode): string {
-  switch (languageCode) {
-  case "ja": return "誰か";
-  case "ko": return "누군가";
-  case "zh-Hans": return "某个人";
-  case "zh-Hant": return "某個人";
-  case "en":
-  default:
-    return "Someone";
+  if (typeof value !== "string") return "en";
+  const [language, subtag] = value.trim().toLowerCase().replace(/_/g, "-").split("-");
+  switch (language) {
+  case "zh":
+    // An explicit script takes precedence over the region (e.g. zh-Hans-TW).
+    return ["hant", "tw", "hk", "mo"].includes(subtag) ? "zh-Hant" : "zh-Hans";
+  case "pt": return "pt-BR";
+  case "ja": case "en": case "ko": case "de": case "fr": case "es":
+  case "th": case "it": case "vi": case "id":
+    return language;
+  default: return "en";
   }
 }
 
-function deliveredLetterNotification(languageCode: SupportedLanguageCode, senderEmoji: string, senderName: string) {
-  switch (languageCode) {
-  case "ja":
-    return {
-      title: `${senderEmoji} 手紙が届きました`,
-      body: `${senderName}さんからの手紙です`,
-    };
-  case "ko":
-    return {
-      title: `${senderEmoji} 편지가 도착했습니다`,
-      body: `${senderName}님의 편지입니다`,
-    };
-  case "zh-Hans":
-    return {
-      title: `${senderEmoji} 收到一封信`,
-      body: `这是来自 ${senderName} 的信`,
-    };
-  case "zh-Hant":
-    return {
-      title: `${senderEmoji} 收到一封信`,
-      body: `這是來自 ${senderName} 的信`,
-    };
-  case "en":
-  default:
-    return {
-      title: `${senderEmoji} A letter arrived`,
-      body: `A letter from ${senderName}`,
-    };
-  }
-}
+type LetterNotificationCopy = {
+  fallbackSender: string;
+  arrivalTitle: string;
+  arrivalBody: (sender: string) => string;
+  warningTitle: string;
+  warningBody: (days: number) => string;
+};
 
-function deliveryWarningNotification(languageCode: SupportedLanguageCode, daysRemaining: number) {
-  switch (languageCode) {
-  case "ja":
-    return {
-      title: "⚠️ 手紙が配信されます",
-      body: `あと${daysRemaining}日ログインがないと、大切な人への手紙が配信されます`,
-    };
-  case "ko":
-    return {
-      title: "⚠️ 편지가 배달될 예정입니다",
-      body: `${daysRemaining}일 동안 로그인하지 않으면 소중한 사람에게 보내는 편지가 배달됩니다`,
-    };
-  case "zh-Hans":
-    return {
-      title: "⚠️ 信件即将送达",
-      body: `如果你再 ${daysRemaining} 天没有登录，给重要之人的信将会送达`,
-    };
-  case "zh-Hant":
-    return {
-      title: "⚠️ 信件即將送達",
-      body: `如果你再 ${daysRemaining} 天沒有登入，給重要之人的信將會送達`,
-    };
-  case "en":
-  default:
-    return {
-      title: "⚠️ Your letter will be delivered",
-      body: `If you do not log in for ${daysRemaining} more days, your letter to a loved one will be delivered.`,
-    };
-  }
-}
+const letterCopy: Record<SupportedLanguageCode, LetterNotificationCopy> = {
+  "ja": {
+    fallbackSender: "名前未設定",
+    arrivalTitle: "手紙が届きました",
+    arrivalBody: (sender) => `差出人：${sender}`,
+    warningTitle: "手紙が配信されます",
+    warningBody: (days) => `あと${days}日ログインがないと、大切な人への手紙が配信されます`,
+  },
+  "en": {
+    fallbackSender: "Someone",
+    arrivalTitle: "A letter arrived",
+    arrivalBody: (sender) => `${sender} sent you a letter.`,
+    warningTitle: "Your letter will be delivered",
+    warningBody: (days) => `If you don’t sign in within ${days} ${days === 1 ? "day" : "days"}, your letter to a loved one will be delivered.`,
+  },
+  "ko": {
+    fallbackSender: "누군가",
+    arrivalTitle: "편지가 도착했습니다",
+    arrivalBody: (sender) => `보낸 사람: ${sender}`,
+    warningTitle: "편지가 곧 배달됩니다",
+    warningBody: (days) => `앞으로 ${days}일 동안 로그인하지 않으면 소중한 사람에게 보내는 편지가 배달됩니다.`,
+  },
+  "zh-Hans": {
+    fallbackSender: "一位朋友",
+    arrivalTitle: "收到一封信",
+    arrivalBody: (sender) => `寄件人：${sender}`,
+    warningTitle: "信件即将送达",
+    warningBody: (days) => `如果你在接下来的 ${days} 天内没有登录，写给重要之人的信就会送达。`,
+  },
+  "zh-Hant": {
+    fallbackSender: "一位朋友",
+    arrivalTitle: "收到一封信",
+    arrivalBody: (sender) => `寄件人：${sender}`,
+    warningTitle: "信件即將送達",
+    warningBody: (days) => `如果你在接下來的 ${days} 天內沒有登入，寫給重要之人的信就會送達。`,
+  },
+  "de": {
+    fallbackSender: "Jemand",
+    arrivalTitle: "Ein Brief ist da",
+    arrivalBody: (sender) => `${sender} hat dir einen Brief geschickt.`,
+    warningTitle: "Dein Brief wird bald zugestellt",
+    warningBody: (days) => `Wenn du dich nicht innerhalb von ${days} ${days === 1 ? "Tag" : "Tagen"} anmeldest, wird dein Brief an einen lieben Menschen zugestellt.`,
+  },
+  "fr": {
+    fallbackSender: "Quelqu’un",
+    arrivalTitle: "Vous avez reçu une lettre",
+    arrivalBody: (sender) => `${sender} vous a envoyé une lettre.`,
+    warningTitle: "Votre lettre sera bientôt remise",
+    warningBody: (days) => `Sans connexion de votre part d’ici ${days} ${days === 1 ? "jour" : "jours"}, votre lettre sera remise à votre proche.`,
+  },
+  "es": {
+    fallbackSender: "Alguien",
+    arrivalTitle: "Has recibido una carta",
+    arrivalBody: (sender) => `${sender} te ha enviado una carta.`,
+    warningTitle: "Tu carta se entregará pronto",
+    warningBody: (days) => `Si no inicias sesión en ${days} ${days === 1 ? "día" : "días"}, se entregará la carta que escribiste a tu ser querido.`,
+  },
+  "pt-BR": {
+    fallbackSender: "Alguém",
+    arrivalTitle: "Chegou uma carta",
+    arrivalBody: (sender) => `${sender} enviou uma carta para você.`,
+    warningTitle: "Sua carta será entregue em breve",
+    warningBody: (days) => `Se você não iniciar sessão em até ${days} ${days === 1 ? "dia" : "dias"}, sua carta será entregue à pessoa querida.`,
+  },
+  "th": {
+    fallbackSender: "ใครบางคน",
+    arrivalTitle: "มีจดหมายมาถึง",
+    arrivalBody: (sender) => `จดหมายจาก${sender}`,
+    warningTitle: "จดหมายของคุณใกล้ถึงเวลาส่งแล้ว",
+    warningBody: (days) => `หากคุณไม่เข้าสู่ระบบภายใน ${days} วัน จดหมายที่เขียนถึงคนสำคัญจะถูกส่งให้ผู้รับ`,
+  },
+  "it": {
+    fallbackSender: "Qualcuno",
+    arrivalTitle: "Hai ricevuto una lettera",
+    arrivalBody: (sender) => `${sender} ti ha inviato una lettera.`,
+    warningTitle: "La tua lettera sarà consegnata a breve",
+    warningBody: (days) => `Se non accedi entro ${days} ${days === 1 ? "giorno" : "giorni"}, la lettera che hai scritto a una persona cara verrà consegnata.`,
+  },
+  "vi": {
+    fallbackSender: "Ai đó",
+    arrivalTitle: "Bạn có thư mới",
+    arrivalBody: (sender) => `${sender} đã gửi thư cho bạn.`,
+    warningTitle: "Thư của bạn sắp được gửi",
+    warningBody: (days) => `Nếu bạn không đăng nhập trong ${days} ngày tới, thư bạn viết cho người thân sẽ được gửi đi.`,
+  },
+  "id": {
+    fallbackSender: "Seseorang",
+    arrivalTitle: "Ada surat untuk Anda",
+    arrivalBody: (sender) => `${sender} mengirim surat untuk Anda.`,
+    warningTitle: "Surat Anda akan segera dikirim",
+    warningBody: (days) => `Jika Anda tidak masuk dalam ${days} hari ke depan, surat untuk orang terkasih Anda akan dikirim.`,
+  },
+};
 
 // ============================================================
 // 配信判定（毎分実行）
@@ -505,9 +538,11 @@ async function sendPushNotification(userId: string, letterId: string) {
     // 送信者名を取得
     const senderDoc = await db.collection("users").doc(senderId).get();
     const senderData = senderDoc.data();
-    const senderName = senderData?.displayName || fallbackSenderName(languageCode);
+    const copy = letterCopy[languageCode];
+    const displayName = senderData?.displayName;
+    const isLegacyPlaceholder = displayName === "ユーザー" && languageCode !== "ja";
+    const senderName = displayName && !isLegacyPlaceholder ? displayName : copy.fallbackSender;
     const senderEmoji = senderData?.emoji || "💌";
-    const notification = deliveredLetterNotification(languageCode, senderEmoji, senderName);
 
     // プッシュ通知を送信
     // 未開封手紙数を取得してバッジに設定
@@ -520,8 +555,8 @@ async function sendPushNotification(userId: string, letterId: string) {
     const message = {
       token: fcmToken,
       notification: {
-        title: notification.title,
-        body: notification.body,
+        title: `${senderEmoji} ${copy.arrivalTitle}`,
+        body: copy.arrivalBody(senderName),
       },
       data: {
         type: "letter",
@@ -553,7 +588,7 @@ async function sendDeliveryWarning(userId: string, letterId: string, daysRemaini
     const userData = userDoc.data();
     const fcmToken = userData?.fcmToken;
     const languageCode = normalizedLanguageCode(userData?.preferredLanguageCode);
-    const notification = deliveryWarningNotification(languageCode, daysRemaining);
+    const copy = letterCopy[languageCode];
 
     if (!fcmToken) {
       logger.info(`FCMトークンなし（警告）: ${userId}`);
@@ -563,8 +598,8 @@ async function sendDeliveryWarning(userId: string, letterId: string, daysRemaini
     const message = {
       token: fcmToken,
       notification: {
-        title: notification.title,
-        body: notification.body,
+        title: `⚠️ ${copy.warningTitle}`,
+        body: copy.warningBody(daysRemaining),
       },
       data: {
         type: "delivery_warning",

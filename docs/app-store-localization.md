@@ -1,15 +1,8 @@
 # App Store Localization & ASO Metadata
 
-Updated: 2026-11-27
+Updated December 1, 2026.
 
-Target locales: `ja`, `en-US`, `ko`, `zh-Hans`, `zh-Hant`. Taiwan is handled as `zh-Hant`.
-
-> ASO Design Notes:
-> - App Name (max 30 chars) keeps high-volume core keywords alongside the brand name `lifelify`.
-> - Subtitle (max 30 chars) targets high-value keywords omitted from the title (zero duplication with App Name).
-> - Keywords field (max 100 chars) avoids duplicating words already present in App Name or Subtitle, and omits free-app noise (`無料`).
-> - Cross-Locale Indexing: Japan indexes both `ja` and `en-US` metadata, so `ja` focuses purely on high-volume Japanese terms (`買い物リスト`, `壁紙`, `日記帳`, `習慣化`, `やること`, etc.) while `en-US` captures English/romaji queries (`shopping`, `widget`, `lock screen`, `wallpaper`, `planner`, `bujo`, `countdown`, etc.).
-> - Promotional Text (max 170 chars) can be updated without an app release.
+App Store Connect locales follow the section headings below. In the app, `en-US`, `de-DE`, `fr-FR`, and `es-ES` correspond to `en`, `de`, `fr`, and `es`. Each keyword list complements its localized name and subtitle and fits within 100 UTF-8 bytes. [App Store Connect field reference](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/)
 
 ---
 
@@ -17,14 +10,16 @@ Target locales: `ja`, `en-US`, `ko`, `zh-Hans`, `zh-Hant`. Taiwan is handled as 
 
 - **App name (30/30)**: `lifelify - 日記・予定・ToDo・習慣・健康・メモ`
 - **Subtitle (27/30)**: `カレンダー・買い物リスト・ウィジェット・ロック画面壁紙`
-- **Promotional text (90/170)**:
-  `写真と気分が並ぶ振り返りカレンダー、ロック画面カレンダー壁紙、ホーム画面ウィジェット、習慣の草ヒートマップ、買い物リスト、未来への手紙まで。複数のアプリをこれ1つにまとめられます。`
-- **Keywords (99/100)**:
-  `手帳,スケジュール,タスク,カウントダウン,記念日,草,ヒートマップ,写真,地図,手紙,タイムカプセル,体調,睡眠,歩数,振り返り,ライフログ,日記帳,習慣化,やること,アルバム,バレットジャーナル`
+- **Promotional text (90/170)**: `写真と気分が並ぶ振り返りカレンダー、ロック画面カレンダー壁紙、ホーム画面ウィジェット、習慣の草ヒートマップ、買い物リスト、未来への手紙まで。複数のアプリをこれ1つにまとめられます。`
+- **Keywords (99/100)**: `手帳,スケジュール,タスク,カウントダウン,記念日,草,ヒートマップ,写真,地図,手紙,タイムカプセル,体調,睡眠,歩数,振り返り,ライフログ,日記帳,習慣化,やること,アルバム,バレットジャーナル`
 - **Description**:
 
 ```text
 lifelify は、日記・予定・タスク・習慣・買い物リスト・ヘルス記録・メモ・記念日カウントダウンを、1つのアプリにまとめられるオールインワンのライフログアプリです。
+
+【写真・動画の日記とテーマ】
+・文章や写真に動画も添えて、その日の声や動きまで記録
+・背景色やアクセントカラーを選んで、アプリを自分好みの配色に
 
 【振り返りカレンダー＆思い出マップ】
 ・日記に添えた写真と気分アイコンが月間カレンダーに並び、1ヶ月をアルバムのように振り返り
@@ -32,7 +27,7 @@ lifelify は、日記・予定・タスク・習慣・買い物リスト・ヘ�
 
 【ホーム（Today）＆ウィジェット】
 ・天気、今日の予定・タスク、メモ、習慣チェック、ヘルスサマリー、日記を1画面に集約
-・ホーム画面 / ロック画面ウィジェットで、アプリを開かなくても予定・習慣・メモ・カウントダウンを確認
+・ホーム画面では予定・習慣・メモ・カウントダウンのウィジェットを利用可能。ロック画面では予定を1行のウィジェットで確認
 
 【ロック画面カレンダー壁紙】
 ・今月の予定とタスクを iPhone のロック画面壁紙に自動生成
@@ -61,12 +56,17 @@ lifelify は、日記・予定・タスク・習慣・買い物リスト・ヘ�
 ・エンドツーエンド暗号化で安心して送り合える共有レター
 
 複雑な設定やアカウント登録は不要。保存済みの日記・カテゴリ名・タグ名などの記録はユーザーのデータとしてそのまま保持されます。
+
+一部の機能はアプリ内課金の対象となる場合があります。利用規約（Apple標準使用許諾契約）
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
 - **Support URL**: `https://inazumimakoto.github.io/lifelog-support/`
 - **Privacy URL**: `https://inazumimakoto.github.io/lifelog-support/`
+- **Subscription Group Display Name**: `lifelify Premium`
 
 IAP:
+
 - Monthly: `lifelify Premium 月額` / `プレミアム機能を1か月利用できます。`
 - Yearly: `lifelify Premium 年額` / `プレミアム機能を1年間利用できます。`
 - Lifetime: `lifelify Premium 買い切り` / `プレミアム機能を買い切りで利用できます。`
@@ -75,16 +75,18 @@ IAP:
 
 ## en-US
 
-- **App name (30/30)**: `lifelify - Diary, Habits, ToDo`
-- **Subtitle (29/30)**: `Calendar, Journal, Health Log`
-- **Promotional text (143/170)**:
-  `Photo review calendar, lock screen calendar wallpaper, habit heatmap, widgets, shopping list, health trends, and future letters—all in one app.`
-- **Keywords (99/100)**:
-  `schedule,planner,memo,widget,lock screen,wallpaper,shopping,streak,heatmap,photo,map,countdown,bujo`
+- **App name (30/30)**: `lifelify – Diary, Habits, ToDo`
+- **Subtitle (28/30)**: `Calendar, Moods & Health Log`
+- **Promotional text (120/170)**: `Keep photos and videos in your diary, revisit the month through your moods, and see upcoming events on your Lock Screen.`
+- **Keywords (99/100)**: `schedule,planner,memo,widget,lock screen,wallpaper,shopping,streak,heatmap,photo,map,countdown,bujo`
 - **Description**:
 
 ```text
 lifelify is an all-in-one life log that brings your photo diary, calendar, tasks, habits, shopping list, memos, health summaries, and countdowns together in one app.
+
+Video diary and custom themes
+- Add photos and videos to an entry to remember a voice, a place, or a moment in motion.
+- Choose the app’s background and accent colors to make the theme your own.
 
 Photo Review Calendar & Memory Map
 - See your daily photos and mood icons arranged across a visual monthly calendar
@@ -92,7 +94,7 @@ Photo Review Calendar & Memory Map
 
 Today Home & Widgets
 - Check weather, schedules, tasks, memos, habit check-ins, health stats, and your diary on a single screen
-- Stay organized from your Home Screen and Lock Screen with dedicated schedule, habit, memo, and countdown widgets
+- Add schedule, habit, memo, and countdown widgets to your Home Screen. On the Lock Screen, see your schedule in a single line above the clock.
 
 Lock Screen Calendar Wallpaper
 - Automatically render your monthly schedule onto your iPhone Lock Screen wallpaper
@@ -100,13 +102,13 @@ Lock Screen Calendar Wallpaper
 
 Calendar & Tasks
 - View events and tasks in Month, Week, and Timeline layouts
-- Sync external iCloud calendars alongside your lifelify schedule and organize everything with custom color categories
+- View events from your iCloud calendars alongside your lifelify schedule and organize everything with custom color categories
 
 Shopping List by Store
 - Group items by store (grocery, pharmacy, stationery) with notes for quantities and reminders
 
 Habit Tracker & Countdowns
-- Track daily, weekday, or custom schedules with a GitHub-style annual contribution heatmap
+- Track daily, weekday, or custom schedules with a color-coded annual activity map
 - Build momentum with streaks, completion rates, and countdowns to trips, exams, or birthdays
 
 Health & Sleep Trends
@@ -117,30 +119,37 @@ Letters to the Future & Shared Letters
 - Send end-to-end encrypted shared letters to friends or family
 
 No account required to get started. Your saved diary text, category names, tags, and personal records are never translated or overwritten by the app.
+
+Some features may require an in-app purchase. Terms of Use (Apple Standard EULA)
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
 - **Support URL**: `https://inazumimakoto.github.io/lifelog-support/`
 - **Privacy URL**: `https://inazumimakoto.github.io/lifelog-support/`
+- **Subscription Group Display Name**: `lifelify Premium`
 
 IAP:
+
 - Monthly: `lifelify Premium Monthly` / `Unlock premium features for one month.`
 - Yearly: `lifelify Premium Yearly` / `Unlock premium features for one year.`
-- Lifetime: `lifelify Premium Lifetime` / `Unlock premium features with a one-time purchase.`
+- Lifetime: `lifelify Premium Lifetime` / `Unlock Premium with a one-time purchase.`
 
 ---
 
 ## ko
 
-- **App name (28/30)**: `lifelify - 일기・일정・할일・습관・건강・메모`
-- **Subtitle (24/30)**: `캘린더・장보기 목록・위젯・잠금화면 달력 배경`
-- **Promotional text (90/170)**:
-  `사진 회고 캘린더, 잠금 화면 달력 배경, 습관 잔디 히트맵, 장보기 목록, 위젯, 건강 요약, 미래로의 편지까지. 여러 앱을 lifelify 하나로 정리하세요.`
-- **Keywords (87/100)**:
-  `다이어리,플래너,투두,체크리스트,라이프로그,잔디,히트맵,사진,지도,추억,기념일,카운트다운,수면,걸음수,편지,타임캡슐,불릿저널,쇼핑리스트,회고,루틴,기록,심플`
+- **App name (29/30)**: `lifelify - 일기·일정·할 일·습관·건강·메모`
+- **Subtitle (22/30)**: `캘린더·장보기 목록·위젯·잠금 화면 배경`
+- **Promotional text (90/170)**: `사진 회고 캘린더, 잠금 화면 달력 배경, 습관 잔디 히트맵, 장보기 목록, 위젯, 건강 요약, 미래로의 편지까지. 여러 앱을 lifelify 하나로 정리하세요.`
+- **Keywords (36/100)**: `다이어리,체크리스트,라이프로그,기념일,카운트다운,타임캡슐,불릿저널`
 - **Description**:
 
 ```text
 lifelify는 일기, 일정, 할 일, 습관, 장보기 목록, 메모, 건강 기록, 기념일 카운트다운을 한곳에 모으는 올인원 라이프로그 앱입니다.
+
+사진·동영상 일기와 앱 테마
+- 사진에 동영상도 곁들여 그날의 목소리와 움직임을 함께 기록하세요.
+- 배경색과 강조색을 골라 나만의 앱 테마를 만들 수 있습니다.
 
 사진 회고 캘린더 & 추억 지도
 - 매일의 대표 사진과 기분 아이콘이 월간 캘린더에 한눈에 펼쳐집니다
@@ -148,7 +157,7 @@ lifelify는 일기, 일정, 할 일, 습관, 장보기 목록, 메모, 건강 �
 
 홈(Today) & 위젯
 - 날씨, 오늘의 일정과 할 일, 메모, 습관 체크, 건강 요약, 일기를 한 화면에서 확인
-- 홈 화면과 잠금 화면 위젯으로 앱을 열지 않고도 핵심 정보를 바로 확인
+- 홈 화면에는 일정, 습관, 메모, 카운트다운 위젯을 추가하고, 잠금 화면에서는 시계 위에 한 줄로 일정을 확인하세요
 
 잠금 화면 캘린더 배경화면
 - 한 달 일정이 담긴 달력을 iPhone 잠금 화면 배경으로 자동 생성
@@ -170,12 +179,17 @@ lifelify는 일기, 일정, 할 일, 습관, 장보기 목록, 메모, 건강 �
 - 미래의 나에게 보내는 타임캡슐 편지와 종단간 암호화 공유 편지 지원
 
 복잡한 가입 없이 바로 시작할 수 있으며, 저장된 본문·카테고리명·태그명 등 개인 기록은 앱이 번역하거나 덮어쓰지 않습니다.
+
+일부 기능은 앱 내 구입이 필요할 수 있습니다. 이용 약관(Apple 표준 사용권 계약)
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
 - **Support URL**: `https://inazumimakoto.github.io/lifelog-support/`
 - **Privacy URL**: `https://inazumimakoto.github.io/lifelog-support/`
+- **Subscription Group Display Name**: `lifelify Premium`
 
 IAP:
+
 - Monthly: `lifelify Premium 월간` / `프리미엄 기능을 1개월 동안 사용할 수 있습니다.`
 - Yearly: `lifelify Premium 연간` / `프리미엄 기능을 1년 동안 사용할 수 있습니다.`
 - Lifetime: `lifelify Premium 평생` / `한 번의 구매로 프리미엄 기능을 사용할 수 있습니다.`
@@ -185,15 +199,17 @@ IAP:
 ## zh-Hans
 
 - **App name (25/30)**: `lifelify - 日记・日程・待办・习惯・健康`
-- **Subtitle (23/30)**: `日历・购物清单・小组件・锁屏壁纸日历・照片地图`
-- **Promotional text (59/170)**:
-  `照片回顾日历、锁屏壁纸日历、主屏小组件、习惯打卡热力图、购物清单、健康睡眠趋势与写给未来的信，把多个常用应用合而为一。`
-- **Keywords (92/100)**:
-  `手账,计划,清单,备忘录,打卡,热力图,纪念日,倒数日,睡眠,步数,心情,回顾,时间胶囊,写信,生活记录,效率,极简,日程表,目标,买菜,超市,照片墙,回忆,健康管理,日记本,习惯养成`
+- **Subtitle (18/30)**: `购物清单、小组件、锁屏壁纸与回忆地图`
+- **Promotional text (59/170)**: `照片回顾日历、锁屏壁纸日历、主屏小组件、习惯打卡热力图、购物清单、健康睡眠趋势与写给未来的信，把多个常用应用合而为一。`
+- **Keywords (36/100)**: `倒数日,纪念日,备忘录,时间胶囊,睡眠记录,习惯打卡,生活手账,情绪记录`
 - **Description**:
 
 ```text
 lifelify 是一款将照片日记、日程、待办、习惯打卡、购物清单、备忘录、健康摘要与倒数日整合在一起的一站式生活记录应用。
+
+视频日记与个性主题
+- 在日记里添加照片和视频，留下当天的声音与画面。
+- 自选背景色和强调色，搭配喜欢的应用主题。
 
 照片回顾日历与回忆地图
 - 每日精选照片与心情图标自动排布在月历视图中，整月回忆一目了然
@@ -201,7 +217,7 @@ lifelify 是一款将照片日记、日程、待办、习惯打卡、购物清�
 
 今日首页与桌面小组件
 - 在同一页面轻松查看天气、今日日程、待办、备忘、习惯打卡、健康数据与日记
-- 支持主屏幕与锁屏小组件，无需打开应用即可随时查看安排
+- 在主屏幕添加日程、习惯、备忘录和倒计时小组件，也能在锁定屏幕的时钟上方用单行小组件查看日程
 
 锁屏壁纸日历
 - 自动将整月日程渲染到 iPhone 锁屏壁纸上
@@ -223,12 +239,17 @@ lifelify 是一款将照片日记、日程、待办、习惯打卡、购物清�
 - 支持写给未来自己的时间胶囊信件，以及端到端加密的亲友共享信件
 
 无需繁琐注册即可开始使用。已保存的日记正文、分类名、标签名和个人数据均由你掌控，不会被应用翻译或覆盖。
+
+部分功能可能需要 App 内购买。使用条款（Apple 标准许可协议）
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
 - **Support URL**: `https://inazumimakoto.github.io/lifelog-support/`
 - **Privacy URL**: `https://inazumimakoto.github.io/lifelog-support/`
+- **Subscription Group Display Name**: `lifelify Premium`
 
 IAP:
+
 - Monthly: `lifelify Premium 月度` / `解锁 1 个月高级功能。`
 - Yearly: `lifelify Premium 年度` / `解锁 1 年高级功能。`
 - Lifetime: `lifelify Premium 终身` / `一次购买即可解锁高级功能。`
@@ -238,15 +259,17 @@ IAP:
 ## zh-Hant
 
 - **App name (25/30)**: `lifelify - 日記・行程・待辦・習慣・健康`
-- **Subtitle (24/30)**: `行事曆・購物清單・小工具・鎖定畫面桌布日曆・地圖`
-- **Promotional text (65/170)**:
-  `照片回顧日曆、鎖定畫面桌布日曆、主畫面小工具、習慣打卡熱力圖、購物清單、健康睡眠趨勢與寫給未來的信，將多個常用 App 合而為一。`
-- **Keywords (92/100)**:
-  `手帳,計畫,清單,備忘錄,打卡,熱力圖,紀念日,倒數日,睡眠,步數,心情,回顧,時間膠囊,寫信,生活紀錄,效率,極簡,行程表,目標,買菜,超市,照片牆,回憶,健康管理,日記本,習慣養成`
+- **Subtitle (19/30)**: `行事曆、購物清單、小工具與鎖定畫面桌布`
+- **Promotional text (65/170)**: `照片回顧日曆、鎖定畫面桌布日曆、主畫面小工具、習慣打卡熱力圖、購物清單、健康睡眠趨勢與寫給未來的信，將多個常用 App 合而為一。`
+- **Keywords (36/100)**: `倒數日,紀念日,備忘錄,時間膠囊,睡眠紀錄,習慣打卡,生活手帳,心情紀錄`
 - **Description**:
 
 ```text
 lifelify 是一款結合照片日記、行程、待辦、習慣打卡、購物清單、備忘錄、健康摘要與倒數日的一站式生活紀錄 App。
+
+影片日記與個人化主題
+- 在日記中加入照片與影片，留下當天的聲音和畫面。
+- 自選背景色與強調色，搭配喜歡的 App 主題。
 
 照片回顧日曆與回憶地圖
 - 每日精選照片與心情圖示自動排布在月曆中，整個月的回憶一目了然
@@ -254,7 +277,7 @@ lifelify 是一款結合照片日記、行程、待辦、習慣打卡、購物�
 
 今日首頁與桌面小工具
 - 在單一畫面快速掌握天氣、今日行程、待辦、備忘、習慣打卡、健康數據與日記
-- 支援主畫面與鎖定畫面小工具，不必開啟 App 也能即時查看重點
+- 在主畫面加入行程、習慣、備忘錄和倒數計時小工具，也能在鎖定畫面的時鐘上方用單行小工具查看行程
 
 鎖定畫面桌布日曆
 - 自動將整月行程繪製到 iPhone 鎖定畫面桌布上
@@ -276,12 +299,281 @@ lifelify 是一款結合照片日記、行程、待辦、習慣打卡、購物�
 - 支援寄給未來自己的時間膠囊信件，以及端對端加密的親友共享信件
 
 無需繁瑣註冊即可立刻開始。已儲存的日記內容、分類名稱、標籤名稱與個人資料皆完整保留，不會被 App 翻譯或覆寫。
+
+部分功能可能需要 App 內購買。使用條款（Apple 標準授權協議）
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
 - **Support URL**: `https://inazumimakoto.github.io/lifelog-support/`
 - **Privacy URL**: `https://inazumimakoto.github.io/lifelog-support/`
+- **Subscription Group Display Name**: `lifelify Premium`
 
 IAP:
+
 - Monthly: `lifelify Premium 月訂閱` / `解鎖 1 個月進階功能。`
 - Yearly: `lifelify Premium 年訂閱` / `解鎖 1 年進階功能。`
 - Lifetime: `lifelify Premium 終身` / `一次購買即可解鎖進階功能。`
+
+---
+
+## de-DE
+
+- **App name (30/30)**: `lifelify – Tagebuch & Kalender`
+- **Subtitle (25/30)**: `Gewohnheiten und Aufgaben`
+- **Promotional text (144/170)**: `Halte einen Moment als Video im Tagebuch fest, finde besuchte Orte auf der Karte wieder und sieh deine nächsten Termine auf dem Sperrbildschirm.`
+- **Keywords (91/100)**: `Planer,Notizen,Einkaufsliste,Schlaf,Schritte,Countdown,Fotos,Stimmung,Routinen,Erinnerungen`
+- **Description**:
+
+```text
+Was hast du unterwegs entdeckt? Halte den Moment mit Fotos, Videos und einer kurzen Notiz im Tagebuch fest. Im Monatskalender findest du Tage anhand deiner Bilder und Stimmungen wieder. Auf der Karte zeigen dir deine Einträge, wo du schon warst.
+
+Plane deinen Alltag mit farbigen Terminen, Aufgaben und Einkaufslisten für jeden Laden. Sieh deine iCloud-Kalender zusammen mit deinen eigenen Terminen an. Auf dem Home-Bildschirm zeigen dir Widgets deine Termine, Gewohnheiten, Notizen und Countdowns. Auf dem Sperrbildschirm kannst du deinen Terminplan in einer Zeile über der Uhr anzeigen oder einen Kalender als Hintergrund verwenden.
+
+Lege fest, an welchen Tagen du einer Gewohnheit nachgehen möchtest. Die Jahresansicht zeigt dir, wie regelmäßig du drangeblieben bist. Verfolge Schritte und Schlaf mit Apple Health oder zähle die Tage bis zur nächsten Reise.
+
+Wähle Hintergrund- und Akzentfarbe für dein eigenes App-Design. Schreib deinem zukünftigen Ich einen Brief oder verschicke Ende-zu-Ende-verschlüsselte Briefe an Menschen, die dir wichtig sind.
+
+Einige Funktionen können einen In-App-Kauf erfordern. Nutzungsbedingungen (Apple-Standardlizenz)
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+```
+
+- **Support URL**: `https://inazumimakoto.github.io/lifelog-support/`
+- **Privacy URL**: `https://inazumimakoto.github.io/lifelog-support/`
+- **Subscription Group Display Name**: `lifelify Premium`
+
+IAP:
+
+- Monthly: `lifelify Premium monatlich` / `Premium-Funktionen für einen Monat nutzen.`
+- Yearly: `lifelify Premium jährlich` / `Premium-Funktionen für ein Jahr nutzen.`
+- Lifetime: `lifelify Premium dauerhaft` / `Premium dauerhaft per Einmalkauf nutzen.`
+
+---
+
+## fr-FR
+
+- **App name (28/30)**: `lifelify – Journal et agenda`
+- **Subtitle (26/30)**: `Habitudes, tâches et santé`
+- **Promotional text (147/170)**: `Gardez une courte vidéo dans votre journal, retrouvez une journée grâce à vos photos et consultez vos prochains rendez-vous sur l’écran verrouillé.`
+- **Keywords (91/100)**: `calendrier,humeur,sommeil,photos,souvenirs,notes,courses,routine,objectifs,compte à rebours`
+- **Description**:
+
+```text
+Une balade, un repas entre amis, un détail à retenir : gardez-en une photo ou une vidéo dans votre journal. Parcourez les images et les humeurs du mois dans le calendrier, ou touchez un lieu sur la carte pour retrouver vos souvenirs.
+
+Réunissez vos rendez-vous, vos tâches et les événements de vos calendriers iCloud. Attribuez une couleur à chaque catégorie et préparez une liste de courses par magasin. Ajoutez à l’écran d’accueil des widgets pour vos rendez-vous, habitudes, notes et comptes à rebours. Sur l’écran verrouillé, affichez votre programme sur une ligne au-dessus de l’heure ou utilisez le calendrier comme fond d’écran.
+
+Choisissez les jours où vous souhaitez pratiquer une habitude et suivez vos progrès sur une grille annuelle. Avec votre accord, l’app Santé fournit vos pas et vos données de sommeil. Un compte à rebours vous rappelle le temps qui vous sépare d’une date importante.
+
+Personnalisez le thème avec vos couleurs de fond et d’accent préférées. Écrivez une lettre à votre futur vous ou échangez des lettres chiffrées de bout en bout avec vos proches.
+
+Certaines fonctions peuvent nécessiter un achat intégré. Conditions d’utilisation (contrat de licence standard d’Apple)
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+```
+
+- **Support URL**: `https://inazumimakoto.github.io/lifelog-support/`
+- **Privacy URL**: `https://inazumimakoto.github.io/lifelog-support/`
+- **Subscription Group Display Name**: `lifelify Premium`
+
+IAP:
+
+- Monthly: `lifelify Premium mensuel` / `Les fonctions Premium pendant un mois.`
+- Yearly: `lifelify Premium annuel` / `Les fonctions Premium pendant un an.`
+- Lifetime: `lifelify Premium à vie` / `Les fonctions Premium en un seul achat.`
+
+---
+
+## es-ES
+
+- **App name (30/30)**: `lifelify – Diario y calendario`
+- **Subtitle (23/30)**: `Hábitos, tareas y salud`
+- **Promotional text (125/170)**: `Guarda vídeos en tu diario, revive el mes a través de tus fotos y consulta los próximos eventos desde la pantalla de bloqueo.`
+- **Keywords (88/100)**: `agenda,planificador,compras,notas,sueño,pasos,recuerdos,fotos,rutinas,ánimo,cuenta atrás`
+- **Description**:
+
+```text
+Guarda una foto, un vídeo y unas palabras para recordar qué hizo especial el día. El calendario reúne tus fotos y estados de ánimo del mes. En el mapa puedes volver a los lugares que has guardado en el diario.
+
+Organiza los eventos y las tareas por colores, consulta tus calendarios de iCloud y prepara una lista de la compra para cada tienda. Añade widgets de agenda, hábitos, notas y cuenta atrás a la pantalla de inicio. En la pantalla de bloqueo, consulta tu agenda en una línea sobre el reloj o usa el calendario como fondo de pantalla.
+
+Elige los días que quieres dedicar a cada hábito y sigue tus rachas en el mapa de actividad anual. Revisa tus pasos y tu sueño con la app Salud, o inicia una cuenta atrás para un viaje o un cumpleaños.
+
+Personaliza el tema de la app con tus colores de fondo y de acento favoritos. Escribe una carta a tu yo del futuro o intercambia cartas con cifrado de extremo a extremo con tus seres queridos.
+
+Algunas funciones pueden requerir una compra dentro de la app. Condiciones de uso (licencia estándar de Apple)
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+```
+
+- **Support URL**: `https://inazumimakoto.github.io/lifelog-support/`
+- **Privacy URL**: `https://inazumimakoto.github.io/lifelog-support/`
+- **Subscription Group Display Name**: `lifelify Premium`
+
+IAP:
+
+- Monthly: `lifelify Premium mensual` / `Funciones Premium durante un mes.`
+- Yearly: `lifelify Premium anual` / `Funciones Premium durante un año.`
+- Lifetime: `lifelify Premium de por vida` / `Funciones Premium con un solo pago.`
+
+---
+
+## pt-BR
+
+- **App name (30/30)**: `lifelify – Diário e calendário`
+- **Subtitle (24/30)**: `Hábitos, tarefas e saúde`
+- **Promotional text (109/170)**: `Guarde vídeos no diário, relembre o mês pelas fotos e veja os próximos compromissos direto na tela bloqueada.`
+- **Keywords (88/100)**: `agenda,rotina,compras,notas,sono,passos,fotos,humor,lembranças,metas,contagem regressiva`
+- **Description**:
+
+```text
+Uma foto, um vídeo ou uma frase já contam a história do dia. Veja suas fotos e seu humor no calendário do mês e reencontre no mapa os lugares que você registrou no diário.
+
+Organize os compromissos e as tarefas por cor, veja os eventos dos seus calendários do iCloud e faça uma lista de compras para cada loja. Na Tela de Início, adicione widgets de agenda, hábitos, notas e contagem regressiva. Na Tela Bloqueada, veja sua agenda em uma linha acima do relógio ou use o calendário como imagem de fundo.
+
+Escolha os dias de cada hábito e veja sua constância no mapa de atividade anual. Consulte seus passos e seu sono com dados do app Saúde. Para uma viagem ou um aniversário, acompanhe a contagem regressiva.
+
+Personalize o tema do app escolhendo as cores de fundo e de destaque. Escreva uma carta para o seu eu do futuro ou troque cartas com pessoas queridas usando criptografia de ponta a ponta.
+
+Alguns recursos podem exigir uma compra no app. Termos de uso (licença padrão da Apple)
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+```
+
+- **Support URL**: `https://inazumimakoto.github.io/lifelog-support/`
+- **Privacy URL**: `https://inazumimakoto.github.io/lifelog-support/`
+- **Subscription Group Display Name**: `lifelify Premium`
+
+IAP:
+
+- Monthly: `lifelify Premium mensal` / `Use os recursos Premium por um mês.`
+- Yearly: `lifelify Premium anual` / `Use os recursos Premium por um ano.`
+- Lifetime: `lifelify Premium vitalício` / `Recursos Premium em uma única compra.`
+
+---
+
+## th
+
+- **App name (24/30)**: `lifelify ไดอารีและปฏิทิน`
+- **Subtitle (25/30)**: `ติดตามนิสัย งาน และสุขภาพ`
+- **Promotional text (99/170)**: `เก็บคลิปวิดีโอไว้ในไดอารี ย้อนดูภาพและความรู้สึกของแต่ละวันบนปฏิทิน แล้วเช็กนัดหมายได้จากหน้าจอล็อก`
+- **Keywords (35/100)**: `นัดหมาย,นับถอยหลัง,การนอน,ความทรงจำ`
+- **Description**:
+
+```text
+จดเรื่องที่อยากจำ แนบรูปหรือวิดีโอ และบันทึกความรู้สึกของวันนั้น เปิดปฏิทินเพื่อย้อนดูเรื่องราวตลอดเดือน หรือเลือกหมุดบนแผนที่เพื่อกลับไปดูสถานที่ที่เคยบันทึกไว้
+
+แยกสีนัดหมายและงานตามหมวดหมู่ ดูกิจกรรมจากปฏิทิน iCloud ร่วมกับแผนของคุณ และทำรายการซื้อของแยกตามร้าน เพิ่มวิดเจ็ตตารางนัดหมาย นิสัย โน้ต และการนับถอยหลังบนหน้าจอโฮม ส่วนบนหน้าจอล็อก คุณดูนัดหมายในวิดเจ็ตแบบบรรทัดเดียวเหนือนาฬิกา หรือตั้งปฏิทินเป็นภาพพื้นหลังได้
+
+เลือกวันที่จะทำแต่ละนิสัย แล้วติดตามความสม่ำเสมอผ่านตารางสีตลอดปี ดูจำนวนก้าวและข้อมูลการนอนจากแอปสุขภาพ หรือนับถอยหลังถึงวันเดินทางและวันเกิด
+
+ปรับธีมของแอปด้วยสีพื้นหลังและสีเน้นที่ชอบ เขียนจดหมายถึงตัวเองในอนาคต หรือส่งจดหมายถึงคนสำคัญโดยเข้ารหัสตั้งแต่ต้นทางถึงปลายทาง
+
+บางฟีเจอร์อาจต้องซื้อภายในแอป ข้อกำหนดการใช้งาน (ข้อตกลงสิทธิ์ใช้งานมาตรฐานของ Apple)
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+```
+
+- **Support URL**: `https://inazumimakoto.github.io/lifelog-support/`
+- **Privacy URL**: `https://inazumimakoto.github.io/lifelog-support/`
+- **Subscription Group Display Name**: `lifelify Premium`
+
+IAP:
+
+- Monthly: `lifelify Premium รายเดือน` / `ใช้ฟีเจอร์ Premium เป็นเวลา 1 เดือน`
+- Yearly: `lifelify Premium รายปี` / `ใช้ฟีเจอร์ Premium เป็นเวลา 1 ปี`
+- Lifetime: `lifelify Premium ตลอดชีพ` / `ซื้อครั้งเดียวเพื่อใช้ฟีเจอร์ Premium`
+
+---
+
+## it
+
+- **App name (30/30)**: `lifelify – Diario e calendario`
+- **Subtitle (27/30)**: `Abitudini, impegni e salute`
+- **Promotional text (125/170)**: `Conserva un video nel diario, rivivi il mese attraverso le foto e consulta i tuoi prossimi impegni dalla schermata di blocco.`
+- **Keywords (85/100)**: `agenda,attività,spesa,note,sonno,passi,foto,ricordi,umore,routine,conto alla rovescia`
+- **Description**:
+
+```text
+Una foto, un video e poche righe per ritrovare i momenti di una giornata. Rivedi le immagini e gli stati d’animo nel calendario del mese, oppure esplora sulla mappa i luoghi che hai salvato nel diario.
+
+Organizza eventi e attività per colore, affianca gli appuntamenti dei tuoi calendari iCloud e prepara una lista della spesa per ogni negozio. Aggiungi alla schermata Home i widget per impegni, abitudini, note e conto alla rovescia. Sulla schermata di blocco puoi vedere gli impegni su una riga sopra l’orologio o impostare il calendario come sfondo.
+
+Scegli i giorni da dedicare a ogni abitudine e segui i tuoi progressi sulla griglia annuale. Con l’app Salute puoi rivedere passi e sonno. Per un compleanno o un viaggio, avvia un conto alla rovescia.
+
+Personalizza il tema scegliendo il colore di sfondo e quello dei dettagli. Scrivi una lettera da rileggere in futuro o scambia lettere con i tuoi cari usando la crittografia end-to-end.
+
+Alcune funzioni possono richiedere un acquisto in-app. Condizioni d’uso (licenza standard Apple)
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+```
+
+- **Support URL**: `https://inazumimakoto.github.io/lifelog-support/`
+- **Privacy URL**: `https://inazumimakoto.github.io/lifelog-support/`
+- **Subscription Group Display Name**: `lifelify Premium`
+
+IAP:
+
+- Monthly: `lifelify Premium mensile` / `Funzioni Premium per un mese.`
+- Yearly: `lifelify Premium annuale` / `Funzioni Premium per un anno.`
+- Lifetime: `lifelify Premium a vita` / `Funzioni Premium con un solo acquisto.`
+
+---
+
+## vi
+
+- **App name (26/30)**: `lifelify – Nhật ký và lịch`
+- **Subtitle (30/30)**: `Thói quen, công việc, sức khỏe`
+- **Promotional text (102/170)**: `Lưu video vào nhật ký, nhìn lại cả tháng qua ảnh và cảm xúc, rồi xem lịch hẹn ngay trên màn hình khóa.`
+- **Keywords (61/100)**: `kế hoạch,ghi chú,mua sắm,giấc ngủ,bước chân,kỷ niệm,đếm ngược`
+- **Description**:
+
+```text
+Lưu ảnh, video và vài dòng nhật ký để nhớ điều khiến hôm nay trở nên đặc biệt. Xem lại ảnh và cảm xúc trên lịch tháng, hoặc chạm vào một địa điểm trên bản đồ để tìm những kỷ niệm ở đó.
+
+Dùng màu sắc để phân loại sự kiện và việc cần làm, xem lịch iCloud cùng với lịch của bạn và lập danh sách mua sắm theo từng cửa hàng. Thêm tiện ích lịch trình, thói quen, ghi chú và đếm ngược vào Màn hình chính. Trên Màn hình khóa, bạn có thể xem lịch trình trong tiện ích một dòng phía trên đồng hồ hoặc đặt lịch tháng làm hình nền.
+
+Chọn những ngày bạn muốn duy trì mỗi thói quen và xem tiến độ trên biểu đồ nhiệt cả năm. Theo dõi số bước, giấc ngủ từ ứng dụng Sức khỏe hoặc đếm ngược đến chuyến đi tiếp theo.
+
+Tùy chỉnh giao diện bằng màu nền và màu nhấn yêu thích. Viết thư cho chính mình trong tương lai hoặc trao đổi thư được mã hóa đầu cuối với người thân.
+
+Một số tính năng có thể yêu cầu mua trong ứng dụng. Điều khoản sử dụng (thỏa thuận cấp phép tiêu chuẩn của Apple)
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+```
+
+- **Support URL**: `https://inazumimakoto.github.io/lifelog-support/`
+- **Privacy URL**: `https://inazumimakoto.github.io/lifelog-support/`
+- **Subscription Group Display Name**: `lifelify Premium`
+
+IAP:
+
+- Monthly: `lifelify Premium hằng tháng` / `Dùng tính năng Premium trong một tháng.`
+- Yearly: `lifelify Premium hằng năm` / `Dùng tính năng Premium trong một năm.`
+- Lifetime: `lifelify Premium trọn đời` / `Mua một lần để dùng các tính năng Premium.`
+
+---
+
+## id
+
+- **App name (30/30)**: `lifelify – Jurnal dan Kalender`
+- **Subtitle (27/30)**: `Kebiasaan, Tugas, Kesehatan`
+- **Promotional text (126/170)**: `Simpan video di jurnal, kenang sebulan lewat foto dan suasana hati, lalu lihat jadwal berikutnya langsung dari Layar Terkunci.`
+- **Keywords (81/100)**: `agenda,catatan,belanja,tidur,langkah,foto,kenangan,rutinitas,tujuan,hitung mundur`
+- **Description**:
+
+```text
+Simpan foto, video, dan cerita singkat untuk mengingat momen yang mewarnai hari Anda. Lihat kembali foto dan suasana hati di kalender bulanan, atau temukan kenangan lewat tempat yang Anda tandai di peta.
+
+Bedakan acara dan tugas dengan warna, tampilkan kalender iCloud bersama jadwal Anda, dan buat daftar belanja untuk tiap toko. Tambahkan widget jadwal, kebiasaan, memo, dan hitung mundur ke Layar Utama. Di Layar Terkunci, lihat jadwal dalam satu baris di atas jam atau gunakan kalender sebagai wallpaper.
+
+Pilih hari untuk menjalankan setiap kebiasaan dan lihat konsistensi Anda dalam petak berwarna sepanjang tahun. Tinjau langkah dan tidur melalui app Kesehatan atau hitung mundur menuju ulang tahun dan perjalanan berikutnya.
+
+Sesuaikan tema dengan warna latar dan aksen favorit. Tulis surat untuk diri sendiri di masa depan atau bertukar surat dengan orang terkasih menggunakan enkripsi menyeluruh.
+
+Beberapa fitur mungkin memerlukan pembelian dalam aplikasi. Ketentuan penggunaan (perjanjian lisensi standar Apple)
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+```
+
+- **Support URL**: `https://inazumimakoto.github.io/lifelog-support/`
+- **Privacy URL**: `https://inazumimakoto.github.io/lifelog-support/`
+- **Subscription Group Display Name**: `lifelify Premium`
+
+IAP:
+
+- Monthly: `lifelify Premium Bulanan` / `Gunakan fitur Premium selama satu bulan.`
+- Yearly: `lifelify Premium Tahunan` / `Gunakan fitur Premium selama satu tahun.`
+- Lifetime: `lifelify Premium Seumur Hidup` / `Akses fitur Premium dengan sekali beli.`
