@@ -141,18 +141,18 @@ MIT License. See [`LICENSE`](LICENSE).
 <!-- dir-loc-start -->
 | Directory | LOC |
 |:--|--:|
-| `lifelog` | 156,915 |
+| `lifelog` | 236,256 |
 | `promo` | 64,674 |
 | `promo-video` | 51,625 |
-| `lifelogTests` | 18,604 |
-| `docs` | 14,066 |
-| `functions` | 10,445 |
+| `lifelogTests` | 18,726 |
+| `docs` | 14,730 |
+| `functions` | 10,480 |
 | `work` | 10,223 |
-| `LifelogWidgets` | 5,410 |
+| `LifelogWidgets` | 9,280 |
+| `tools` | 2,543 |
 | `assets` | 1,714 |
-| `lifelog.xcodeproj` | 1,145 |
-| `(root)` | 539 |
+| `lifelog.xcodeproj` | 1,153 |
+| `(root)` | 619 |
 | `public` | 163 |
 | `.github` | 132 |
-| `tools` | 89 |
 <!-- dir-loc-end -->
