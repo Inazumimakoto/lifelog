@@ -141,10 +141,10 @@ MIT License. See [`LICENSE`](LICENSE).
 <!-- dir-loc-start -->
 | Directory | LOC |
 |:--|--:|
-| `lifelog` | 236,256 |
+| `lifelog` | 236,304 |
 | `promo` | 64,674 |
 | `promo-video` | 51,625 |
-| `lifelogTests` | 18,726 |
+| `lifelogTests` | 18,747 |
 | `docs` | 14,730 |
 | `functions` | 10,480 |
 | `work` | 10,223 |
