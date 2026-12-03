@@ -16,6 +16,27 @@ final class MonetizationPolicyTests: XCTestCase {
             let policy = MonetizationPolicy(storefrontCountryCode: country, hasPremiumEntitlement: false)
             assertPremiumFeatures(in: policy, unlocked: true, country: country)
         }
+        XCTAssertTrue(MonetizationPolicy.isJapanStorefront(countryCode: "", storefrontID: "143462"))
+        XCTAssertTrue(MonetizationPolicy.isJapanStorefront(countryCode: "USA", storefrontID: " 143462 "))
+        XCTAssertFalse(MonetizationPolicy.isJapanStorefront(countryCode: "USA", storefrontID: "143441"))
+        let byID = MonetizationPolicy(storefrontCountryCode: "", storefrontID: "143462", hasPremiumEntitlement: false)
+        assertPremiumFeatures(in: byID, unlocked: true, country: "storefrontID:143462")
+    }
+
+    func testStorefrontFallback_isolatesSandboxCacheFromProduction() throws {
+        let suiteName = "MonetizationPolicyTests.SandboxIsolation.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let sandboxKey = MonetizationService.storefrontCountryCodeStorageKey(isSandbox: true)
+        let productionKey = MonetizationService.storefrontCountryCodeStorageKey(isSandbox: false)
+        XCTAssertNotEqual(sandboxKey, productionKey)
+
+        // Sandbox (TestFlight) caches USA without polluting production fallback
+        XCTAssertEqual(MonetizationService.fallbackStorefrontCountryCode(
+            paymentQueueCountryCode: "USA", defaults: defaults, storageKey: sandboxKey, localeRegionCode: "JP"), "USA")
+        XCTAssertEqual(MonetizationService.fallbackStorefrontCountryCode(
+            paymentQueueCountryCode: nil, defaults: defaults, storageKey: productionKey, localeRegionCode: "JP"), "JP")
     }
 
     func testStorefrontFallback_prefersLastConfirmedCountryOverDeviceRegion() throws {

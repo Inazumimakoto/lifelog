@@ -32,7 +32,20 @@ enum SharedPremiumAccess {
 @MainActor
 final class MonetizationService: ObservableObject {
     static let shared = MonetizationService()
-    static let lastConfirmedStorefrontCountryCodeKey = "monetization.lastConfirmedStorefrontCountryCode"
+    nonisolated static let productionLastConfirmedStorefrontCountryCodeKey = "monetization.lastConfirmedStorefrontCountryCode"
+    nonisolated static let sandboxLastConfirmedStorefrontCountryCodeKey = "monetization.sandbox.lastConfirmedStorefrontCountryCode"
+
+    nonisolated static var isSandboxReceiptEnvironment: Bool {
+        Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
+    }
+
+    nonisolated static func storefrontCountryCodeStorageKey(isSandbox: Bool) -> String {
+        isSandbox ? sandboxLastConfirmedStorefrontCountryCodeKey : productionLastConfirmedStorefrontCountryCodeKey
+    }
+
+    nonisolated static var lastConfirmedStorefrontCountryCodeKey: String {
+        storefrontCountryCodeStorageKey(isSandbox: isSandboxReceiptEnvironment)
+    }
 
     private static var storefrontDefaults: UserDefaults {
         UserDefaults(suiteName: PersistenceController.appGroupIdentifier) ?? .standard
@@ -54,6 +67,7 @@ final class MonetizationService: ObservableObject {
     private var storefrontUpdatesTask: _Concurrency.Task<Void, Never>?
     private var accessResolutionTask: _Concurrency.Task<Void, Never>?
     private var storeKitStorefrontCountryCode: String?
+    private var storeKitStorefrontID: String?
     private var storefrontRevision = 0
     private var productLoadGeneration = 0
     private var entitlementRefreshGeneration = 0
@@ -61,6 +75,9 @@ final class MonetizationService: ObservableObject {
     private var verifiedPremiumEntitlement = false
 
     @Published private var storefrontCountryCode = MonetizationService.fallbackStorefrontCountryCode() {
+        didSet { syncSharedPremiumAccessIfNeeded() }
+    }
+    @Published private var storefrontID: String? = SKPaymentQueue.default().storefront?.identifier {
         didSet { syncSharedPremiumAccessIfNeeded() }
     }
     @Published private(set) var hasPremiumEntitlement = false {
@@ -84,7 +101,14 @@ final class MonetizationService: ObservableObject {
 #endif
 
     var isJapanStorefront: Bool {
-        MonetizationPolicy.isJapanStorefront(countryCode: storefrontCountryCode)
+        MonetizationPolicy.isJapanStorefront(countryCode: storefrontCountryCode, storefrontID: effectiveStorefrontID)
+    }
+
+    private var effectiveStorefrontID: String? {
+#if DEBUG
+        if debugStorefrontCountryCode != nil { return nil }
+#endif
+        return storefrontID
     }
 
     private static var billingDisabled: Bool {
@@ -110,7 +134,9 @@ final class MonetizationService: ObservableObject {
     }
 
     private var policy: MonetizationPolicy {
-        MonetizationPolicy(billingDisabled: isBillingDisabled, storefrontCountryCode: storefrontCountryCode,
+        MonetizationPolicy(billingDisabled: isBillingDisabled,
+                           storefrontCountryCode: storefrontCountryCode,
+                           storefrontID: effectiveStorefrontID,
                            hasPremiumEntitlement: hasPremiumEntitlement)
     }
 
@@ -195,12 +221,12 @@ final class MonetizationService: ObservableObject {
             defer { accessResolutionTask = nil }
 
             let revision = storefrontRevision
-            let countryCode = await Storefront.current?.countryCode
+            let currentStorefront = await Storefront.current
             guard !_Concurrency.Task.isCancelled else { return }
             // An update received during the lookup is newer than this snapshot.
             if revision == storefrontRevision {
-                if let countryCode, !countryCode.isEmpty {
-                    recordStoreKitStorefrontCountryCode(countryCode)
+                if let currentStorefront, !currentStorefront.countryCode.isEmpty {
+                    recordStoreKitStorefront(countryCode: currentStorefront.countryCode, id: currentStorefront.id)
                 } else {
                     updateStorefrontCountryCode()
                 }
@@ -324,36 +350,47 @@ final class MonetizationService: ObservableObject {
     private static func fallbackStorefrontCountryCode() -> String {
         fallbackStorefrontCountryCode(paymentQueueCountryCode: SKPaymentQueue.default().storefront?.countryCode,
                                       defaults: storefrontDefaults,
+                                      storageKey: lastConfirmedStorefrontCountryCodeKey,
                                       localeRegionCode: Locale.current.region?.identifier)
     }
 
     static func fallbackStorefrontCountryCode(paymentQueueCountryCode: String?, defaults: UserDefaults,
+                                             storageKey: String = lastConfirmedStorefrontCountryCodeKey,
                                              localeRegionCode: String?) -> String {
         if let code = paymentQueueCountryCode, !code.isEmpty {
-            defaults.set(code, forKey: lastConfirmedStorefrontCountryCodeKey)
+            defaults.set(code, forKey: storageKey)
             return code
         }
-        if let code = defaults.string(forKey: lastConfirmedStorefrontCountryCodeKey), !code.isEmpty {
+        if let code = defaults.string(forKey: storageKey), !code.isEmpty {
             return code
         }
         return localeRegionCode ?? "JP"
     }
 
-    private func recordStoreKitStorefrontCountryCode(_ code: String) {
-        storeKitStorefrontCountryCode = code
-        Self.storefrontDefaults.set(code, forKey: Self.lastConfirmedStorefrontCountryCodeKey)
+    private func recordStoreKitStorefront(countryCode: String, id: String?) {
+        storeKitStorefrontCountryCode = countryCode
+        storeKitStorefrontID = id
+        Self.storefrontDefaults.set(countryCode, forKey: Self.lastConfirmedStorefrontCountryCodeKey)
         updateStorefrontCountryCode()
     }
 
     private func updateStorefrontCountryCode() {
         let actualCountryCode = storeKitStorefrontCountryCode ?? Self.fallbackStorefrontCountryCode()
+        let actualStorefrontID = storeKitStorefrontID ?? SKPaymentQueue.default().storefront?.identifier
 #if DEBUG
         let effectiveCountryCode = debugStorefrontCountryCode ?? actualCountryCode
 #else
         let effectiveCountryCode = actualCountryCode
 #endif
-        guard effectiveCountryCode != storefrontCountryCode else { return }
-        storefrontCountryCode = effectiveCountryCode
+        let countryChanged = effectiveCountryCode != storefrontCountryCode
+        let idChanged = actualStorefrontID != storefrontID
+        guard countryChanged || idChanged else { return }
+        if countryChanged {
+            storefrontCountryCode = effectiveCountryCode
+        }
+        if idChanged {
+            storefrontID = actualStorefrontID
+        }
         productLoadGeneration += 1
         availableProducts = []
         hasLoadedProducts = false
@@ -460,7 +497,7 @@ final class MonetizationService: ObservableObject {
                 guard let self else { return }
                 guard !storefront.countryCode.isEmpty else { continue }
                 storefrontRevision += 1
-                recordStoreKitStorefrontCountryCode(storefront.countryCode)
+                recordStoreKitStorefront(countryCode: storefront.countryCode, id: storefront.id)
                 _Concurrency.Task { await self.loadProductsIfNeeded(force: false) }
             }
         }

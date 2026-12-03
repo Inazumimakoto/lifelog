@@ -5,18 +5,29 @@ nonisolated struct MonetizationPolicy: Equatable, Sendable {
     static let isBillingTemporarilyDisabled = false
     static let freeHabitLimit = 3
     static let freeCountdownLimit = 1
+    static let japanStorefrontID = "143462"
 
     let isPremiumUnlocked: Bool
 
     init(billingDisabled: Bool = Self.isBillingTemporarilyDisabled,
-         storefrontCountryCode: String, hasPremiumEntitlement: Bool) {
-        isPremiumUnlocked = billingDisabled || Self.isJapanStorefront(countryCode: storefrontCountryCode)
+         storefrontCountryCode: String,
+         storefrontID: String? = nil,
+         hasPremiumEntitlement: Bool) {
+        isPremiumUnlocked = billingDisabled
+            || Self.isJapanStorefront(countryCode: storefrontCountryCode, storefrontID: storefrontID)
             || hasPremiumEntitlement
     }
 
-    static func isJapanStorefront(countryCode: String) -> Bool {
+    static func isJapanStorefront(countryCode: String, storefrontID: String? = nil) -> Bool {
         let code = countryCode.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
-        return code == "JP" || code == "JPN"
+        if code == "JP" || code == "JPN" {
+            return true
+        }
+        if let id = storefrontID?.trimmingCharacters(in: .whitespacesAndNewlines),
+           id == japanStorefrontID {
+            return true
+        }
+        return false
     }
 
     var canUseHabitGrass: Bool { isPremiumUnlocked }
