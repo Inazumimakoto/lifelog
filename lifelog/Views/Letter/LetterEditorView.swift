@@ -57,7 +57,7 @@ struct LetterEditorView: View {
         }
     }
     
-    init(letter: Letter? = nil) {
+    init(letter: Letter? = nil, defaultDeliveryDate: Date? = nil) {
         self.existingLetter = letter
         _contentDraft = StateObject(wrappedValue: LongFormTextDraft(text: letter?.content ?? ""))
         
@@ -113,8 +113,9 @@ struct LetterEditorView: View {
             // 新規作成のデフォルト
             _dateMode = State(initialValue: .fixed)
             _timeMode = State(initialValue: .fixed)
-            _fixedDate = State(initialValue: tomorrow)
-            _fixedTime = State(initialValue: calendar.date(bySettingHour: 12, minute: 0, second: 0, of: Date()) ?? Date())
+            let initial = Self.newLetterDelivery(defaultDeliveryDate: defaultDeliveryDate, now: Date(), calendar: calendar)
+            _fixedDate = State(initialValue: initial.date)
+            _fixedTime = State(initialValue: initial.time)
             _useDateRange = State(initialValue: false)
             _randomStartDate = State(initialValue: tomorrow)
             _randomEndDate = State(initialValue: threeMonthsLater)
@@ -126,6 +127,12 @@ struct LetterEditorView: View {
         _photoPaths = State(initialValue: letter?.photoPaths ?? [])
     }
     
+    static func newLetterDelivery(defaultDeliveryDate: Date?, now: Date, calendar: Calendar) -> (date: Date, time: Date) {
+        if let date = defaultDeliveryDate { return (date, date) }
+        return (calendar.date(byAdding: .day, value: 1, to: now) ?? now,
+                calendar.date(bySettingHour: 12, minute: 0, second: 0, of: now) ?? now)
+    }
+
     var body: some View {
         Form {
             contentSection

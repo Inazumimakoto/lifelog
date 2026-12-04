@@ -43,10 +43,15 @@ final class TodayViewModel: ObservableObject {
     @Published private(set) var timelineItems: [JournalViewModel.TimelineItem] = []
     @Published private(set) var memoPad: MemoPad = MemoPad()
     @Published private(set) var calendarAccessDenied: Bool = false
+    @Published private(set) var seasonalReviewBannerYear: Int?
 
     private let store: AppDataStore
     private let calendarService: CalendarEventService
     private let followsCurrentDate: Bool
+    private let reviewLoader: YearInReviewDataLoader
+    private let reviewBannerStore: YearInReviewBannerStore
+    private var seasonalReviewIsActive = false
+    private var seasonalReviewTask: _Concurrency.Task<Void, Never>?
     private var cancellables = Set<AnyCancellable>()
     private var pendingAnimation: Animation?
     private struct RefreshScope: OptionSet {
@@ -57,6 +62,8 @@ final class TodayViewModel: ObservableObject {
         static let health = Self(rawValue: 1 << 3)
         static let diary = Self(rawValue: 1 << 4)
         static let memo = Self(rawValue: 1 << 5)
+        static let reviewOnly = Self(rawValue: 1 << 6)
+        static let reviewInputs: Self = [.tasks, .events, .habits, .health, .diary, .reviewOnly]
         static let all: Self = [.tasks, .events, .habits, .health, .diary, .memo]
     }
     private var pendingRefresh: RefreshScope = []
@@ -67,11 +74,16 @@ final class TodayViewModel: ObservableObject {
     // Match AppDataStore's workaround for isolated teardown on iOS 26.1.
     nonisolated deinit {}
 
-    init(store: AppDataStore, date: Date? = nil, calendarService: CalendarEventService? = nil) {
+    init(
+        store: AppDataStore, date: Date? = nil, calendarService: CalendarEventService? = nil,
+        reviewLoader: YearInReviewDataLoader? = nil, reviewBannerStore: YearInReviewBannerStore? = nil
+    ) {
         self.store = store
         self.date = date ?? Date()
         self.followsCurrentDate = date == nil
         self.calendarService = calendarService ?? CalendarEventService()
+        self.reviewLoader = reviewLoader ?? YearInReviewDataLoader()
+        self.reviewBannerStore = reviewBannerStore ?? YearInReviewBannerStore()
         bind()
         refreshAll(scope: .all)
     }
@@ -95,12 +107,19 @@ final class TodayViewModel: ObservableObject {
                     self.scheduleRefresh(for: .habits)
                 case let .completion(habitID, day):
                     self.refreshHabit(habitID, on: day)
+                    self.scheduleRefresh(for: .reviewOnly)
                 }
             }
             .store(in: &cancellables)
         observe(store.$healthSummaries, refreshing: .health)
         observe(store.$diaryEntries, refreshing: .diary)
         observe(store.$memoPad, refreshing: .memo)
+        observe(store.$letters, refreshing: .reviewOnly)
+        observe(store.$sharedLetters, refreshing: .reviewOnly)
+        observe(store.$anniversaries, refreshing: .reviewOnly)
+        observe(store.$appState.map(\.lastCalendarSyncDate), refreshing: .reviewOnly)
+        observe(store.$appState.map(\.calendarCategoryLinks), refreshing: .reviewOnly)
+        observe(store.$appState.map(\.unavailableCalendarCategoryLinks), refreshing: .reviewOnly)
         observe($date, refreshing: .all)
         CategoryPalette.changes
             .sink { [weak self] in self?.objectWillChange.send() }
@@ -136,6 +155,9 @@ final class TodayViewModel: ObservableObject {
             self.pendingRefresh = []
             self.refreshIsScheduled = false
             self.refreshAll(scope: scope)
+            if self.seasonalReviewIsActive, !scope.intersection(.reviewInputs).isEmpty {
+                self.refreshSeasonalReviewBanner()
+            }
         }
     }
 
@@ -244,6 +266,40 @@ final class TodayViewModel: ObservableObject {
     }
 
     // MARK: - Actions
+
+    func refreshSeasonalReviewBanner(force: Bool = false) {
+        seasonalReviewIsActive = true
+        seasonalReviewTask?.cancel()
+        seasonalReviewTask = nil
+        guard let year = YearInReviewBannerPolicy.seasonalTargetYear(for: date),
+              !reviewBannerStore.isDismissed(year: year) else {
+            if seasonalReviewBannerYear != nil { seasonalReviewBannerYear = nil }
+            return
+        }
+        if let shownYear = seasonalReviewBannerYear, shownYear != year { seasonalReviewBannerYear = nil }
+        if force { reviewLoader.invalidateSeasonalProbe() }
+        seasonalReviewTask = _Concurrency.Task { [weak self, reviewLoader, store, date] in
+            let hasData = await reviewLoader.hasYearData(year, store: store, referenceDate: date)
+            guard let self, !_Concurrency.Task.isCancelled else { return }
+            self.seasonalReviewTask = nil
+            let bannerYear = hasData && !self.reviewBannerStore.isDismissed(year: year) ? year : nil
+            if self.seasonalReviewBannerYear != bannerYear { self.seasonalReviewBannerYear = bannerYear }
+        }
+    }
+
+    func suspendSeasonalReviewBannerRefresh() {
+        seasonalReviewIsActive = false
+        seasonalReviewTask?.cancel()
+        seasonalReviewTask = nil
+    }
+
+    func dismissSeasonalReviewBanner() {
+        guard let year = seasonalReviewBannerYear else { return }
+        reviewBannerStore.dismiss(year: year)
+        seasonalReviewTask?.cancel()
+        seasonalReviewTask = nil
+        seasonalReviewBannerYear = nil
+    }
 
     func refreshCurrentDate(now: Date = Date()) {
         let calendar = Calendar.current

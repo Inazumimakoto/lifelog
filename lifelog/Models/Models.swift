@@ -12,7 +12,7 @@ import CoreLocation
 
 // MARK: - Enumerations
 
-enum TaskPriority: Int, Codable, CaseIterable, Identifiable, Comparable {
+nonisolated enum TaskPriority: Int, Codable, CaseIterable, Identifiable, Comparable, Sendable {
     case high = 3
     case medium = 2
     case low = 1
@@ -40,7 +40,7 @@ enum TaskPriority: Int, Codable, CaseIterable, Identifiable, Comparable {
     }
 }
 
-enum HabitSchedule: Codable, Identifiable, Hashable {
+nonisolated enum HabitSchedule: Codable, Identifiable, Hashable, Sendable {
     case daily
     case weekdays
     case custom(days: [Weekday])
@@ -71,15 +71,14 @@ enum HabitSchedule: Codable, Identifiable, Hashable {
         }
     }
 
-    func isActive(on date: Date) -> Bool {
+    func isActive(on date: Date, calendar: Calendar = .current) -> Bool {
         switch self {
         case .daily:
             return true
         case .weekdays:
-            return Calendar.current.isDateInWeekend(date) == false
+            return !calendar.isDateInWeekend(date)
         case .custom(let days):
-            let weekday = Weekday(date: date)
-            return days.contains(weekday)
+            return days.contains { $0.rawValue == calendar.component(.weekday, from: date) }
         }
     }
 
@@ -120,7 +119,7 @@ enum HabitSchedule: Codable, Identifiable, Hashable {
     }
 }
 
-enum AnniversaryType: String, Codable, CaseIterable, Identifiable {
+nonisolated enum AnniversaryType: String, Codable, CaseIterable, Identifiable, Sendable {
     case countdown
     case since
 
@@ -136,7 +135,7 @@ enum AnniversaryType: String, Codable, CaseIterable, Identifiable {
     }
 }
 
-enum MoodLevel: Int, Codable, CaseIterable, Identifiable {
+nonisolated enum MoodLevel: Int, Codable, CaseIterable, Identifiable, Sendable {
     case veryLow = 1
     case low = 2
     case neutral = 3
@@ -156,7 +155,7 @@ enum MoodLevel: Int, Codable, CaseIterable, Identifiable {
     }
 }
 
-enum Weekday: Int, CaseIterable, Identifiable, Codable {
+nonisolated enum Weekday: Int, CaseIterable, Identifiable, Codable, Sendable {
     case sunday = 1
     case monday
     case tuesday
@@ -187,7 +186,7 @@ enum Weekday: Int, CaseIterable, Identifiable, Codable {
 
 // MARK: - Core Models
 
-struct CalendarCategoryLink: Identifiable, Codable, Equatable {
+nonisolated struct CalendarCategoryLink: Identifiable, Codable, Equatable, Sendable {
     /// EventKit の EKCalendar.calendarIdentifier
     let calendarIdentifier: String
     /// 表示用タイトル
@@ -216,7 +215,7 @@ struct MemoPad: Codable, Hashable {
     }
 }
 
-struct Task: Identifiable, Codable, Hashable {
+nonisolated struct Task: Identifiable, Codable, Hashable, Sendable {
     let id: UUID
     var title: String
     var detail: String
@@ -257,7 +256,7 @@ struct Task: Identifiable, Codable, Hashable {
     }
 }
 
-struct DiaryLocation: Identifiable, Codable, Hashable {
+nonisolated struct DiaryLocation: Identifiable, Codable, Hashable, Sendable {
     let id: UUID
     var name: String
     var address: String?
@@ -318,7 +317,7 @@ struct DiaryLocation: Identifiable, Codable, Hashable {
     }
 }
 
-struct LocationVisitTagDefinition: Identifiable, Codable, Hashable {
+nonisolated struct LocationVisitTagDefinition: Identifiable, Codable, Hashable, Sendable {
     let id: UUID
     var name: String
     var sortOrder: Int
@@ -364,7 +363,7 @@ struct LocationVisitTagDefinition: Identifiable, Codable, Hashable {
     }
 }
 
-struct DiaryEntry: Identifiable, Codable, Hashable {
+nonisolated struct DiaryEntry: Identifiable, Codable, Hashable, Sendable {
     let id: UUID
     var date: Date
     var dateOnlyTimeZoneIdentifier: String?
@@ -421,7 +420,7 @@ struct DiaryEntry: Identifiable, Codable, Hashable {
     var displayDate: Date { DateOnlyProjection.project(date, sourceTimeZoneIdentifier: dateOnlyTimeZoneIdentifier) }
 }
 
-struct Habit: Identifiable, Codable, Hashable {
+nonisolated struct Habit: Identifiable, Codable, Hashable, Sendable {
     let id: UUID
     var title: String
     var iconName: String
@@ -467,7 +466,7 @@ struct Habit: Identifiable, Codable, Hashable {
     }
 }
 
-struct HabitRecord: Identifiable, Codable, Hashable {
+nonisolated struct HabitRecord: Identifiable, Codable, Hashable, Sendable {
     let id: UUID
     var habitID: UUID
     var date: Date
@@ -484,7 +483,7 @@ struct HabitRecord: Identifiable, Codable, Hashable {
     }
 }
 
-struct Anniversary: Identifiable, Codable, Hashable {
+nonisolated struct Anniversary: Identifiable, Codable, Hashable, Sendable {
     let id: UUID
     var title: String
     var targetDate: Date
@@ -579,12 +578,12 @@ struct Anniversary: Identifiable, Codable, Hashable {
     }
 }
 
-enum FitnessMoveMode: String, Codable {
+nonisolated enum FitnessMoveMode: String, Codable, Sendable {
     case energy
     case time
 }
 
-struct HealthSummary: Identifiable, Hashable, Codable {
+nonisolated struct HealthSummary: Identifiable, Hashable, Codable, Sendable {
     var id: UUID = UUID()
     var date: Date
     var steps: Int?
@@ -613,7 +612,7 @@ struct HealthSummary: Identifiable, Hashable, Codable {
     }
 }
 
-struct CalendarEvent: Identifiable, Hashable, Codable {
+nonisolated struct CalendarEvent: Identifiable, Hashable, Codable, Sendable {
     let id: UUID
     var title: String
     var detail: String
@@ -727,10 +726,11 @@ struct CalendarEvent: Identifiable, Hashable, Codable {
     }
 }
 
-extension CalendarEvent {
+nonisolated extension CalendarEvent {
     init(event: EKEvent, categoryName: String) {
+        let calendarIdentifier = event.calendar.calendarIdentifier
         self.init(id: ExternalCalendarEventIdentity.id(
-                    calendarIdentifier: event.calendar.calendarIdentifier,
+                    calendarIdentifier: calendarIdentifier,
                     eventIdentifier: event.eventIdentifier ?? event.calendarItemIdentifier,
                     occurrenceDate: event.occurrenceDate),
                   title: event.title,
@@ -739,12 +739,12 @@ extension CalendarEvent {
                   endDate: event.endDate,
                   calendarName: categoryName,
                   isAllDay: event.isAllDay,
-                  sourceCalendarIdentifier: event.calendar.calendarIdentifier,
+                  sourceCalendarIdentifier: calendarIdentifier,
                   urlString: event.url?.absoluteString)
     }
 }
 
-enum SleepStageType: String, Codable, CaseIterable, Identifiable {
+nonisolated enum SleepStageType: String, Codable, CaseIterable, Identifiable, Sendable {
     case awake
     case rem
     case core
@@ -776,7 +776,7 @@ enum SleepStageType: String, Codable, CaseIterable, Identifiable {
     static var timelineOrder: [SleepStageType] { [.awake, .rem, .core, .deep, .unspecified] }
 }
 
-struct SleepStage: Identifiable, Codable, Hashable {
+nonisolated struct SleepStage: Identifiable, Codable, Hashable, Sendable {
     let id: UUID
     var start: Date
     var end: Date
@@ -830,7 +830,7 @@ extension SleepStage {
 
 // MARK: - Letter to the Future
 
-enum LetterDeliveryType: String, Codable, CaseIterable, Identifiable {
+nonisolated enum LetterDeliveryType: String, Codable, CaseIterable, Identifiable, Sendable {
     case fixed
     case random
     
@@ -844,7 +844,7 @@ enum LetterDeliveryType: String, Codable, CaseIterable, Identifiable {
     }
 }
 
-enum LetterStatus: String, Codable, CaseIterable, Identifiable {
+nonisolated enum LetterStatus: String, Codable, CaseIterable, Identifiable, Sendable {
     case draft       // 下書き
     case sealed      // 封印済み（開封待ち）
     case deliverable // 開封可能
@@ -862,7 +862,7 @@ enum LetterStatus: String, Codable, CaseIterable, Identifiable {
     }
 }
 
-struct LetterRandomSettings: Codable, Hashable {
+nonisolated struct LetterRandomSettings: Codable, Hashable, Sendable {
     var useDateRange: Bool
     var startDate: Date?
     var endDate: Date?
@@ -953,7 +953,7 @@ struct LetterRandomSettings: Codable, Hashable {
     }
 }
 
-struct Letter: Identifiable, Codable, Hashable {
+nonisolated struct Letter: Identifiable, Codable, Hashable, Sendable {
     let id: UUID
     var content: String
     var photoPaths: [String]
@@ -1034,7 +1034,7 @@ struct Letter: Identifiable, Codable, Hashable {
 // MARK: - SharedLetter (Letter from Others)
 
 /// 他のユーザーから受け取った手紙（復号済み、ローカル保存）
-struct SharedLetter: Identifiable, Codable, Equatable {
+nonisolated struct SharedLetter: Identifiable, Codable, Equatable, Sendable {
     var id: String  // FirestoreのdocumentID
     var senderId: String
     var senderEmoji: String

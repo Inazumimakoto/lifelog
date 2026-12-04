@@ -58,7 +58,7 @@ struct HabitsCountdownView: View {
             }
             .padding()
         }
-        .navigationTitle("習慣とカウントダウン")
+        .navigationTitle(displayMode.title)
         .sheet(isPresented: $showHabitEditor, onDismiss: presentAddLimitAlertIfNeeded) {
             NavigationStack {
                 HabitEditorView { habit in
@@ -224,10 +224,10 @@ struct HabitsCountdownView: View {
 
     private var modePicker: some View {
         Picker("表示切替", selection: $displayMode) {
-            Text("習慣").tag(DisplayMode.habits)
-            Text("カウントダウン").tag(DisplayMode.countdown)
+            Text(DisplayMode.habits.title).tag(DisplayMode.habits)
+            Text(DisplayMode.countdown.title).tag(DisplayMode.countdown)
             if !githubUsername.isEmpty {
-                Text("GitHub").tag(DisplayMode.github)
+                Text(DisplayMode.github.title).tag(DisplayMode.github)
             }
         }
         .pickerStyle(.segmented)
@@ -477,6 +477,14 @@ extension HabitsCountdownView {
         case github = "GitHub"
 
         var id: String { rawValue }
+
+        var title: LocalizedStringKey {
+            switch self {
+            case .habits: "習慣"
+            case .countdown: "カウントダウン"
+            case .github: "GitHub"
+            }
+        }
     }
 
     private func symbolName(for status: HabitsViewModel.HabitWeekStatus, on date: Date, isActive: Bool) -> String {

@@ -15,6 +15,7 @@ extension AppDataStore {
             try seedSimulatorReviewMapDataIfNeeded(today: today, defaults: defaults, isDemoMode: true)
             try seedSupplementalSimulatorDemoDataIfNeeded(referenceDate: today, isDemoMode: true)
             try seedSimulatorScheduleDataIfNeeded(today: today, defaults: defaults, isDemoMode: true)
+            try seedSimulatorYearInReviewDemoDataIfNeeded(today: today, defaults: defaults, isDemoMode: true)
         } catch {
             modelContext.rollback()
             AppLogger.data.error("Simulator home fixtures could not be saved: \(error)")
@@ -101,6 +102,91 @@ extension AppDataStore {
     private var hasSimulatorDemoConfiguration: Bool {
         modelContext.container.configurations.count == 1 &&
             modelContext.container.configurations.first?.url.lastPathComponent == "simulator-demo.store"
+    }
+
+    @discardableResult
+    func seedSimulatorYearInReviewDemoDataIfNeeded(today: Date, defaults: UserDefaults, isDemoMode: Bool) throws -> Bool {
+        guard isDemoMode, hasSimulatorDemoConfiguration else { return false }
+        let fixtures = SimulatorYearInReviewDemoFixtures(today: today)
+        let seededDayKey = "simulatorDemo.yearInReview.seededDay.v1"
+        guard (defaults.object(forKey: seededDayKey) as? Date) != fixtures.today else { return false }
+
+        // Existing diary and health days take precedence regardless of their IDs.
+        let storedDiaries = try modelContext.fetch(FetchDescriptor<SDDiaryEntry>())
+        let storedHealth = try modelContext.fetch(FetchDescriptor<SDHealthSummary>())
+        let storedHabits = try modelContext.fetch(FetchDescriptor<SDHabit>())
+        let diaryDays = Set(storedDiaries.map {
+            fixtures.calendar.startOfDay(for: DateOnlyProjection.project(
+                $0.date, sourceTimeZoneIdentifier: $0.dateOnlyTimeZoneIdentifier, calendar: fixtures.calendar
+            ))
+        })
+        let healthDays = Set(storedHealth.map { fixtures.calendar.startOfDay(for: $0.date) })
+        let previousYear = fixtures.year - 1
+        let hasFullPreviousYear = storedHabits.contains { $0.id == fixtures.stretchHabitID(year: previousYear) }
+        let snapshot = fixtures.snapshot(includePreviousYear: !hasFullPreviousYear)
+        let diaryIDs = Set(storedDiaries.map(\.id))
+        let newDiaries = snapshot.diaries.filter { !diaryIDs.contains($0.id) && !diaryDays.contains($0.date) }
+        let photos = Set(newDiaries.compactMap(\.favoritePhotoPath))
+        for photo in snapshot.photos where photos.contains(photo.path) {
+            try photo.prepare()
+        }
+
+        let storedEvents = try modelContext.fetch(FetchDescriptor<SDCalendarEvent>())
+        let storedTasks = try modelContext.fetch(FetchDescriptor<SDTask>())
+        let storedRecords = try modelContext.fetch(FetchDescriptor<SDHabitRecord>())
+        let storedLetters = try modelContext.fetch(FetchDescriptor<SDLetter>())
+        let storedAnniversaries = try modelContext.fetch(FetchDescriptor<SDAnniversary>())
+        let eventIDs = Set(storedEvents.map(\.id))
+        let taskIDs = Set(storedTasks.map(\.id))
+        let habitIDs = Set(storedHabits.map(\.id))
+        let recordDays = Dictionary(grouping: storedRecords, by: \.habitID).mapValues { records in
+            Set(records.map { fixtures.calendar.startOfDay(for: $0.date) })
+        }
+        let healthIDs = Set(storedHealth.map(\.id))
+        let letterIDs = Set(storedLetters.map(\.id))
+        let anniversaryIDs = Set(storedAnniversaries.map(\.id))
+
+        snapshot.events.filter { !eventIDs.contains($0.id) }.forEach { modelContext.insert(SDCalendarEvent(domain: $0)) }
+        snapshot.tasks.filter { !taskIDs.contains($0.id) }.forEach { modelContext.insert(SDTask(domain: $0)) }
+        newDiaries.forEach { modelContext.insert(SDDiaryEntry(domain: $0)) }
+        snapshot.health.filter { !healthIDs.contains($0.id) && !healthDays.contains($0.date) }
+            .forEach { modelContext.insert(SDHealthSummary(domain: $0)) }
+        snapshot.letters.filter { !letterIDs.contains($0.id) }.forEach { modelContext.insert(SDLetter(domain: $0)) }
+
+        var habitOrder = (storedHabits.map(\.orderIndex).max() ?? -1) + 1
+        for habit in snapshot.habits where !habitIDs.contains(habit.id) {
+            let stored = SDHabit(domain: habit)
+            stored.orderIndex = habitOrder
+            modelContext.insert(stored)
+            habitOrder += 1
+        }
+        let recordIDs = Set(storedRecords.map(\.id))
+        for record in snapshot.habitRecords where !recordIDs.contains(record.id) &&
+            recordDays[record.habitID]?.contains(record.date) != true {
+            modelContext.insert(SDHabitRecord(domain: record))
+        }
+        var anniversaryOrder = (storedAnniversaries.map(\.orderIndex).max() ?? -1) + 1
+        for anniversary in snapshot.anniversaries where !anniversaryIDs.contains(anniversary.id) {
+            let stored = SDAnniversary(domain: anniversary)
+            stored.orderIndex = anniversaryOrder
+            modelContext.insert(stored)
+            anniversaryOrder += 1
+        }
+
+        let changed = modelContext.hasChanges
+        if changed {
+            try modelContext.save()
+            calendarEvents = try modelContext.fetch(FetchDescriptor<SDCalendarEvent>()).map { CalendarEvent(sd: $0) }
+            tasks = try modelContext.fetch(FetchDescriptor<SDTask>()).map { Task(sd: $0) }
+            diaryEntries = Self.normalizeDiaryEntries(try modelContext.fetch(FetchDescriptor<SDDiaryEntry>()).map { DiaryEntry(sd: $0) })
+            habits = try modelContext.fetch(FetchDescriptor<SDHabit>(sortBy: [SortDescriptor(\.orderIndex)])).map { Habit(sd: $0) }
+            habitRecords = try modelContext.fetch(FetchDescriptor<SDHabitRecord>()).map { HabitRecord(sd: $0) }
+            anniversaries = try modelContext.fetch(FetchDescriptor<SDAnniversary>(sortBy: [SortDescriptor(\.orderIndex)])).map { Anniversary(sd: $0) }
+            letters = try modelContext.fetch(FetchDescriptor<SDLetter>()).map { Letter(sd: $0) }
+            try reloadSimulatorDemoHealthSummaries()
+        }
+        defaults.set(fixtures.today, forKey: seededDayKey)
+        return changed
     }
 
     /// Parameterized mode lets tests use their isolated store and defaults suite

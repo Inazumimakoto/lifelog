@@ -12,9 +12,59 @@ import CryptoKit
 import os
 
 // MARK: - Thumbnail Cache
+nonisolated enum PhotoThumbnailUsage { case standard, yearInReview }
+
+/// NSCache can evict earlier under pressure. The small insertion ledger also enforces
+/// the review's limits on systems where NSCache treats its limits as advisory.
+nonisolated final class YearInReviewThumbnailCache: @unchecked Sendable {
+    private let images = NSCache<NSString, UIImage>()
+    private let lock = NSLock()
+    private var entries: [(path: String, cost: Int)] = []
+    private var cost = 0
+
+    init(countLimit: Int = 24, costLimit: Int = 12 * 1_024 * 1_024) {
+        images.countLimit = countLimit
+        images.totalCostLimit = costLimit
+    }
+
+    func image(for path: String) -> UIImage? { images.object(forKey: path as NSString) }
+
+    func insert(_ image: UIImage, for path: String) {
+        let size = PhotoThumbnailCache.decodedCost(of: image)
+        lock.withLock {
+            removeEntry(for: path)
+            guard size <= images.totalCostLimit, images.countLimit > 0 else { return }
+            while let first = entries.first, entries.count >= images.countLimit || cost + size > images.totalCostLimit {
+                removeEntry(for: first.path)
+            }
+            entries.append((path, size))
+            cost += size
+            images.setObject(image, forKey: path as NSString, cost: size)
+        }
+    }
+
+    func remove(_ path: String) { lock.withLock { removeEntry(for: path) } }
+
+    func clear() {
+        lock.withLock {
+            entries.removeAll()
+            cost = 0
+            images.removeAllObjects()
+        }
+    }
+
+    private func removeEntry(for path: String) {
+        if let index = entries.firstIndex(where: { $0.path == path }) {
+            cost -= entries.remove(at: index).cost
+        }
+        images.removeObject(forKey: path as NSString)
+    }
+}
+
 nonisolated final class PhotoThumbnailCache: @unchecked Sendable {
     static let shared = PhotoThumbnailCache()
     
+    private let reviewThumbnails = YearInReviewThumbnailCache()
     private let fullSizeCache = NSCache<NSString, UIImage>()
     private let thumbnailCache = NSCache<NSString, UIImage>()
     private let fullImageCostLimit: Int
@@ -52,11 +102,16 @@ nonisolated final class PhotoThumbnailCache: @unchecked Sendable {
     }
     
     // サムネイル画像
-    func thumbnail(for path: String) -> UIImage? {
-        thumbnailCache.object(forKey: path as NSString)
+    func thumbnail(for path: String, usage: PhotoThumbnailUsage = .standard) -> UIImage? {
+        if usage == .yearInReview { return reviewThumbnails.image(for: path) }
+        return thumbnailCache.object(forKey: path as NSString)
     }
     
-    func setThumbnail(_ image: UIImage, for path: String) {
+    func setThumbnail(_ image: UIImage, for path: String, usage: PhotoThumbnailUsage = .standard) {
+        if usage == .yearInReview {
+            reviewThumbnails.insert(image, for: path)
+            return
+        }
         setImage(image, for: path, in: thumbnailCache, costLimit: thumbnailCostLimit)
     }
 
@@ -77,10 +132,12 @@ nonisolated final class PhotoThumbnailCache: @unchecked Sendable {
 
     func removeImages(for path: String) {
         removeFullImage(for: path)
+        reviewThumbnails.remove(path)
         thumbnailCache.removeObject(forKey: path as NSString)
     }
 
     func clearAll() {
+        reviewThumbnails.clear()
         fullSizeCache.removeAllObjects()
         thumbnailCache.removeAllObjects()
     }
@@ -293,6 +350,17 @@ nonisolated struct PhotoStorage {
     static func localFileURL(for path: String) -> URL { files.fullImageURL(for: path) }
     static func thumbnailFileURL(for path: String) -> URL { files.thumbnailURL(for: path) }
 
+    #if DEBUG && targetEnvironment(simulator)
+    static func prepareSimulatorDemoPhoto(at path: String, jpegData: () throws -> Data) throws {
+        try photoFilesQueue.sync {
+            if !files.originalExists(at: path) {
+                try files.writeOriginal(jpegData(), at: path)
+            }
+            try files.prepareThumbnail(at: path)
+        }
+    }
+    #endif
+
     /// Playback owns a snapshot so background iCloud eviction cannot remove the
     /// movie while AVPlayer is reading it. The viewer releases it after playback.
     static func loadVideoURL(at path: String) async throws -> URL {
@@ -372,9 +440,9 @@ nonisolated struct PhotoStorage {
         }
     }
 
-    static func loadThumbnail(at path: String) async -> UIImage? {
+    static func loadThumbnail(at path: String, usage: PhotoThumbnailUsage = .standard) async -> UIImage? {
         guard !_Concurrency.Task.isCancelled, !PhotoSyncManifest.shared.isDeleted(path: path) else { return nil }
-        if let cached = PhotoThumbnailCache.shared.thumbnail(for: path) { return cached }
+        if let cached = PhotoThumbnailCache.shared.thumbnail(for: path, usage: usage) { return cached }
         let local = await PhotoImageLoader.shared.load(key: "thumbnail:" + path) {
             loadLocalThumbnail(at: path)
         }
@@ -393,7 +461,7 @@ nonisolated struct PhotoStorage {
             }
         }
         guard !_Concurrency.Task.isCancelled, !PhotoSyncManifest.shared.isDeleted(path: path) else { return nil }
-        if let image { PhotoThumbnailCache.shared.setThumbnail(image, for: path) }
+        if let image { PhotoThumbnailCache.shared.setThumbnail(image, for: path, usage: usage) }
         return image
     }
 

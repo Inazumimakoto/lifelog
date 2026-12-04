@@ -5,3 +5,4 @@
 "NSHealthShareUsageDescription" = "lifelify đọc số bước, dữ liệu giấc ngủ và hoạt động từ ứng dụng Sức khỏe để hiển thị trong bản tóm tắt hằng ngày và biểu đồ.";
 "NSHealthUpdateUsageDescription" = "lifelify không ghi dữ liệu vào ứng dụng Sức khỏe.";
 "NSLocationWhenInUseUsageDescription" = "lifelify dùng vị trí của bạn để hiển thị thời tiết địa phương trên trang chủ và xác định vị trí hiện tại trên bản đồ khi bạn thêm địa điểm vào nhật ký.";
+"NSPhotoLibraryAddUsageDescription" = "Cho phép lifelify lưu thẻ tổng kết năm vào Ảnh.";

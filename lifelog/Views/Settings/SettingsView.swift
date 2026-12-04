@@ -24,6 +24,8 @@ struct SettingsView: View {
     @State private var showWallpaperCalendarSettings = false
     @State private var showNotificationSettings = false
     @State private var showHelp = false
+    @State private var reviewSelection: YearInReviewSelection?
+    @State private var openingReview = false
     @State private var showLetterList = false
     @State private var showLetterSharing = false
     @AppStorage("isDiaryTextHidden") private var isDiaryTextHidden: Bool = false
@@ -234,6 +236,18 @@ struct SettingsView: View {
             // ひみつの機能（一番下に配置）
             Section("ひみつの機能 🤫") {
                 Button {
+                    _Concurrency.Task { await openYearInReview() }
+                } label: {
+                    HStack {
+                        Label(YearInReviewL10n.title.text, systemImage: "book.pages.fill")
+                        Spacer()
+                        Image(systemName: "chevron.right").foregroundStyle(.secondary)
+                    }
+                }
+                .foregroundStyle(.primary)
+                .disabled(openingReview)
+
+                Button {
                     openLetterFeatureIfNeeded { showLetterList = true }
                 } label: {
                     HStack {
@@ -324,6 +338,8 @@ struct SettingsView: View {
                 }
 
 #if DEBUG
+                Button(YearInReviewL10n.resetBanner.text) { YearInReviewBannerStore().resetAll() }
+
                 Button {
                     showWallpaperCalendarAnnouncementDebug = true
                 } label: {
@@ -377,6 +393,9 @@ struct SettingsView: View {
                     dismiss()
                 }
             }
+        }
+        .fullScreenCover(item: $reviewSelection) { selection in
+            YearInReviewStoryView(store: store, initialYear: selection.year).environmentObject(store)
         }
         .sheet(isPresented: $showMailComposer) {
             MailComposerView(
@@ -648,6 +667,28 @@ struct SettingsView: View {
         } else {
             restorePurchasesError = monetization.errorMessage
         }
+    }
+
+    private func openYearInReview() async {
+        guard !openingReview else { return }
+        openingReview = true
+        defer { openingReview = false }
+        if isDiaryTextHidden && requiresDiaryOpenAuthentication {
+            guard await appLockService.authenticateForSensitiveAction(reason: YearInReviewL10n.authenticate.text) else { return }
+        }
+        await store.loadRemainingHistoryIncrementally()
+        let today = Date()
+        let calendar = YearInReviewPeriod.civilCalendar(from: .current)
+        let loader = YearInReviewDataLoader()
+        var years = loader.availableYears(store: store, referenceDate: today, calendar: calendar)
+        let seasonal = YearInReviewBannerPolicy.seasonalTargetYear(for: today, calendar: calendar)
+        if let seasonal, !years.contains(seasonal),
+           await loader.hasYearData(seasonal, store: store, referenceDate: today, calendar: calendar) {
+            years.append(seasonal)
+        }
+        let year = seasonal.flatMap { years.contains($0) ? $0 : nil }
+            ?? years.first ?? calendar.component(.year, from: today)
+        reviewSelection = YearInReviewSelection(year: year)
     }
 
     private func openLetterFeatureIfNeeded(_ openAction: () -> Void) {

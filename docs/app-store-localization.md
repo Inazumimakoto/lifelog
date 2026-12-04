@@ -1,15 +1,19 @@
 # App Store Localization & ASO Metadata
 
-Updated December 1, 2026.
+Updated December 4, 2026.
 
-App Store Connect locales follow the section headings below. In the app, `en-US`, `de-DE`, `fr-FR`, and `es-ES` correspond to `en`, `de`, `fr`, and `es`. Each keyword list complements its localized name and subtitle and fits within 100 UTF-8 bytes. [App Store Connect field reference](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/)
+The 14 headings are App Store Connect metadata locales. The app supports 13 languages. Both Spanish listings use the app’s existing `es` localization. The `en-US`, `de-DE`, and `fr-FR` listings correspond to `en`, `de`, and `fr` in the app.
+
+The US storefront supports Spanish (Mexico). Its Spanish product page includes Mexican search terms and relevant English terms absent from the US English name, subtitle, and keywords. This gives the US storefront a second keyword field of up to 100 characters. Check search coverage after publication. [Storefront languages](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations/) · [Localized keyword search](https://developer.apple.com/help/app-store-connect/manage-app-information/localize-app-information/)
+
+Keyword labels count Unicode code points, including commas, up to 100. The team’s live Japanese search test found matches through the final term, バレットジャーナル, in a 99-character, 257-byte field. Apple’s product page guide specifies 100 characters, while its field reference specifies 100 bytes. Offline validation with `asc metadata validate` (7.4.0) accepted the Japanese field and rejected a 101-character control. The longer multilingual drafts keep priority terms first. If a CLI path rejects the byte length, try the complete field in App Store Connect on the web and verify the saved value. If that also rejects it, remove whole terms from the end until the UTF-8 length fits, then record the accepted value for that locale. [Product page guide](https://developer.apple.com/app-store/product-page/) · [App Store Connect field reference](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/)
 
 ---
 
 ## ja
 
 - **App name (30/30)**: `lifelify - 日記・予定・ToDo・習慣・健康・メモ`
-- **Subtitle (27/30)**: `カレンダー・買い物リスト・ウィジェット・ロック画面壁紙`
+- **Subtitle (28/30)**: `カレンダー・買い物リスト・ウィジェット・ロック画面・壁紙`
 - **Promotional text (90/170)**: `写真と気分が並ぶ振り返りカレンダー、ロック画面カレンダー壁紙、ホーム画面ウィジェット、習慣の草ヒートマップ、買い物リスト、未来への手紙まで。複数のアプリをこれ1つにまとめられます。`
 - **Keywords (99/100)**: `手帳,スケジュール,タスク,カウントダウン,記念日,草,ヒートマップ,写真,地図,手紙,タイムカプセル,体調,睡眠,歩数,振り返り,ライフログ,日記帳,習慣化,やること,アルバム,バレットジャーナル`
 - **Description**:
@@ -75,10 +79,10 @@ IAP:
 
 ## en-US
 
-- **App name (30/30)**: `lifelify – Diary, Habits, ToDo`
-- **Subtitle (28/30)**: `Calendar, Moods & Health Log`
+- **App name (24/30)**: `lifelify – Daily Journal`
+- **Subtitle (30/30)**: `Habit Tracker, Calendar & Mood`
 - **Promotional text (120/170)**: `Keep photos and videos in your diary, revisit the month through your moods, and see upcoming events on your Lock Screen.`
-- **Keywords (99/100)**: `schedule,planner,memo,widget,lock screen,wallpaper,shopping,streak,heatmap,photo,map,countdown,bujo`
+- **Keywords (100/100)**: `diary,sleep,notes,planner,schedule,widget,lock,screen,wallpaper,shopping,streak,health,photo,map,log`
 - **Description**:
 
 ```text
@@ -141,7 +145,7 @@ IAP:
 - **App name (29/30)**: `lifelify - 일기·일정·할 일·습관·건강·메모`
 - **Subtitle (22/30)**: `캘린더·장보기 목록·위젯·잠금 화면 배경`
 - **Promotional text (90/170)**: `사진 회고 캘린더, 잠금 화면 달력 배경, 습관 잔디 히트맵, 장보기 목록, 위젯, 건강 요약, 미래로의 편지까지. 여러 앱을 lifelify 하나로 정리하세요.`
-- **Keywords (36/100)**: `다이어리,체크리스트,라이프로그,기념일,카운트다운,타임캡슐,불릿저널`
+- **Keywords (95/100)**: `다이어리,체크리스트,감정기록,수면기록,만보기,기념일,카운트다운,라이프로그,타임캡슐,불릿저널,달력,잔디,사진첩,여행지도,생활기록,루틴,하루기록,장바구니,디데이,목표관리,편지`
 - **Description**:
 
 ```text
@@ -201,7 +205,7 @@ IAP:
 - **App name (25/30)**: `lifelify - 日记・日程・待办・习惯・健康`
 - **Subtitle (18/30)**: `购物清单、小组件、锁屏壁纸与回忆地图`
 - **Promotional text (59/170)**: `照片回顾日历、锁屏壁纸日历、主屏小组件、习惯打卡热力图、购物清单、健康睡眠趋势与写给未来的信，把多个常用应用合而为一。`
-- **Keywords (36/100)**: `倒数日,纪念日,备忘录,时间胶囊,睡眠记录,习惯打卡,生活手账,情绪记录`
+- **Keywords (92/100)**: `倒数日,备忘录,打卡,手账,日历,情绪记录,睡眠记录,纪念日,时间胶囊,步数统计,相册,旅行足迹,心情日历,每日计划,生活记录,热力图,生日倒数,未来信件,运动记录,任务管理,行程安排`
 - **Description**:
 
 ```text
@@ -261,7 +265,7 @@ IAP:
 - **App name (25/30)**: `lifelify - 日記・行程・待辦・習慣・健康`
 - **Subtitle (19/30)**: `行事曆、購物清單、小工具與鎖定畫面桌布`
 - **Promotional text (65/170)**: `照片回顧日曆、鎖定畫面桌布日曆、主畫面小工具、習慣打卡熱力圖、購物清單、健康睡眠趨勢與寫給未來的信，將多個常用 App 合而為一。`
-- **Keywords (36/100)**: `倒數日,紀念日,備忘錄,時間膠囊,睡眠紀錄,習慣打卡,生活手帳,心情紀錄`
+- **Keywords (93/100)**: `倒數日,備忘錄,打卡,手帳,日曆,心情紀錄,睡眠紀錄,紀念日,時間膠囊,步數,相簿,旅遊足跡,回憶地圖,每日計畫,生活紀錄,熱力圖,生日倒數,未來信,運動紀錄,任務管理,情緒追蹤,記事本`
 - **Description**:
 
 ```text
@@ -321,7 +325,7 @@ IAP:
 - **App name (30/30)**: `lifelify – Tagebuch & Kalender`
 - **Subtitle (25/30)**: `Gewohnheiten und Aufgaben`
 - **Promotional text (144/170)**: `Halte einen Moment als Video im Tagebuch fest, finde besuchte Orte auf der Karte wieder und sieh deine nächsten Termine auf dem Sperrbildschirm.`
-- **Keywords (91/100)**: `Planer,Notizen,Einkaufsliste,Schlaf,Schritte,Countdown,Fotos,Stimmung,Routinen,Erinnerungen`
+- **Keywords (99/100)**: `Planer,Notizen,Einkaufsliste,Schlaf,Schritte,Countdown,Fotos,Stimmung,Routinen,Erinnerungen,Termine`
 - **Description**:
 
 ```text
@@ -354,7 +358,7 @@ IAP:
 - **App name (28/30)**: `lifelify – Journal et agenda`
 - **Subtitle (26/30)**: `Habitudes, tâches et santé`
 - **Promotional text (147/170)**: `Gardez une courte vidéo dans votre journal, retrouvez une journée grâce à vos photos et consultez vos prochains rendez-vous sur l’écran verrouillé.`
-- **Keywords (91/100)**: `calendrier,humeur,sommeil,photos,souvenirs,notes,courses,routine,objectifs,compte à rebours`
+- **Keywords (99/100)**: `calendrier,humeur,sommeil,photos,souvenirs,notes,courses,routine,objectifs,compte,rebours,pas,carte`
 - **Description**:
 
 ```text
@@ -387,7 +391,7 @@ IAP:
 - **App name (30/30)**: `lifelify – Diario y calendario`
 - **Subtitle (23/30)**: `Hábitos, tareas y salud`
 - **Promotional text (125/170)**: `Guarda vídeos en tu diario, revive el mes a través de tus fotos y consulta los próximos eventos desde la pantalla de bloqueo.`
-- **Keywords (88/100)**: `agenda,planificador,compras,notas,sueño,pasos,recuerdos,fotos,rutinas,ánimo,cuenta atrás`
+- **Keywords (99/100)**: `agenda,planificador,compras,notas,sueño,pasos,recuerdos,fotos,rutinas,ánimo,cuenta,atrás,metas,mapa`
 - **Description**:
 
 ```text
@@ -415,12 +419,45 @@ IAP:
 
 ---
 
+## es-MX
+
+- **App name (26/30)**: `lifelify – Diario y agenda`
+- **Subtitle (27/30)**: `Hábitos, pendientes y salud`
+- **Promotional text (126/170)**: `Guarda fotos y videos en tu diario, recuerda cómo te sentiste cada día y consulta tu próxima cita desde la pantalla bloqueada.`
+- **Keywords (100/100)**: `notas,sueño,compras,metas,fotos,gratitude,memories,routine,checklist,steps,goals,todo,countdown,bujo`
+- **Description**:
+
+```text
+Guarda tus fotos, videos y recuerdos en un diario personal. Abre el calendario para ver las fotos y los estados de ánimo del mes o recorre en el mapa los lugares que visitaste.
+
+Organiza tus citas y pendientes por color, consulta tus calendarios de iCloud y lleva una lista del súper para cada tienda. Agrega widgets a la pantalla de inicio para ver tus próximos eventos, registrar hábitos o consultar notas. También puedes usar tu calendario como fondo de la pantalla bloqueada.
+
+Elige los días de cada hábito y revisa tus rachas a lo largo del año. Consulta tus pasos y tus horas de sueño con los datos de la app Salud. Lleva la cuenta regresiva para un viaje o un cumpleaños.
+
+Personaliza los colores de la app, escribe una carta para abrirla en el futuro o intercambia cartas con tu familia y amistades con cifrado de extremo a extremo.
+
+Algunas funciones requieren una compra dentro de la app. Condiciones de uso (licencia estándar de Apple)
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+```
+
+- **Support URL**: `https://inazumimakoto.github.io/lifelog-support/`
+- **Privacy URL**: `https://inazumimakoto.github.io/lifelog-support/`
+- **Subscription Group Display Name**: `lifelify Premium`
+
+IAP:
+
+- Monthly: `lifelify Premium mensual` / `Accede a las funciones Premium durante un mes.`
+- Yearly: `lifelify Premium anual` / `Accede a las funciones Premium durante un año.`
+- Lifetime: `lifelify Premium de por vida` / `Desbloquea las funciones Premium con un solo pago.`
+
+---
+
 ## pt-BR
 
 - **App name (30/30)**: `lifelify – Diário e calendário`
 - **Subtitle (24/30)**: `Hábitos, tarefas e saúde`
 - **Promotional text (109/170)**: `Guarde vídeos no diário, relembre o mês pelas fotos e veja os próximos compromissos direto na tela bloqueada.`
-- **Keywords (88/100)**: `agenda,rotina,compras,notas,sono,passos,fotos,humor,lembranças,metas,contagem regressiva`
+- **Keywords (99/100)**: `agenda,rotina,compras,notas,sono,passos,fotos,humor,lembranças,metas,contagem,regressiva,lista,mapa`
 - **Description**:
 
 ```text
@@ -453,7 +490,7 @@ IAP:
 - **App name (24/30)**: `lifelify ไดอารีและปฏิทิน`
 - **Subtitle (25/30)**: `ติดตามนิสัย งาน และสุขภาพ`
 - **Promotional text (99/170)**: `เก็บคลิปวิดีโอไว้ในไดอารี ย้อนดูภาพและความรู้สึกของแต่ละวันบนปฏิทิน แล้วเช็กนัดหมายได้จากหน้าจอล็อก`
-- **Keywords (35/100)**: `นัดหมาย,นับถอยหลัง,การนอน,ความทรงจำ`
+- **Keywords (98/100)**: `นัดหมาย,จดบันทึก,การนอน,นับถอยหลัง,อารมณ์,นับก้าว,ความทรงจำ,รายการซื้อของ,วิดเจ็ต,วันครบรอบ,รูปภาพ`
 - **Description**:
 
 ```text
@@ -486,7 +523,7 @@ IAP:
 - **App name (30/30)**: `lifelify – Diario e calendario`
 - **Subtitle (27/30)**: `Abitudini, impegni e salute`
 - **Promotional text (125/170)**: `Conserva un video nel diario, rivivi il mese attraverso le foto e consulta i tuoi prossimi impegni dalla schermata di blocco.`
-- **Keywords (85/100)**: `agenda,attività,spesa,note,sonno,passi,foto,ricordi,umore,routine,conto alla rovescia`
+- **Keywords (99/100)**: `agenda,widget,spesa,note,sonno,passi,foto,ricordi,umore,routine,conto,rovescia,obiettivi,promemoria`
 - **Description**:
 
 ```text
@@ -519,7 +556,7 @@ IAP:
 - **App name (26/30)**: `lifelify – Nhật ký và lịch`
 - **Subtitle (30/30)**: `Thói quen, công việc, sức khỏe`
 - **Promotional text (102/170)**: `Lưu video vào nhật ký, nhìn lại cả tháng qua ảnh và cảm xúc, rồi xem lịch hẹn ngay trên màn hình khóa.`
-- **Keywords (61/100)**: `kế hoạch,ghi chú,mua sắm,giấc ngủ,bước chân,kỷ niệm,đếm ngược`
+- **Keywords (98/100)**: `ghi chú,kế hoạch,giấc ngủ,cảm xúc,đếm ngược,mua sắm,bước chân,kỷ niệm,mục tiêu,ảnh,nhắc nhở,bản đồ`
 - **Description**:
 
 ```text
@@ -552,7 +589,7 @@ IAP:
 - **App name (30/30)**: `lifelify – Jurnal dan Kalender`
 - **Subtitle (27/30)**: `Kebiasaan, Tugas, Kesehatan`
 - **Promotional text (126/170)**: `Simpan video di jurnal, kenang sebulan lewat foto dan suasana hati, lalu lihat jadwal berikutnya langsung dari Layar Terkunci.`
-- **Keywords (81/100)**: `agenda,catatan,belanja,tidur,langkah,foto,kenangan,rutinitas,tujuan,hitung mundur`
+- **Keywords (97/100)**: `agenda,catatan,belanja,tidur,langkah,foto,kenangan,rutinitas,tujuan,hitung,mundur,pengingat,surat`
 - **Description**:
 
 ```text

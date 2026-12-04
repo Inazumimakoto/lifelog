@@ -5,3 +5,4 @@
 "NSHealthShareUsageDescription" = "ヘルスケアの歩数、睡眠、アクティビティを読み取り、日ごとの記録やグラフに表示します。";
 "NSHealthUpdateUsageDescription" = "このアプリはヘルスケアデータを書き込みません。";
 "NSLocationWhenInUseUsageDescription" = "現在地を使ってホームに天気を表示したり、日記に記録する場所を地図で選んだりできます。";
+"NSPhotoLibraryAddUsageDescription" = "振り返りカードを「写真」に保存するために使用します。";

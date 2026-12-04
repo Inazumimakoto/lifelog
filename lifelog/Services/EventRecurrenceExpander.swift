@@ -2,7 +2,7 @@ import Foundation
 
 /// Expands only the requested window; the database retains a series and exceptions.
 /// Shared by the app, Widget and wallpaper calendar. See requirements.md §4.2.
-enum EventRecurrenceExpander {
+nonisolated enum EventRecurrenceExpander {
     /// Resolve one original slot without expanding the surrounding duration.
     static func originalOccurrence(of event: CalendarEvent, startingAt originalStart: Date,
                                    calendar: Calendar = .current) -> CalendarEvent? {

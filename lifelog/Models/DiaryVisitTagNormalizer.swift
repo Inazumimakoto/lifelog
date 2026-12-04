@@ -1,7 +1,7 @@
 import Foundation
 
 /// Preserve the user's first spelling while comparing visit tags consistently.
-enum DiaryVisitTagNormalizer {
+nonisolated enum DiaryVisitTagNormalizer {
     static func key(for rawName: String) -> String {
         rawName
             .trimmingCharacters(in: .whitespacesAndNewlines)

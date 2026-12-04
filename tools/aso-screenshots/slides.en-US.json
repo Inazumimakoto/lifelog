@@ -12,7 +12,7 @@
     },
     "slide3": {
       "id": "03-lockscreen-and-today",
-      "title": "Check your schedule\nright on Lock Screen",
+      "title": "Check your schedule\non your Lock Screen",
       "lockscreenCapture": "03-wallpaper-lockscreen.png",
       "todayCapture": "02-today.png"
     }
@@ -35,7 +35,7 @@
     },
     {
       "id": "06-habits-grass",
-      "title": "Track daily habits\nwith a grass heatmap",
+      "title": "Track daily habits\nwith an activity heatmap",
       "theme": "mint",
       "layout": "hero-with-widget",
       "capture": "06-habits.png",
@@ -51,14 +51,14 @@
     },
     {
       "id": "08-shopping-list",
-      "title": "Organize shopping lists\nby every store",
+      "title": "Organize shopping lists\nby store",
       "theme": "teal",
       "layout": "hero-large",
       "capture": "09-shopping.png"
     },
     {
       "id": "09-future-letter",
-      "title": "Send future letters\n& encrypted shared notes",
+      "title": "Write to your future self\n& share encrypted letters",
       "theme": "amber",
       "layout": "hero-large",
       "capture": "08-letters.png"

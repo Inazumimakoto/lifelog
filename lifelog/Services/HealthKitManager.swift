@@ -29,6 +29,7 @@ class HealthKitManager {
     }
     
     private init() { }
+    nonisolated deinit {}
 
     /// HealthKit reports whether a request sheet is needed, never which read permissions were granted.
     func authorizationRequestStatus() async -> HKAuthorizationRequestStatus {
@@ -68,24 +69,39 @@ class HealthKitManager {
     }
     
     func fetchHealthData(for lastNDays: Int) async -> [HealthSummary] {
-        guard let window = HealthQueryWindow(lastNDays: lastNDays) else { return [] }
+        let calendar = Calendar.current
+        guard let window = HealthQueryWindow(lastNDays: lastNDays, calendar: calendar) else { return [] }
+        return await fetchHealthData(in: window, calendar: calendar)
+    }
+
+    func fetchHealthData(from start: Date, to endExclusive: Date) async -> [HealthSummary] {
+        await fetchHealthData(from: start, to: endExclusive, calendar: .current)
+    }
+
+    @concurrent nonisolated func fetchHealthData(from start: Date, to endExclusive: Date, calendar: Calendar) async -> [HealthSummary] {
+        guard let window = HealthQueryWindow(start: start, endExclusive: endExclusive, calendar: calendar) else { return [] }
+        return await fetchHealthData(in: window, calendar: calendar)
+    }
+
+    @concurrent nonisolated private func fetchHealthData(in window: HealthQueryWindow, calendar: Calendar) async -> [HealthSummary] {
+        // Independent queries run together, then ring summaries supply the
+        // actual per-day goals (§4.8).
+        async let sleepResult = fetchSleepData(from: window.start, to: window.endExclusive, calendar: calendar)
+        async let stepsResult = fetchCumulativeQuantity(for: .stepCount, from: window.start, to: window.endExclusive, calendar: calendar)
+        async let energyResult = fetchCumulativeQuantity(for: .activeEnergyBurned, from: window.start, to: window.endExclusive, calendar: calendar)
+        async let exerciseResult = fetchCumulativeQuantity(for: .appleExerciseTime, from: window.start, to: window.endExclusive, calendar: calendar)
+        async let standResult = fetchStandHours(from: window.start, to: window.endExclusive, calendar: calendar)
+        async let fitnessResult = fetchFitnessData(from: window.start, to: window.endExclusive, calendar: calendar)
+        let (sleepData, steps, activeEnergy, exerciseTime, standHours, fitnessData) = await (
+            sleepResult, stepsResult, energyResult, exerciseResult, standResult, fitnessResult
+        )
+        guard !_Concurrency.Task.isCancelled else { return [] }
 
         var summaries: [Date: HealthSummary] = [:]
+        summaries.reserveCapacity(window.summaryDays.count)
         for date in window.summaryDays {
             summaries[date] = HealthSummary(date: date)
         }
-
-        // Independent queries run together, then ring summaries supply the
-        // actual per-day goals (§4.8).
-        async let sleepResult = fetchSleepData(from: window.start, to: window.endExclusive)
-        async let stepsResult = fetchCumulativeQuantity(for: .stepCount, from: window.start, to: window.endExclusive)
-        async let energyResult = fetchCumulativeQuantity(for: .activeEnergyBurned, from: window.start, to: window.endExclusive)
-        async let exerciseResult = fetchCumulativeQuantity(for: .appleExerciseTime, from: window.start, to: window.endExclusive)
-        async let standResult = fetchStandHours(from: window.start, to: window.endExclusive)
-        async let fitnessResult = fetchFitnessData(from: window.start, to: window.endExclusive)
-        let (sleepData, steps, activeEnergy, exerciseTime, standHours) = await (
-            sleepResult, stepsResult, energyResult, exerciseResult, standResult
-        )
 
         for (date, sleepInfo) in sleepData {
             summaries[date]?.sleepStart = sleepInfo.start
@@ -113,7 +129,7 @@ class HealthKitManager {
             summaries[date]?.standHours = value
         }
 
-        for fitness in await fitnessResult {
+        for fitness in fitnessData {
             summaries[fitness.date]?.activeEnergy = fitness.activeEnergy
             summaries[fitness.date]?.moveMinutes = fitness.moveMinutes
             summaries[fitness.date]?.exerciseMinutes = fitness.exerciseMinutes
@@ -128,29 +144,26 @@ class HealthKitManager {
         return Array(summaries.values).sorted(by: { $0.date > $1.date })
     }
     
-    private func fetchSleepData(from startDate: Date, to endDate: Date) async -> [Date: SleepSampleAggregation.DailySummary] {
+    private func fetchSleepData(from startDate: Date, to endDate: Date, calendar: Calendar) async -> [Date: SleepSampleAggregation.DailySummary] {
         let sleepType = HKObjectType.categoryType(forIdentifier: .sleepAnalysis)!
-        let calendar = Calendar.current
         guard let bounds = SleepSampleAggregation.queryBounds(from: startDate, to: endDate, calendar: calendar) else {
             return [:]
         }
         // Read whole boundary samples plus the adjacent nights. Session wake-up
         // days, rather than individual stage end dates, select the requested days.
-        let predicate = HKQuery.predicateForSamples(withStart: bounds.start, end: bounds.end, options: [])
-        
-        return await withCheckedContinuation { continuation in
-            let query = HKSampleQuery(sampleType: sleepType, predicate: predicate, limit: HKObjectQueryNoLimit, sortDescriptors: nil) { _, samples, error in
+        return await runQuery(fallback: [:]) { complete in
+            let predicate = HKQuery.predicateForSamples(withStart: bounds.start, end: bounds.end, options: [])
+            return HKSampleQuery(sampleType: sleepType, predicate: predicate, limit: HKObjectQueryNoLimit, sortDescriptors: nil) { _, samples, error in
                 guard let samples = samples as? [HKCategorySample], error == nil else {
-                    continuation.resume(returning: [:])
+                    complete([:])
                     return
                 }
                 
                 let normalized = samples.compactMap(Self.sleepSample(for:))
-                continuation.resume(returning: SleepSampleAggregation.aggregate(
+                complete(SleepSampleAggregation.aggregate(
                     normalized, from: startDate, to: endDate, calendar: calendar
                 ))
             }
-            healthStore.execute(query)
         }
     }
 
@@ -175,7 +188,7 @@ class HealthKitManager {
                                              sourceIdentifier: sourceIdentifier)
     }
 
-    private static func sleepStageType(for state: SleepSampleAggregation.State) -> SleepStageType? {
+    nonisolated private static func sleepStageType(for state: SleepSampleAggregation.State) -> SleepStageType? {
         switch state {
         case .awake:
             return .awake
@@ -192,9 +205,9 @@ class HealthKitManager {
         }
     }
     
-    private func fetchCumulativeQuantity(for identifier: HKQuantityTypeIdentifier, from startDate: Date, to endDate: Date) async -> [Date: Double] {
+    private func fetchCumulativeQuantity(for identifier: HKQuantityTypeIdentifier, from startDate: Date, to endDate: Date, calendar: Calendar) async -> [Date: Double] {
         let quantityType = HKQuantityType.quantityType(forIdentifier: identifier)!
-        let anchorDate = Calendar.current.startOfDay(for: startDate)
+        let anchorDate = calendar.startOfDay(for: startDate)
         let dailyInterval = DateComponents(day: 1)
         
         let query = HKStatisticsCollectionQuery(quantityType: quantityType,
@@ -205,10 +218,10 @@ class HealthKitManager {
                                                 anchorDate: anchorDate,
                                                 intervalComponents: dailyInterval)
         
-        return await withCheckedContinuation { continuation in
-            query.initialResultsHandler = { query, results, error in
+        return await runQuery(fallback: [:]) { complete in
+            query.initialResultsHandler = { _, results, _ in
                 guard let results = results else {
-                    continuation.resume(returning: [:])
+                    complete([:])
                     return
                 }
                 
@@ -227,41 +240,128 @@ class HealthKitManager {
                         dailyData[statistics.startDate] = sum.doubleValue(for: unit)
                     }
                 }
-                continuation.resume(returning: dailyData)
+                complete(dailyData)
             }
-            healthStore.execute(query)
+            return query
         }
     }
     
-    private func fetchStandHours(from startDate: Date, to endDate: Date) async -> [Date: Double] {
+    private func fetchStandHours(from startDate: Date, to endDate: Date, calendar: Calendar) async -> [Date: Double] {
         let standType = HKObjectType.categoryType(forIdentifier: .appleStandHour)!
-        let predicate = HKQuery.predicateForSamples(withStart: startDate, end: endDate, options: .strictStartDate)
-        
-        return await withCheckedContinuation { continuation in
-            let query = HKSampleQuery(sampleType: standType, predicate: predicate, limit: HKObjectQueryNoLimit, sortDescriptors: nil) { _, samples, error in
+        return await runQuery(fallback: [:]) { complete in
+            let predicate = HKQuery.predicateForSamples(withStart: startDate, end: endDate, options: .strictStartDate)
+            return HKSampleQuery(sampleType: standType, predicate: predicate, limit: HKObjectQueryNoLimit, sortDescriptors: nil) { _, samples, error in
                 guard let samples = samples as? [HKCategorySample], error == nil else {
-                    continuation.resume(returning: [:])
+                    complete([:])
                     return
                 }
                 
                 var standDataByDay: [Date: Set<Int>] = [:]
-                let calendar = Calendar.current
                 
                 for sample in samples where sample.value == HKCategoryValueAppleStandHour.stood.rawValue {
                     let day = calendar.startOfDay(for: sample.startDate)
                     let hour = calendar.component(.hour, from: sample.startDate)
                     
-                    if standDataByDay[day] != nil {
-                        standDataByDay[day]?.insert(hour)
-                    } else {
-                        standDataByDay[day] = [hour]
-                    }
+                    standDataByDay[day, default: []].insert(hour)
                 }
                 
                 let standHours = standDataByDay.mapValues { Double($0.count) }
-                continuation.resume(returning: standHours)
+                complete(standHours)
             }
-            healthStore.execute(query)
+        }
+    }
+
+    func runQuery<Value: Sendable>(
+        fallback: Value, makeQuery: @Sendable (@escaping @Sendable (Value) -> Void) -> HKQuery
+    ) async -> Value {
+        let store = healthStore
+        return await StoppableHealthQuery.run(
+            fallback: fallback, makeQuery: makeQuery,
+            execute: { store.execute($0) }, stop: { store.stop($0) }
+        )
+    }
+}
+
+nonisolated enum StoppableHealthQuery {
+    private enum Phase<Query: Sendable, Value: Sendable>: Sendable {
+        case idle
+        case starting(CheckedContinuation<Value, Never>)
+        case running(Query, CheckedContinuation<Value, Never>)
+        case cancellingStart(CheckedContinuation<Value, Never>)
+        case finished
+    }
+
+    static func run<Query: Sendable, Value: Sendable>(
+        fallback: Value,
+        makeQuery: @Sendable (@escaping @Sendable (Value) -> Void) -> Query,
+        execute: @Sendable (Query) -> Void,
+        stop: @Sendable (Query) -> Void
+    ) async -> Value {
+        guard !_Concurrency.Task.isCancelled else { return fallback }
+        let state = OSAllocatedUnfairLock(initialState: Phase<Query, Value>.idle)
+        return await withTaskCancellationHandler {
+            await withCheckedContinuation { continuation in
+                let query = makeQuery { value in
+                    let active = state.withLock { phase -> CheckedContinuation<Value, Never>? in
+                        switch phase {
+                        case let .starting(active), let .running(_, active):
+                            phase = .finished
+                            return active
+                        default:
+                            return nil
+                        }
+                    }
+                    active?.resume(returning: value)
+                }
+                let shouldStart = state.withLock { phase in
+                    guard case .idle = phase else { return false }
+                    phase = .starting(continuation)
+                    return true
+                }
+                guard shouldStart else {
+                    continuation.resume(returning: fallback)
+                    return
+                }
+
+                // Execute and stop outside the lock, since either may dispatch
+                // the callback. A cancellation during launch waits until execute returns.
+                execute(query)
+                let cancelled = state.withLock { phase -> CheckedContinuation<Value, Never>? in
+                    switch phase {
+                    case let .starting(active):
+                        phase = .running(query, active)
+                        return nil
+                    case let .cancellingStart(active):
+                        phase = .finished
+                        return active
+                    default:
+                        return nil
+                    }
+                }
+                if let cancelled {
+                    stop(query)
+                    cancelled.resume(returning: fallback)
+                }
+            }
+        } onCancel: {
+            let active = state.withLock { phase -> (Query, CheckedContinuation<Value, Never>)? in
+                switch phase {
+                case .idle:
+                    phase = .finished
+                case let .starting(continuation):
+                    phase = .cancellingStart(continuation)
+                case let .running(query, continuation):
+                    phase = .finished
+                    return (query, continuation)
+                default:
+                    break
+                }
+                return nil
+            }
+            if let (query, continuation) = active {
+                stop(query)
+                continuation.resume(returning: fallback)
+            }
         }
     }
 }

@@ -7,6 +7,7 @@
 
 import Foundation
 import EventKit
+import os
 
 @MainActor
 final class CalendarEventService {
@@ -47,6 +48,11 @@ final class CalendarEventService {
         return await Self.eventQuery.fetchEvents(from: startDate, to: endDate)
     }
 
+    func fetchEventSnapshots(from startDate: Date, to endDate: Date) async -> [CalendarEvent] {
+        guard !PersistenceController.isSimulatorDemoMode, Self.hasFullCalendarAccess else { return [] }
+        return await Self.eventQuery.fetchEventSnapshots(from: startDate, to: endDate)
+    }
+
     func refreshCalendarLinks(store: AppDataStore) {
         guard !PersistenceController.isSimulatorDemoMode else { return }
         // Only access calendars if authorized
@@ -78,6 +84,8 @@ final class CalendarEventQueryCoordinator {
         self.query = query
     }
 
+    nonisolated deinit {}
+
     func fetchEvents(from startDate: Date, to endDate: Date) async -> [EKEvent] {
         guard startDate <= endDate else { return [] }
         let range = Range(start: startDate, end: endDate)
@@ -90,6 +98,10 @@ final class CalendarEventQueryCoordinator {
         inFlight[range] = pending
         defer { inFlight.removeValue(forKey: range) }
         return await pending.value
+    }
+
+    func fetchEventSnapshots(from startDate: Date, to endDate: Date) async -> [CalendarEvent] {
+        await query.fetchEventSnapshots(from: startDate, to: endDate)
     }
 }
 
@@ -109,17 +121,39 @@ nonisolated final class CalendarEventQuery: @unchecked Sendable {
         guard startDate <= endDate else { return [] }
         return await withCheckedContinuation { continuation in
             queue.async {
-                let events: [EKEvent]
-                if let query = self.query {
-                    events = query(startDate, endDate)
-                } else {
-                    let predicate = self.eventStore.predicateForEvents(
-                        withStart: startDate, end: endDate, calendars: nil
-                    )
-                    events = self.eventStore.events(matching: predicate)
-                }
-                continuation.resume(returning: events)
+                continuation.resume(returning: self.events(from: startDate, to: endDate))
             }
         }
+    }
+
+    func fetchEventSnapshots(from startDate: Date, to endDate: Date) async -> [CalendarEvent] {
+        guard startDate <= endDate, !_Concurrency.Task.isCancelled else { return [] }
+        let result = AsyncStream<[CalendarEvent]>.makeStream()
+        let cancelled = OSAllocatedUnfairLock(initialState: false)
+        result.continuation.onTermination = { termination in
+            if case .cancelled = termination { cancelled.withLock { $0 = true } }
+        }
+        // EventKit's synchronous read cannot be interrupted. Let the caller go
+        // on cancellation and skip queued reads or extraction of discarded results.
+        queue.async {
+            defer { result.continuation.finish() }
+            guard !cancelled.withLock({ $0 }) else { return }
+            let rawEvents = self.events(from: startDate, to: endDate)
+            var events: [CalendarEvent] = []
+            events.reserveCapacity(rawEvents.count)
+            for event in rawEvents {
+                guard !cancelled.withLock({ $0 }) else { return }
+                events.append(CalendarEvent(event: event, categoryName: ""))
+            }
+            result.continuation.yield(events)
+        }
+        var iterator = result.stream.makeAsyncIterator()
+        return await iterator.next() ?? []
+    }
+
+    private func events(from startDate: Date, to endDate: Date) -> [EKEvent] {
+        if let query { return query(startDate, endDate) }
+        let predicate = eventStore.predicateForEvents(withStart: startDate, end: endDate, calendars: nil)
+        return eventStore.events(matching: predicate)
     }
 }

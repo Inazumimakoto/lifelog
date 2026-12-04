@@ -5,3 +5,4 @@
 "NSHealthShareUsageDescription" = "lifelify liest Schritte, Schlaf- und Aktivitätsdaten aus der Health-App für deine Tagesübersichten und Diagramme.";
 "NSHealthUpdateUsageDescription" = "lifelify schreibt keine Gesundheitsdaten.";
 "NSLocationWhenInUseUsageDescription" = "lifelify nutzt deinen Standort für das Wetter auf der Startseite und zeigt dir auf der Karte, wo du gerade bist, wenn du einen Ort im Tagebuch speichern möchtest.";
+"NSPhotoLibraryAddUsageDescription" = "Damit kann lifelify deine Jahresrückblick-Karte in Fotos sichern.";

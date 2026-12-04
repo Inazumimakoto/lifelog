@@ -18,4 +18,22 @@ nonisolated struct HealthQueryWindow: Sendable {
             calendar.date(byAdding: .day, value: -$0, to: today)
         }
     }
+
+    init?(start: Date, endExclusive: Date, calendar: Calendar = .current) {
+        let firstDay = calendar.startOfDay(for: start)
+        let end = calendar.startOfDay(for: endExclusive)
+        guard firstDay < end else { return nil }
+
+        var days: [Date] = []
+        var day = firstDay
+        while day < end {
+            days.append(day)
+            guard let next = calendar.dateInterval(of: .day, for: day)?.end, next > day else { return nil }
+            day = next
+        }
+
+        self.start = firstDay
+        self.endExclusive = end
+        self.summaryDays = days
+    }
 }

@@ -23,6 +23,7 @@ struct TodayView: View {
     @AppStorage("isMemoTextHidden") private var isMemoTextHidden: Bool = false
     @AppStorage("requiresMemoOpenAuthentication") private var requiresMemoOpenAuthentication: Bool = false
     @AppStorage("dismissedSharedLetterIDs") private var dismissedSharedLetterIDsRaw: String = ""
+    @State private var reviewSelection: YearInReviewSelection?
     @State private var showSettings = false
     @State private var showTaskManager = false
     @State private var showEventManager = false
@@ -63,6 +64,7 @@ struct TodayView: View {
             ScrollView {
                 LazyVStack(spacing: 16) {
                     header
+                    yearInReviewSection
                     letterSection
                     sharedLetterSection
                     eventsSection
@@ -107,6 +109,17 @@ struct TodayView: View {
             .task(id: canRefresh && !showSharedLetterOpening) {
                 guard canRefresh, !showSharedLetterOpening else { return }
                 await loadSharedLetters()
+            }
+            .onChange(of: canRefresh, initial: true) { _, canRefresh in
+                if canRefresh {
+                    viewModel.refreshCurrentDate()
+                    viewModel.refreshSeasonalReviewBanner()
+                } else {
+                    viewModel.suspendSeasonalReviewBannerRefresh()
+                }
+            }
+            .onChange(of: showSettings) { _, presented in
+                if !presented, canRefresh { viewModel.refreshSeasonalReviewBanner() }
             }
             .onChange(of: viewModel.date.startOfDay) { _, _ in
                 showsAllOverdueTasks = false
@@ -178,6 +191,9 @@ struct TodayView: View {
                 }
                 .accessibilityLabel("設定")
             }
+        }
+        .fullScreenCover(item: $reviewSelection) { selection in
+            YearInReviewStoryView(store: store, initialYear: selection.year).environmentObject(store)
         }
         .fullScreenCover(isPresented: $showLetterOpening, onDismiss: {
             // キャンセル時に状態をリセット
@@ -265,6 +281,19 @@ struct TodayView: View {
         }
         .sheet(isPresented: $showPaywall) {
             PremiumPaywallView()
+        }
+    }
+
+    @ViewBuilder private var yearInReviewSection: some View {
+        if let year = viewModel.seasonalReviewBannerYear {
+            YearInReviewBannerView(year: year) {
+                _Concurrency.Task {
+                    guard await authorizeDiaryAccessIfNeeded() else { return }
+                    reviewSelection = YearInReviewSelection(year: year)
+                }
+            } hide: {
+                withAnimation { viewModel.dismissSeasonalReviewBanner() }
+            }
         }
     }
 

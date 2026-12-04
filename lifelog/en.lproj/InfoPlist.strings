@@ -5,3 +5,4 @@
 "NSHealthShareUsageDescription" = "lifelify reads your steps, sleep, and activity from Health to show them in daily summaries and charts.";
 "NSHealthUpdateUsageDescription" = "This app does not write healthcare data.";
 "NSLocationWhenInUseUsageDescription" = "lifelify uses your location to show local weather on Home and help you find your current location on the map when adding a place to your diary.";
+"NSPhotoLibraryAddUsageDescription" = "Allow lifelify to save your Year in Review card to Photos.";

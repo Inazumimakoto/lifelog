@@ -7,7 +7,7 @@
     },
     "slide2": {
       "id": "02-review-calendar",
-      "title": "사진과 기분으로\n한 달을 한눈에 회고",
+      "title": "사진과 기분으로\n한 달을 한눈에 돌아보기",
       "capture": "01-review-calendar.png"
     },
     "slide3": {
@@ -35,7 +35,7 @@
     },
     {
       "id": "06-habits-grass",
-      "title": "매일의 습관 지속을\n잔디 히트맵으로 시각화",
+      "title": "꾸준히 쌓은 습관을\n잔디 히트맵으로 한눈에",
       "theme": "mint",
       "layout": "hero-with-widget",
       "capture": "06-habits.png",

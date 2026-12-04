@@ -72,7 +72,7 @@
     },
     {
       "id": "10-countdown",
-      "title": "Cuenta los días hasta\ntu próxima cita",
+      "title": "Cuenta los días hasta\nuna fecha especial",
       "theme": "rose",
       "layout": "hero-with-widget",
       "capture": "10-countdown.png",

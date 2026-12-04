@@ -2,12 +2,12 @@
   "triptych": {
     "slide1": {
       "id": "01-concept-hero",
-      "title": "用这一个应用管理每一天",
+      "title": "一个应用，记录每一天",
       "keywords": ["日记", "日程", "习惯", "健康", "购物", "信件"]
     },
     "slide2": {
       "id": "02-review-calendar",
-      "title": "用照片和心情\n一眼回顾整个月份",
+      "title": "用照片和心情\n回顾整个月",
       "capture": "01-review-calendar.png"
     },
     "slide3": {
@@ -35,7 +35,7 @@
     },
     {
       "id": "06-habits-grass",
-      "title": "用热力图清晰记录\n每天的习惯坚持",
+      "title": "用热力图查看\n每天的习惯打卡",
       "theme": "mint",
       "layout": "hero-with-widget",
       "capture": "06-habits.png",
@@ -43,7 +43,7 @@
     },
     {
       "id": "07-diary-health",
-      "title": "步数睡眠图表与\n照片日记一站汇总",
+      "title": "步数、睡眠和照片日记\n都在一个应用里",
       "theme": "warm",
       "layout": "dual-overlap",
       "capture": "07-diary-detail.png",

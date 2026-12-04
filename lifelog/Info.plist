@@ -16,6 +16,8 @@
 			</array>
 		</dict>
 	</array>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>振り返りカードを「写真」に保存するために使用します。</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>

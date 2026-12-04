@@ -19,7 +19,7 @@
     },
     "slide3": {
       "id": "03-lockscreen-and-today",
-      "title": "Votre agenda sur\nl’écran verrouillé",
+      "title": "Votre agenda sur\nl’écran de verrouillage",
       "lockscreenCapture": "03-wallpaper-lockscreen.png",
       "todayCapture": "02-today.png"
     }

@@ -7,7 +7,7 @@ import Foundation
 
 /// Initial colors for location tags; assigned colors stay stored across rename and reorder.
 /// See docs/ui-guidelines.md for the review map's tag color presentation.
-enum LocationVisitTagPalette {
+nonisolated enum LocationVisitTagPalette {
     static let hexColors = [
         "D87568", "C79558", "688EA8", "8C80AE",
         "B77D9B", "62A39A", "80A36D", "A7A65F",

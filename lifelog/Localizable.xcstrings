@@ -3324,6 +3324,16 @@
         }
       }
     },
+    "%@-%@" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@-%2$@"
+          }
+        }
+      }
+    },
     "%@さんからの手紙" : {
       "localizations" : {
         "de" : {
@@ -5388,13 +5398,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld day in a row"
+                  "value" : "%lld-day streak"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld days in a row"
+                  "value" : "%lld-day streak"
                 }
               }
             }
@@ -5893,6 +5903,9 @@
           }
         }
       }
+    },
+    "※ タスクを一度スワイプ終了してからコールド起動した直後に開くと正確な数値になります。日記本文や予定タイトルなどの個人内容は含まれません。" : {
+
     },
     "※ 追加できない場合は、手動で作成できます。" : {
       "comment" : "Literal from lifelog/Views/Settings/WallpaperCalendarSettingsView.swift",
@@ -9135,7 +9148,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📨 I received a letter from you in the past."
+            "value" : "📨 A letter from your past self has arrived"
           }
         },
         "es" : {
@@ -9171,7 +9184,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📨 과거의 당신으로부터 편지를 받았습니다."
+            "value" : "📨 과거의 내가 보낸 편지가 도착했어요"
           }
         },
         "pt-BR" : {
@@ -9218,7 +9231,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📬 I received a letter from you in the past."
+            "value" : "📬 A letter from your past self has arrived"
           }
         },
         "es" : {
@@ -9254,7 +9267,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📬 과거의 당신으로부터 편지가 도착했습니다."
+            "value" : "📬 과거의 내가 보낸 편지가 도착했어요"
           }
         },
         "pt-BR" : {
@@ -9789,7 +9802,6 @@
     },
     "🛠 デバッグ" : {
       "comment" : "Literal from lifelog/Views/LetterSharing/LetterSharingView.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10118,6 +10130,173 @@
         }
       }
     },
+    "1ヶ月！" : {
+      "comment" : "Literal from lifelog/Views/Habits/HabitsCountdownView.swift",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Monat!"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 month!"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¡1 mes!"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 mois !"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Bulan!"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 mese!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1ヶ月！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1개월!"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 mês!"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 เดือน!"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 tháng!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1个月！"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1個月！"
+          }
+        }
+      }
+    },
+    "1ヶ月連続達成！" : {
+      "comment" : "Literal from lifelog/Services/AppDataStore+Habits.swift",
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Monat in Folge!"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One month in a row!"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¡Un mes seguido!"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un mois de suite !"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sebulan berturut-turut!"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un mese di fila!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1ヶ月連続達成！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한 달 연속 달성!"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um mês seguido!"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ทำได้ติดต่อกัน 1 เดือน!"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một tháng liên tiếp!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连续坚持一个月！"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連續堅持一個月！"
+          }
+        }
+      }
+    },
     "1つの場所訪問には最大%lld件まで設定できます。" : {
       "localizations" : {
         "de" : {
@@ -10256,172 +10435,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "每次造訪最多可新增 %lld 個標籤。"
-          }
-        }
-      }
-    },
-    "1ヶ月！" : {
-      "comment" : "Literal from lifelog/Views/Habits/HabitsCountdownView.swift",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 Monat!"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 month!"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¡1 mes!"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 mois !"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 Bulan!"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 mese!"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1ヶ月！"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1개월!"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 mês!"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 เดือน!"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 tháng!"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1个月！"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1個月！"
-          }
-        }
-      }
-    },
-    "1ヶ月連続達成！" : {
-      "comment" : "Literal from lifelog/Services/AppDataStore+Habits.swift",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ein Monat in Folge!"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "One month in a row!"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¡Un mes seguido!"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un mois de suite !"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sebulan berturut-turut!"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un mese di fila!"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1ヶ月連続達成！"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "한 달 연속 달성!"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Um mês seguido!"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ทำได้ติดต่อกัน 1 เดือน!"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Một tháng liên tiếp!"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "连续坚持一个月！"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "連續堅持一個月！"
           }
         }
       }
@@ -10677,6 +10690,7 @@
     },
     "1年達成！おめでとう！" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+Habits.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -11176,6 +11190,7 @@
     },
     "1週間連続達成！" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+Habits.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -11342,6 +11357,7 @@
     },
     "2週間連続達成！" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+Habits.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -11673,6 +11689,7 @@
     },
     "3日連続達成！" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+Habits.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -11839,6 +11856,7 @@
     },
     "3週間連続達成！" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+Habits.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -12332,6 +12350,9 @@
           }
         }
       }
+    },
+    "9:41" : {
+
     },
     "10分前" : {
       "comment" : "Reminder lead time before the event starts.",
@@ -12911,7 +12932,6 @@
       }
     },
     "20 min yoga" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -13323,8 +13343,12 @@
         }
       }
     },
+    "42" : {
+
+    },
     "50日連続達成！" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+Habits.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -13491,6 +13515,7 @@
     },
     "200日連続！レジェンド！" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+Habits.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -15548,7 +15573,6 @@
       }
     },
     "Bujo dashboard layout" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -15631,7 +15655,6 @@
       }
     },
     "Buy groceries" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -17622,6 +17645,15 @@
         }
       }
     },
+    "calendar.example1" : {
+
+    },
+    "calendar.example2" : {
+
+    },
+    "calendar.example3" : {
+
+    },
     "calendar.integration.allowAccess" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18784,6 +18816,12 @@
         }
       }
     },
+    "calendar.purpose" : {
+
+    },
+    "calendar.title" : {
+
+    },
     "calendar.weekStart.monday" : {
       "comment" : "Calendar display week start preference (shared with widgets and wallpaper).",
       "extractionState" : "manual",
@@ -19286,7 +19324,6 @@
     },
     "Debugビルド専用。日本にいても海外/課金状態のUIを即テストできます。" : {
       "comment" : "Literal from lifelog/Views/Settings/SettingsView.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -19369,7 +19406,6 @@
       }
     },
     "Design review" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -21112,7 +21148,6 @@
       }
     },
     "Drink Water" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -21361,7 +21396,6 @@
     },
     "E2EE手紙の下書き" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -22107,6 +22141,104 @@
         }
       }
     },
+    "health.example1" : {
+
+    },
+    "health.example2" : {
+
+    },
+    "health.example3" : {
+
+    },
+    "health.purpose" : {
+
+    },
+    "health.title" : {
+
+    },
+    "health.unit.hours" : {
+      "comment" : "Unit following a numeric duration in hours.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Std."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "h"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "h"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "h"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jam"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "h"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시간"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "h"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ชม."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "giờ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小时"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小時"
+          }
+        }
+      }
+    },
     "iOSカレンダーと自動で同期します" : {
       "comment" : "Literal from lifelog/Views/Settings/HelpView.swift",
       "extractionState" : "stale",
@@ -22193,6 +22325,7 @@
     },
     "iPhoneの「ヘルスケア」アプリとの連携が必要です。" : {
       "comment" : "Literal from lifelog/Views/Health/HealthDashboardView.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -22526,88 +22659,6 @@
         }
       }
     },
-    "lifelify Premium" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "lifelify Premium"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "lifelify Premium"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "lifelify Premium"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "lifelify Premium"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "lifelify Premium"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "lifelify Premium"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "lifelify Premium"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "lifelify Premium"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "lifelify Premium"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "lifelify Premium"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "lifelify Premium"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "lifelify Premium"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "lifelify Premium"
-          }
-        }
-      }
-    },
     "Less" : {
       "localizations" : {
         "de" : {
@@ -22690,8 +22741,91 @@
         }
       }
     },
+    "lifelify Premium" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lifelify Premium"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lifelify Premium"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lifelify Premium"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lifelify Premium"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lifelify Premium"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lifelify Premium"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lifelify Premium"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lifelify Premium"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lifelify Premium"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lifelify Premium"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lifelify Premium"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lifelify Premium"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lifelify Premium"
+          }
+        }
+      }
+    },
     "lifelifyがカレンダー画像を作り、Appleの「ショートカット」がiPhoneの壁紙に設定します。" : {
       "comment" : "Literal from lifelog/Views/Settings/WallpaperCalendarShortcutInstallGuide.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -23524,8 +23658,22 @@
         }
       }
     },
+    "location.example1" : {
+
+    },
+    "location.example2" : {
+
+    },
+    "location.example3" : {
+
+    },
+    "location.purpose" : {
+
+    },
+    "location.title" : {
+
+    },
     "Lunch with Sara" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -23608,7 +23756,6 @@
       }
     },
     "Meditation" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -23855,7 +24002,6 @@
       }
     },
     "Morning workout" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -24104,7 +24250,6 @@
       }
     },
     "Next vacation" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -24186,8 +24331,22 @@
         }
       }
     },
+    "notifications.example1" : {
+
+    },
+    "notifications.example2" : {
+
+    },
+    "notifications.example3" : {
+
+    },
+    "notifications.purpose" : {
+
+    },
+    "notifications.title" : {
+
+    },
     "Offsite" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -24600,7 +24759,6 @@
       }
     },
     "Personal" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -27753,7 +27911,6 @@
       }
     },
     "Read 20 pages" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -29654,7 +29811,6 @@
       }
     },
     "Started Bullet Journal" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -29737,7 +29893,6 @@
       }
     },
     "Team stand-up" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -30315,254 +30470,6 @@
         }
       }
     },
-    "Weather" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wetter"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Weather"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tiempo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Météo"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cuaca"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Meteo"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "天気"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "날씨"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clima"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "สภาพอากาศ"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thời tiết"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "天气"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "天氣"
-          }
-        }
-      }
-    },
-    "Wellness" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wellness"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wellness"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bienestar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bien-être"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kebugaran"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Benessere"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ウェルネス"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "웰니스"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bem-estar"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "สุขภาพและความเป็นอยู่ที่ดี"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sức khỏe"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "健康"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "健康"
-          }
-        }
-      }
-    },
-    "Work" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arbeit"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Work"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trabajo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Travail"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pekerjaan"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lavoro"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "仕事"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "업무"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trabalho"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "งาน"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Công việc"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "工作"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "工作"
-          }
-        }
-      }
-    },
     "wallpaper.guide.shortcutsApp" : {
       "comment" : "Explains which app applies the calendar image to the Lock Screen.",
       "localizations" : {
@@ -30895,8 +30802,253 @@
         }
       }
     },
+    "Weather" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetter"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weather"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiempo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Météo"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuaca"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meteo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "天気"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "날씨"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clima"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สภาพอากาศ"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thời tiết"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "天气"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "天氣"
+          }
+        }
+      }
+    },
+    "Wellness" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wellness"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wellness"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bienestar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bien-être"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kebugaran"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benessere"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウェルネス"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "웰니스"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bem-estar"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สุขภาพและความเป็นอยู่ที่ดี"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sức khỏe"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "健康"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "健康"
+          }
+        }
+      }
+    },
+    "Work" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arbeit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Work"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trabajo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Travail"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pekerjaan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lavoro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仕事"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업무"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trabalho"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "งาน"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Công việc"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "工作"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "工作"
+          }
+        }
+      }
+    },
     "Yoga class" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -31559,6 +31711,170 @@
         }
       }
     },
+    "アプリテーマ・アイコン変更を解放" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-Designs und -Symbole freischalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock app themes and icons"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desbloquear temas e iconos de la app"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Débloquer les thèmes et icônes de l’app"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka akses untuk mengubah tema dan ikon aplikasi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sblocca temi e icone dell’app"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリテーマ・アイコン変更を解放"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱 테마 및 아이콘 변경 잠금 해제"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desbloquear temas e ícones do app"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ปลดล็อกการเปลี่ยนธีมและไอคอนแอป"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở khóa tùy chỉnh giao diện và biểu tượng ứng dụng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解锁 App 主题和图标自定义"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解鎖 App 主題與圖像自訂功能"
+          }
+        }
+      }
+    },
+    "アプリのテーマやアイコンを変更するには、プレミアムプランが必要です。" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Premium kannst du das App-Design oder das App-Symbol ändern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changing the app theme or icon requires Premium."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Necesitas Premium para cambiar el tema o el icono de la app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premium vous permet de changer le thème ou l’icône de l’app."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perlu Premium untuk mengubah tema atau ikon aplikasi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per cambiare il tema o l’icona dell’app serve Premium."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリのテーマやアイコンを変更するには、プレミアムプランが必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱 테마나 아이콘을 변경하려면 프리미엄이 필요합니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você precisa do Premium para mudar o tema ou o ícone do app."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ต้องใช้พรีเมียมเพื่อเปลี่ยนธีมหรือไอคอนแอป"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn cần gói Premium để đổi giao diện hoặc biểu tượng ứng dụng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更改 App 主题或图标需要高级版。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更改 App 主題或圖像需要進階版。"
+          }
+        }
+      }
+    },
     "アプリのロックを解除します" : {
       "comment" : "Literal from lifelog/Services/AppLockService.swift",
       "localizations" : {
@@ -31970,170 +32286,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "應用程式設定"
-          }
-        }
-      }
-    },
-    "アプリテーマ・アイコン変更を解放" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App-Designs und -Symbole freischalten"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlock app themes and icons"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desbloquear temas e iconos de la app"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Débloquer les thèmes et icônes de l’app"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buka akses untuk mengubah tema dan ikon aplikasi"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sblocca temi e icone dell’app"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アプリテーマ・アイコン変更を解放"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "앱 테마 및 아이콘 변경 잠금 해제"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desbloquear temas e ícones do app"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ปลดล็อกการเปลี่ยนธีมและไอคอนแอป"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mở khóa tùy chỉnh giao diện và biểu tượng ứng dụng"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "解锁 App 主题和图标自定义"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "解鎖 App 主題與圖像自訂功能"
-          }
-        }
-      }
-    },
-    "アプリのテーマやアイコンを変更するには、プレミアムプランが必要です。" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mit Premium kannst du das App-Design oder das App-Symbol ändern."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Changing the app theme or icon requires Premium."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Necesitas Premium para cambiar el tema o el icono de la app."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Premium vous permet de changer le thème ou l’icône de l’app."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Perlu Premium untuk mengubah tema atau ikon aplikasi."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Per cambiare il tema o l’icona dell’app serve Premium."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アプリのテーマやアイコンを変更するには、プレミアムプランが必要です。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "앱 테마나 아이콘을 변경하려면 프리미엄이 필요합니다."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você precisa do Premium para mudar o tema ou o ícone do app."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ต้องใช้พรีเมียมเพื่อเปลี่ยนธีมหรือไอคอนแอป"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bạn cần gói Premium để đổi giao diện hoặc biểu tượng ứng dụng."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "更改 App 主题或图标需要高级版。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "更改 App 主題或圖像需要進階版。"
           }
         }
       }
@@ -33481,7 +33633,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "countdown"
+            "value" : "Countdowns"
           }
         },
         "es" : {
@@ -35137,7 +35289,6 @@
     },
     "カレンダー整理" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -35731,7 +35882,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "core"
+            "value" : "Core"
           }
         },
         "es" : {
@@ -35755,7 +35906,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sonno principale"
+            "value" : "Sonno leggero"
           }
         },
         "ja" : {
@@ -35767,7 +35918,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "코어"
+            "value" : "코어 수면"
           }
         },
         "pt-BR" : {
@@ -35791,13 +35942,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "核"
+            "value" : "核心睡眠"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "核"
+            "value" : "核心睡眠"
           }
         }
       }
@@ -38627,6 +38778,9 @@
         }
       }
     },
+    "コピーしました" : {
+
+    },
     "これらの休みの設定は削除されます。" : {
       "localizations" : {
         "de" : {
@@ -39119,88 +39273,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "使用條款"
-          }
-        }
-      }
-    },
-    "利用規約（Apple標準EULA）" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nutzungsbedingungen (Apple-Standard-EULA)"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Terms of Use (Apple Standard EULA)"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Condiciones de uso (EULA estándar de Apple)"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conditions d’utilisation (CLUF standard d’Apple)"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ketentuan penggunaan (EULA standar Apple)"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Condizioni d’uso (EULA standard di Apple)"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "利用規約（Apple標準EULA）"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이용 약관(Apple 표준 EULA)"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Termos de uso (EULA padrão da Apple)"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ข้อกำหนดการใช้งาน (EULA มาตรฐานของ Apple)"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Điều khoản sử dụng (EULA tiêu chuẩn của Apple)"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用条款（Apple 标准 EULA）"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用條款（Apple 標準 EULA）"
           }
         }
       }
@@ -39788,6 +39860,88 @@
         }
       }
     },
+    "サブスクリプションを管理" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abo verwalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage Subscriptions"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestionar suscripción"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gérer l’abonnement"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kelola langganan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestisci abbonamento"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サブスクリプションを管理"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구독 관리"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerenciar assinatura"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "จัดการการสมัครรับ"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quản lý gói đăng ký"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "管理订阅"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "管理訂閱"
+          }
+        }
+      }
+    },
     "サプライズで届く手紙" : {
       "comment" : "Literal from lifelog/Views/LetterSharing/InviteSignInFlowView.swift",
       "localizations" : {
@@ -40124,7 +40278,6 @@
     },
     "サンプルスポット %lld" : {
       "comment" : "Simulator-only review map demo fixture in AppDataStore+SimulatorDemo.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -40291,7 +40444,6 @@
     },
     "ジム" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -40786,88 +40938,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "確認捷徑能正常執行後，設定自動更新，無須每次手動操作。"
-          }
-        }
-      }
-    },
-    "サブスクリプションを管理" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abo verwalten"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Manage Subscriptions"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gestionar suscripción"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gérer l’abonnement"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kelola langganan"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gestisci abbonamento"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "サブスクリプションを管理"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "구독 관리"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gerenciar assinatura"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "จัดการการสมัครรับ"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quản lý gói đăng ký"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "管理订阅"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "管理訂閱"
           }
         }
       }
@@ -41622,6 +41692,7 @@
     },
     "スキップ" : {
       "comment" : "Literal from lifelog/Views/InitialPermissionsSetupView.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -43205,7 +43276,6 @@
     },
     "タイムカプセル作成" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -46276,7 +46346,6 @@
     },
     "たっぷり寝たのでエネルギー満タン。新しいアイデアが浮かんだ。" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -46360,7 +46429,6 @@
     },
     "チーム朝会" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -46695,7 +46763,6 @@
     },
     "デザインレビュー" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -46779,7 +46846,6 @@
     },
     "テストデータをクリア" : {
       "comment" : "Literal from lifelog/Views/LetterSharing/LetterSharingView.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -46863,7 +46929,6 @@
     },
     "テスト友達リクエストを追加" : {
       "comment" : "Literal from lifelog/Views/LetterSharing/LetterSharingView.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -46947,7 +47012,6 @@
     },
     "テスト友達を追加" : {
       "comment" : "Literal from lifelog/Views/LetterSharing/LetterSharingView.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -47664,7 +47728,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recurama secreta 🤫"
+            "value" : "Recurso secreto 🤫"
           }
         },
         "th" : {
@@ -48444,6 +48508,7 @@
     },
     "プレミアム" : {
       "comment" : "Literal from lifelog/Views/Settings/PremiumPaywallView.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -48525,84 +48590,84 @@
         }
       }
     },
-    "プレミアムプランを見る" : {
+    "プレミアムが有効です" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Premium-Tarife ansehen"
+            "value" : "Premium ist aktiv"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "View Premium Plans"
+            "value" : "Premium is active"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ver planes Premium"
+            "value" : "Premium está activo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voir les offres Premium"
+            "value" : "Premium est actif"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lihat paket Premium"
+            "value" : "Premium aktif"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vedi i piani Premium"
+            "value" : "Premium è attivo"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "プレミアムプランを見る"
+            "value" : "プレミアムが有効です"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "프리미엄 요금제 보기"
+            "value" : "프리미엄 이용 중"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ver planos Premium"
+            "value" : "O Premium está ativo"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ดูแพ็กเกจพรีเมียม"
+            "value" : "พรีเมียมเปิดใช้งานแล้ว"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Xem các gói Premium"
+            "value" : "Premium đang hoạt động"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "查看高级版方案"
+            "value" : "高级版已启用"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "查看進階版方案"
+            "value" : "已啟用進階版"
           }
         }
       }
@@ -48690,91 +48755,90 @@
         }
       }
     },
-    "プレミアムが有効です" : {
+    "プレミアムプランを見る" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Premium ist aktiv"
+            "value" : "Premium-Tarife ansehen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Premium is active"
+            "value" : "View Premium Plans"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Premium está activo"
+            "value" : "Ver planes Premium"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Premium est actif"
+            "value" : "Voir les offres Premium"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Premium aktif"
+            "value" : "Lihat paket Premium"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Premium è attivo"
+            "value" : "Vedi i piani Premium"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "プレミアムが有効です"
+            "value" : "プレミアムプランを見る"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "프리미엄 이용 중"
+            "value" : "프리미엄 요금제 보기"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Premium está ativo"
+            "value" : "Ver planos Premium"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "พรีเมียมเปิดใช้งานแล้ว"
+            "value" : "ดูแพ็กเกจพรีเมียม"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Premium đang hoạt động"
+            "value" : "Xem các gói Premium"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "高级版已启用"
+            "value" : "查看高级版方案"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已啟用進階版"
+            "value" : "查看進階版方案"
           }
         }
       }
     },
     "プレミアム強制ON" : {
       "comment" : "Literal from lifelog/Views/Settings/SettingsView.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -52937,7 +53001,6 @@
     },
     "メモ整理" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -54350,7 +54413,6 @@
     },
     "ランチ（中華）" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -54434,7 +54496,6 @@
     },
     "ランニングで気分がすっきり。ミーティングも穏やかに進んだ。" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -54601,7 +54662,6 @@
     },
     "リリース時は非表示" : {
       "comment" : "Literal from lifelog/Views/LetterSharing/LetterSharingView.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -55101,6 +55161,9 @@
         }
       }
     },
+    "レポートをコピー" : {
+
+    },
     "レム" : {
       "comment" : "Literal from lifelog/Models/Models.swift",
       "localizations" : {
@@ -55113,7 +55176,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rem"
+            "value" : "REM"
           }
         },
         "es" : {
@@ -55149,7 +55212,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "렘"
+            "value" : "REM 수면"
           }
         },
         "pt-BR" : {
@@ -55161,7 +55224,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "หลับฝัน"
+            "value" : "หลับระยะ REM"
           }
         },
         "vi" : {
@@ -55173,13 +55236,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "雷姆"
+            "value" : "快速动眼睡眠"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "雷姆"
+            "value" : "快速眼動期"
           }
         }
       }
@@ -55851,7 +55914,6 @@
     },
     "ロック画面カレンダー告知を未読に戻す" : {
       "comment" : "Literal from lifelog/Views/Settings/SettingsView.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -55935,7 +55997,6 @@
     },
     "ロック画面カレンダー告知を表示" : {
       "comment" : "Literal from lifelog/Views/Settings/SettingsView.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -62340,7 +62401,6 @@
     },
     "今日の天気" : {
       "comment" : "Literal from lifelog/Views/InitialPermissionsSetupView.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -63089,7 +63149,6 @@
     },
     "仕様確認ミーティング" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -64018,7 +64077,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "physical condition"
+            "value" : "Physical Condition"
           }
         },
         "es" : {
@@ -66084,7 +66143,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "full screen"
+            "value" : "Full Screen"
           }
         },
         "es" : {
@@ -66102,7 +66161,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Layar Penuh"
+            "value" : "Layar penuh"
           }
         },
         "it" : {
@@ -66144,13 +66203,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "全画面"
+            "value" : "全屏"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "全畫面"
+            "value" : "全螢幕"
           }
         }
       }
@@ -67501,7 +67560,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Highest %lld days achieved"
+            "value" : "Best streak: %lld"
           }
         },
         "es" : {
@@ -67574,6 +67633,7 @@
     },
     "最高ストリーク" : {
       "comment" : "Literal from lifelog/Views/Habits/HabitDetailView.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -69243,7 +69303,6 @@
     },
     "写真整理" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -69327,7 +69386,6 @@
     },
     "出張（大阪）" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -69731,6 +69789,7 @@
     },
     "初期設定" : {
       "comment" : "Literal from lifelog/Views/InitialPermissionsSetupView.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -69808,6 +69867,88 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "初始設定"
+          }
+        }
+      }
+    },
+    "利用規約（Apple標準EULA）" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzungsbedingungen (Apple-Standard-EULA)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terms of Use (Apple Standard EULA)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condiciones de uso (EULA estándar de Apple)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conditions d’utilisation (CLUF standard d’Apple)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ketentuan penggunaan (EULA standar Apple)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condizioni d’uso (EULA standard di Apple)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "利用規約（Apple標準EULA）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이용 약관(Apple 표준 EULA)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termos de uso (EULA padrão da Apple)"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ข้อกำหนดการใช้งาน (EULA มาตรฐานของ Apple)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Điều khoản sử dụng (EULA tiêu chuẩn của Apple)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用条款（Apple 标准 EULA）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用條款（Apple 標準 EULA）"
           }
         }
       }
@@ -72388,6 +72529,7 @@
     },
     "同じApple IDで購入済みの場合に利用してください。" : {
       "comment" : "Literal from lifelog/Views/Settings/PremiumPaywallView.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -73720,7 +73862,6 @@
     },
     "在宅で集中できた。コードレビューも褒められた。" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -73897,7 +74038,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "map"
+            "value" : "Map"
           }
         },
         "es" : {
@@ -74312,7 +74453,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "place"
+            "value" : "Location"
           }
         },
         "es" : {
@@ -76873,25 +77014,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Viele"
+            "value" : "Mehr"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "many"
+            "value" : "More"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Muchos"
+            "value" : "Más"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plusieurs"
+            "value" : "Plus"
           }
         },
         "id" : {
@@ -76903,7 +77044,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Molti"
+            "value" : "Più"
           }
         },
         "ja" : {
@@ -76915,19 +77056,19 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "많은"
+            "value" : "많음"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Muitos"
+            "value" : "Mais"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "หลาย"
+            "value" : "มาก"
           }
         },
         "vi" : {
@@ -77196,88 +77337,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "作為訊息發送給親人"
-          }
-        }
-      }
-    },
-    "年額（1年）" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jährlich (1 Jahr)"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yearly (1 year)"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anual (1 año)"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Annuel (1 an)"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tahunan (1 tahun)"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Annuale (1 anno)"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "年額（1年）"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "연간(1년)"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anual (1 ano)"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "รายปี (1 ปี)"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hằng năm (1 năm)"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "按年订阅（1 年）"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "年訂閱（1 年）"
           }
         }
       }
@@ -78033,6 +78092,7 @@
     },
     "好きな壁紙に予定を重ねて、毎日の予定をすぐに確認できるようにしましょう。" : {
       "comment" : "Literal from lifelog/Views/Settings/WallpaperCalendarShortcutInstallGuide.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -79282,7 +79342,6 @@
     },
     "実家へ帰省" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -79869,25 +79928,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "wenige"
+            "value" : "Weniger"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "few"
+            "value" : "Less"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocos"
+            "value" : "Menos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quelques"
+            "value" : "Moins"
           }
         },
         "id" : {
@@ -79899,7 +79958,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pochi"
+            "value" : "Meno"
           }
         },
         "ja" : {
@@ -79911,19 +79970,19 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "약간의"
+            "value" : "적음"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Poucos"
+            "value" : "Menos"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เล็กน้อย"
+            "value" : "น้อย"
           }
         },
         "vi" : {
@@ -80777,6 +80836,88 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "工作日"
+          }
+        }
+      }
+    },
+    "年額（1年）" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jährlich (1 Jahr)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yearly (1 year)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anual (1 año)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuel (1 an)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tahunan (1 tahun)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuale (1 anno)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "年額（1年）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연간(1년)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anual (1 ano)"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รายปี (1 ปี)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hằng năm (1 năm)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按年订阅（1 年）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "年訂閱（1 年）"
           }
         }
       }
@@ -81707,7 +81848,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "emotion tag"
+            "value" : "Emotion Tags"
           }
         },
         "es" : {
@@ -82280,7 +82421,6 @@
     },
     "手紙が届いたときの通知" : {
       "comment" : "Literal from lifelog/Views/InitialPermissionsSetupView.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -84364,7 +84504,6 @@
     },
     "招待リンク受信をテスト" : {
       "comment" : "Literal from lifelog/Views/LetterSharing/LetterSharingView.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -84802,7 +84941,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rétrospective"
+            "value" : "Historique"
           }
         },
         "id" : {
@@ -84832,7 +84971,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Retrospectiva"
+            "value" : "Histórico"
           }
         },
         "th" : {
@@ -85113,7 +85252,6 @@
     },
     "振り返りと日記" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -85623,7 +85761,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "write a new letter"
+            "value" : "Write a Letter"
           }
         },
         "es" : {
@@ -86862,7 +87000,6 @@
     },
     "日帰り旅行" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -87112,7 +87249,6 @@
     },
     "日本 (JP)" : {
       "comment" : "Literal from lifelog/Views/Settings/SettingsView.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -87527,6 +87663,88 @@
         }
       }
     },
+    "日記に新しく動画を添付するには、プレミアムプランが必要です。" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Premium kannst du neue Videos an Tagebucheinträge anhängen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adding new videos to your diary requires Premium."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Necesitas Premium para adjuntar nuevos vídeos al diario."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premium vous permet de joindre de nouvelles vidéos à votre journal."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perlu Premium untuk melampirkan video baru ke jurnal."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per allegare nuovi video al diario serve Premium."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日記に新しく動画を添付するには、プレミアムプランが必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일기에 새 동영상을 첨부하려면 프리미엄이 필요합니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você precisa do Premium para anexar novos vídeos ao diário."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ต้องใช้พรีเมียมเพื่อแนบวิดีโอใหม่ในไดอารี"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn cần gói Premium để đính kèm video mới vào nhật ký."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在日记中添加新视频需要高级版。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在日記中加入新影片需要進階版。"
+          }
+        }
+      }
+    },
     "日記の写真" : {
       "comment" : "Literal from lifelog/Views/Diary/DiaryEditorView.swift",
       "extractionState" : "stale",
@@ -87691,6 +87909,88 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "將顯示日記照片和心情"
+          }
+        }
+      }
+    },
+    "日記の動画添付を解放" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Videoanhänge im Tagebuch freischalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock video attachments for your diary"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desbloquear la opción de adjuntar vídeos al diario"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Débloquer l’ajout de vidéos au journal"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka akses untuk melampirkan video ke jurnal"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sblocca la possibilità di allegare video al diario"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日記の動画添付を解放"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일기 동영상 첨부 기능 잠금 해제"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desbloquear a opção de anexar vídeos ao diário"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ปลดล็อกการแนบวิดีโอในไดอารี"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở khóa tính năng đính kèm video vào nhật ký"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解锁在日记中添加视频的功能"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解鎖在日記中加入影片的功能"
           }
         }
       }
@@ -88777,170 +89077,6 @@
         }
       }
     },
-    "日記の動画添付を解放" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Videoanhänge im Tagebuch freischalten"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlock video attachments for your diary"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desbloquear la opción de adjuntar vídeos al diario"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Débloquer l’ajout de vidéos au journal"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buka akses untuk melampirkan video ke jurnal"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sblocca la possibilità di allegare video al diario"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "日記の動画添付を解放"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "일기 동영상 첨부 기능 잠금 해제"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desbloquear a opção de anexar vídeos ao diário"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ปลดล็อกการแนบวิดีโอในไดอารี"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mở khóa tính năng đính kèm video vào nhật ký"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "解锁在日记中添加视频的功能"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "解鎖在日記中加入影片的功能"
-          }
-        }
-      }
-    },
-    "日記に新しく動画を添付するには、プレミアムプランが必要です。" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mit Premium kannst du neue Videos an Tagebucheinträge anhängen."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adding new videos to your diary requires Premium."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Necesitas Premium para adjuntar nuevos vídeos al diario."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Premium vous permet de joindre de nouvelles vidéos à votre journal."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Perlu Premium untuk melampirkan video baru ke jurnal."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Per allegare nuovi video al diario serve Premium."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "日記に新しく動画を添付するには、プレミアムプランが必要です。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "일기에 새 동영상을 첨부하려면 프리미엄이 필요합니다."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você precisa do Premium para anexar novos vídeos ao diário."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ต้องใช้พรีเมียมเพื่อแนบวิดีโอใหม่ในไดอารี"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bạn cần gói Premium để đính kèm video mới vào nhật ký."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在日记中添加新视频需要高级版。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在日記中加入新影片需要進階版。"
-          }
-        }
-      }
-    },
     "日記本文は非表示です。" : {
       "comment" : "Literal from lifelog/Views/Journal/ReviewDetailPanel.swift",
       "localizations" : {
@@ -89368,7 +89504,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "time"
+            "value" : "Time"
           }
         },
         "es" : {
@@ -89422,7 +89558,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thời gian"
+            "value" : "Giờ"
           }
         },
         "zh-Hans" : {
@@ -89617,7 +89753,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "sunny"
+            "value" : "Sunny"
           }
         },
         "es" : {
@@ -90356,88 +90492,6 @@
         }
       }
     },
-    "月額（1か月）" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Monatlich (1 Monat)"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Monthly (1 month)"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mensual (1 mes)"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mensuel (1 mois)"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bulanan (1 bulan)"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mensile (1 mese)"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "月額（1か月）"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "월간(1개월)"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mensal (1 mês)"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "รายเดือน (1 เดือน)"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hằng tháng (1 tháng)"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "按月订阅（1 个月）"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "月訂閱（1 個月）"
-          }
-        }
-      }
-    },
     "月ごとの日平均" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -90523,7 +90577,6 @@
     },
     "月次レビュー" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -90601,6 +90654,88 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "每月回顧"
+          }
+        }
+      }
+    },
+    "月額（1か月）" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monatlich (1 Monat)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monthly (1 month)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensual (1 mes)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensuel (1 mois)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulanan (1 bulan)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensile (1 mese)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "月額（1か月）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "월간(1개월)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensal (1 mês)"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รายเดือน (1 เดือน)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hằng tháng (1 tháng)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按月订阅（1 个月）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "月訂閱（1 個月）"
           }
         }
       }
@@ -90771,7 +90906,6 @@
     },
     "朝の散歩" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -92612,7 +92746,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Body text"
+            "value" : "Entry"
           }
         },
         "es" : {
@@ -93935,6 +94069,7 @@
     },
     "次は7日！" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+Habits.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -94018,6 +94153,7 @@
     },
     "次は14日！" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+Habits.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -94101,6 +94237,7 @@
     },
     "次は21日！" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+Habits.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -94184,6 +94321,7 @@
     },
     "次は30日！" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+Habits.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -94267,6 +94405,7 @@
     },
     "次は50日！" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+Habits.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -94350,6 +94489,7 @@
     },
     "次は100日！" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+Habits.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -94433,6 +94573,7 @@
     },
     "次は200日！" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+Habits.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -94516,6 +94657,7 @@
     },
     "次は365日！" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+Habits.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -95268,7 +95410,6 @@
     },
     "歯科検診" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -95696,7 +95837,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "every day"
+            "value" : "Every day"
           }
         },
         "es" : {
@@ -96765,6 +96906,7 @@
     },
     "海外版の無料プランではカウントダウンは%lld件までです。プレミアムで無制限になります。" : {
       "comment" : "Monetization countdown limit",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "variations" : {
@@ -96920,6 +97062,7 @@
     },
     "海外版の無料プランでは習慣は%lld件までです。プレミアムで無制限になります。" : {
       "comment" : "Monetization habit limit",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "variations" : {
@@ -97075,6 +97218,7 @@
     },
     "海外版プレミアム" : {
       "comment" : "Literal from lifelog/Views/Settings/PremiumPaywallView.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -97168,7 +97312,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "deep"
+            "value" : "Deep"
           }
         },
         "es" : {
@@ -97204,7 +97348,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "깊은"
+            "value" : "깊은 수면"
           }
         },
         "pt-BR" : {
@@ -97228,13 +97372,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "深的"
+            "value" : "深度睡眠"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "深的"
+            "value" : "深睡"
           }
         }
       }
@@ -98072,160 +98216,6 @@
         }
       }
     },
-    "無料プランでは習慣は%lld件までです。プレミアムで無制限になります。" : {
-      "localizations" : {
-        "de" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Im kostenlosen Tarif kannst du %lld Gewohnheit anlegen. Mit Premium gibt es kein Limit."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Im kostenlosen Tarif kannst du bis zu %lld Gewohnheiten anlegen. Mit Premium gibt es kein Limit."
-                }
-              }
-            }
-          }
-        },
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "The free plan allows %lld habit. Upgrade to Premium for unlimited habits."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "The free plan allows up to %lld habits. Upgrade to Premium for unlimited habits."
-                }
-              }
-            }
-          }
-        },
-        "es" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "El plan gratuito admite %lld hábito. Con Premium puedes añadir tantos como quieras."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "El plan gratuito admite hasta %lld hábitos. Con Premium puedes añadir tantos como quieras."
-                }
-              }
-            }
-          }
-        },
-        "fr" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "L’offre gratuite permet d’ajouter %lld habitude. Avec Premium, leur nombre est illimité."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "L’offre gratuite permet d’ajouter jusqu’à %lld habitudes. Avec Premium, leur nombre est illimité."
-                }
-              }
-            }
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paket gratis mendukung hingga %lld kebiasaan. Dengan Premium, jumlahnya tidak terbatas."
-          }
-        },
-        "it" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Il piano gratuito consente di aggiungere %lld abitudine. Con Premium puoi aggiungerne quante ne vuoi."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Il piano gratuito consente di aggiungere fino a %lld abitudini. Con Premium puoi aggiungerne quante ne vuoi."
-                }
-              }
-            }
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無料プランでは習慣は%lld件までです。プレミアムで無制限になります。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "무료 요금제에서는 습관을 최대 %lld개까지 추가할 수 있습니다. 프리미엄에서는 개수 제한이 없습니다."
-          }
-        },
-        "pt-BR" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "O plano gratuito permite adicionar %lld hábito. Com o Premium, não há limite."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "O plano gratuito permite adicionar até %lld hábitos. Com o Premium, não há limite."
-                }
-              }
-            }
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "แพ็กเกจฟรีเพิ่มนิสัยได้สูงสุด %lld รายการ อัปเกรดเป็นพรีเมียมเพื่อเพิ่มได้ไม่จำกัด"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gói miễn phí cho phép thêm tối đa %lld thói quen. Nâng cấp lên Premium để thêm không giới hạn."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "免费方案最多可添加 %lld 个习惯。升级到高级版即可不限数量。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "免費方案最多可新增 %lld 個習慣。升級至進階版即可不限數量。"
-          }
-        }
-      }
-    },
     "無料プランではカウントダウンは%lld件までです。プレミアムで無制限になります。" : {
       "localizations" : {
         "de" : {
@@ -98376,6 +98366,160 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "免費方案最多可新增 %lld 個倒數計時。升級至進階版即可不限數量。"
+          }
+        }
+      }
+    },
+    "無料プランでは習慣は%lld件までです。プレミアムで無制限になります。" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Im kostenlosen Tarif kannst du %lld Gewohnheit anlegen. Mit Premium gibt es kein Limit."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Im kostenlosen Tarif kannst du bis zu %lld Gewohnheiten anlegen. Mit Premium gibt es kein Limit."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "The free plan allows %lld habit. Upgrade to Premium for unlimited habits."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "The free plan allows up to %lld habits. Upgrade to Premium for unlimited habits."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "El plan gratuito admite %lld hábito. Con Premium puedes añadir tantos como quieras."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "El plan gratuito admite hasta %lld hábitos. Con Premium puedes añadir tantos como quieras."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "L’offre gratuite permet d’ajouter %lld habitude. Avec Premium, leur nombre est illimité."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "L’offre gratuite permet d’ajouter jusqu’à %lld habitudes. Avec Premium, leur nombre est illimité."
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paket gratis mendukung hingga %lld kebiasaan. Dengan Premium, jumlahnya tidak terbatas."
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Il piano gratuito consente di aggiungere %lld abitudine. Con Premium puoi aggiungerne quante ne vuoi."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Il piano gratuito consente di aggiungere fino a %lld abitudini. Con Premium puoi aggiungerne quante ne vuoi."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無料プランでは習慣は%lld件までです。プレミアムで無制限になります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무료 요금제에서는 습관을 최대 %lld개까지 추가할 수 있습니다. 프리미엄에서는 개수 제한이 없습니다."
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "O plano gratuito permite adicionar %lld hábito. Com o Premium, não há limite."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "O plano gratuito permite adicionar até %lld hábitos. Com o Premium, não há limite."
+                }
+              }
+            }
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แพ็กเกจฟรีเพิ่มนิสัยได้สูงสุด %lld รายการ อัปเกรดเป็นพรีเมียมเพื่อเพิ่มได้ไม่จำกัด"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gói miễn phí cho phép thêm tối đa %lld thói quen. Nâng cấp lên Premium để thêm không giới hạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免费方案最多可添加 %lld 个习惯。升级到高级版即可不限数量。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免費方案最多可新增 %lld 個習慣。升級至進階版即可不限數量。"
           }
         }
       }
@@ -100214,7 +100358,6 @@
     },
     "睡眠不足で少しぼんやり。夜は早めに休む予定。" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -101050,7 +101193,6 @@
     },
     "移動が多くて歩き疲れたけれど、夕方のコーヒーで復活。" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -101549,7 +101691,6 @@
     },
     "米国 (US)" : {
       "comment" : "Literal from lifelog/Views/Settings/SettingsView.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -102719,7 +102860,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Narrow down"
+            "value" : "Filter"
           }
         },
         "es" : {
@@ -104291,7 +104432,6 @@
     },
     "美容院" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -104458,7 +104598,6 @@
     },
     "翌月の計画づくり" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -104875,7 +105014,6 @@
     },
     "習慣チェック" : {
       "comment" : "Literal from lifelog/Views/Today/TodayView.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -104959,6 +105097,7 @@
     },
     "習慣とカウントダウン" : {
       "comment" : "Literal from lifelog/Views/Habits/HabitsCountdownView.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -104969,7 +105108,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "habits and countdowns"
+            "value" : "Habits & Countdowns"
           }
         },
         "es" : {
@@ -105206,8 +105345,91 @@
         }
       }
     },
+    "習慣の草ヒートマップを解放" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heatmap für Gewohnheiten freischalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock habit heatmap"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desbloquear el mapa de calor de hábitos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Débloquer la carte d’activité des habitudes"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka akses ke peta panas kebiasaan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sblocca la mappa di calore delle abitudini"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "習慣の草ヒートマップを解放"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "습관 히트맵 잠금 해제"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desbloquear o mapa de calor de hábitos"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ปลดล็อกฮีตแมปแสดงการทำนิสัย"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở khóa bản đồ nhiệt thói quen"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解锁习惯热力图"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解鎖習慣熱圖"
+          }
+        }
+      }
+    },
     "習慣の草表示、振り返り地図、手紙機能、ロック画面カレンダー、ウィジェット、登録上限の解除が使えるようになります。" : {
       "comment" : "Literal from lifelog/Views/Settings/PremiumPaywallView.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -105374,88 +105596,7 @@
     },
     "習慣の草表示を解放" : {
       "comment" : "Literal from lifelog/Views/Settings/PremiumPaywallView.swift",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Heatmap für Gewohnheiten freischalten"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlock habit heatmap"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desbloquear el mapa de calor de hábitos"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Débloquer la carte d’activité des habitudes"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buka akses ke peta panas kebiasaan"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sblocca la mappa di calore delle abitudini"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "習慣の草ヒートマップを解放"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "습관 히트맵 잠금 해제"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desbloquear o mapa de calor de hábitos"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ปลดล็อกฮีตแมปแสดงการทำนิสัย"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mở khóa bản đồ nhiệt thói quen"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "解锁习惯热力图"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "解鎖習慣熱圖"
-          }
-        }
-      }
-    },
-    "習慣の草ヒートマップを解放" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -106873,7 +107014,6 @@
     },
     "自分自身にテスト手紙を送る" : {
       "comment" : "Literal from lifelog/Views/LetterSharing/LetterSharingView.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -107041,7 +107181,6 @@
     },
     "自動" : {
       "comment" : "Literal from lifelog/Views/Settings/SettingsView.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -107291,7 +107430,6 @@
     },
     "自宅" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -107708,7 +107846,6 @@
     },
     "英国 (GB)" : {
       "comment" : "Literal from lifelog/Views/Settings/SettingsView.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -107968,7 +108105,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap a row for details. You can change the order by long pressing."
+            "value" : "Tap for details. Touch and hold to reorder."
           }
         },
         "es" : {
@@ -108965,7 +109102,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Awakening"
+            "value" : "Awake"
           }
         },
         "es" : {
@@ -108983,7 +109120,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bangun"
+            "value" : "Terjaga"
           }
         },
         "it" : {
@@ -109025,13 +109162,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "唤醒"
+            "value" : "清醒"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "喚醒"
+            "value" : "清醒"
           }
         }
       }
@@ -109215,7 +109352,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anniversary/Countdown"
+            "value" : "Anniversaries & Countdowns"
           }
         },
         "es" : {
@@ -110214,7 +110351,6 @@
     },
     "訪れた場所やタグを振り返るためのサンプル日記です。" : {
       "comment" : "Simulator-only review map demo fixture in AppDataStore+SimulatorDemo.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -112711,7 +112847,6 @@
     },
     "読書" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -112795,7 +112930,6 @@
     },
     "課金テスト国" : {
       "comment" : "Literal from lifelog/Views/Settings/SettingsView.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -112873,6 +113007,88 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "購買測試商店地區"
+          }
+        }
+      }
+    },
+    "買い切り（1回のみ）" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einmalkauf"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One-time purchase"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compra única"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Achat unique"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pembelian sekali bayar"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acquisto una tantum"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "買い切り（1回のみ）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일회성 구입"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compra única"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ซื้อครั้งเดียว"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mua một lần"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一次性购买"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一次買斷"
           }
         }
       }
@@ -112956,88 +113172,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "購物"
-          }
-        }
-      }
-    },
-    "買い切り（1回のみ）" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Einmalkauf"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "One-time purchase"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compra única"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Achat unique"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pembelian sekali bayar"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Acquisto una tantum"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "買い切り（1回のみ）"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "일회성 구입"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compra única"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ซื้อครั้งเดียว"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mua một lần"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "一次性购买"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "一次買斷"
           }
         }
       }
@@ -113625,6 +113759,7 @@
     },
     "購入は完了しませんでした。" : {
       "comment" : "Literal from lifelog/Views/Settings/PremiumPaywallView.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -114032,88 +114167,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "確認購買後，費用將從你的 Apple 帳號扣款。除非在當期訂閱結束至少 24 小時前取消，否則訂閱將自動續訂。續訂費用會在當期結束前的 24 小時內扣款。購買後可在 App Store 帳號設定中管理或取消訂閱。買斷方案僅收費一次。"
-          }
-        }
-      }
-    },
-    "購入時と同じApple Accountで復元してください。" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verwende zum Wiederherstellen denselben Apple Account wie beim Kauf."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restore purchases using the same Apple Account you used to buy them."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restaura las compras con la misma cuenta de Apple que usaste para comprarlas."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pour restaurer vos achats, utilisez le compte Apple qui a servi à les effectuer."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pulihkan pembelian dengan Akun Apple yang digunakan saat membeli."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ripristina gli acquisti con lo stesso Apple Account usato per effettuarli."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "購入時と同じApple Accountで復元してください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "구입할 때 사용한 Apple 계정으로 복원해 주세요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restaure as compras com a mesma Conta Apple usada na compra."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "กู้คืนรายการซื้อด้วยบัญชี Apple เดียวกับที่ใช้ซื้อ"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dùng Tài khoản Apple đã mua để khôi phục giao dịch."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请使用购买时所用的 Apple 账户恢复购买项目。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請使用購買時所用的 Apple 帳號回復購買項目。"
           }
         }
       }
@@ -114948,6 +115001,88 @@
         }
       }
     },
+    "購入時と同じApple Accountで復元してください。" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwende zum Wiederherstellen denselben Apple Account wie beim Kauf."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore purchases using the same Apple Account you used to buy them."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaura las compras con la misma cuenta de Apple que usaste para comprarlas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour restaurer vos achats, utilisez le compte Apple qui a servi à les effectuer."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulihkan pembelian dengan Akun Apple yang digunakan saat membeli."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripristina gli acquisti con lo stesso Apple Account usato per effettuarli."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購入時と同じApple Accountで復元してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구입할 때 사용한 Apple 계정으로 복원해 주세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaure as compras com a mesma Conta Apple usada na compra."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กู้คืนรายการซื้อด้วยบัญชี Apple เดียวกับที่ใช้ซื้อ"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dùng Tài khoản Apple đã mua để khôi phục giao dịch."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请使用购买时所用的 Apple 账户恢复购买项目。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請使用購買時所用的 Apple 帳號回復購買項目。"
+          }
+        }
+      }
+    },
     "購入済みにする" : {
       "comment" : "Shopping list UI and accessibility.",
       "localizations" : {
@@ -115030,6 +115165,9 @@
           }
         }
       }
+    },
+    "起動時間レポート" : {
+
     },
     "起床" : {
       "extractionState" : "manual",
@@ -115448,6 +115586,7 @@
     },
     "追加したショートカットを一度動かして、壁紙が更新されることを確認します。" : {
       "comment" : "Literal from lifelog/Views/Settings/WallpaperCalendarShortcutInstallGuide.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -118450,6 +118589,7 @@
     },
     "連続達成" : {
       "comment" : "Literal from lifelog/Views/Habits/HabitDetailView.swift",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -118951,7 +119091,6 @@
     },
     "週末モードでのんびり。散歩して深呼吸。" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -119035,7 +119174,6 @@
     },
     "週次ふりかえり" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -121212,7 +121350,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You can change the order by long pressing."
+            "value" : "Touch and hold to reorder."
           }
         },
         "es" : {
@@ -122457,7 +122595,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opening"
+            "value" : "Open"
           }
         },
         "es" : {
@@ -122541,7 +122679,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Possible to open"
+            "value" : "Ready to open"
           }
         },
         "es" : {
@@ -122624,7 +122762,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Waiting for opening"
+            "value" : "Unopened"
           }
         },
         "es" : {
@@ -122872,7 +123010,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opened date: %@"
+            "value" : "Opened on %@"
           }
         },
         "es" : {
@@ -123527,7 +123665,6 @@
     },
     "雨で外に出られず、ストレッチだけ。少し肩が重い。" : {
       "comment" : "Literal from lifelog/Services/AppDataStore+SampleData.swift",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {

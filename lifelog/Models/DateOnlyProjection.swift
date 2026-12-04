@@ -2,7 +2,7 @@ import Foundation
 
 /// Date-only records retain their source-zone civil day while presentation follows
 /// the current calendar. Their original stored dates remain unchanged.
-enum DateOnlyProjection {
+nonisolated enum DateOnlyProjection {
     static func project(_ date: Date, sourceTimeZoneIdentifier: String?, calendar: Calendar = .current) -> Date {
         guard let identifier = sourceTimeZoneIdentifier, let sourceZone = TimeZone(identifier: identifier) else { return date }
         return civilDate(date, from: sourceZone, to: calendar.timeZone) ?? date

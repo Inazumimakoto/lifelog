@@ -40,14 +40,11 @@ final class AnniversaryViewModel: ObservableObject {
 
     private func refresh() {
         let today = Date()
+        let formatter = RelativeDateTimeFormatter()
+        formatter.dateTimeStyle = .named
         rows = store.anniversaries.map { anniversary in
             let relative = anniversary.daysRelative(to: today)
-            let text: String
-            switch relative {
-            case 0: text = "今日"
-            case let days where days > 0: text = "まで\(days)日"
-            default: text = "から\(abs(relative))日"
-            }
+            let text = formatter.localizedString(from: DateComponents(day: relative))
             return Row(anniversary: anniversary, relativeText: text)
         }
     }

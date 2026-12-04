@@ -5,3 +5,4 @@
 "NSHealthShareUsageDescription" = "lifelify อ่านจำนวนก้าว ข้อมูลการนอนหลับ และกิจกรรมจากแอปสุขภาพเพื่อแสดงในสรุปรายวันและกราฟ";
 "NSHealthUpdateUsageDescription" = "lifelify จะไม่เขียนข้อมูลลงในแอปสุขภาพ";
 "NSLocationWhenInUseUsageDescription" = "lifelify ใช้ตำแหน่งของคุณเพื่อแสดงสภาพอากาศในหน้าหลัก และแสดงจุดที่คุณอยู่บนแผนที่เมื่อเพิ่มสถานที่ในไดอารี";
+"NSPhotoLibraryAddUsageDescription" = "อนุญาตให้ lifelify บันทึกการ์ดสรุปปีลงในแอปรูปภาพ";

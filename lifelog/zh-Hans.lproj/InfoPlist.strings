@@ -5,3 +5,4 @@
 "NSHealthShareUsageDescription" = "lifelify 从“健康”读取你的步数、睡眠和活动数据，并在每日记录和图表中显示。";
 "NSHealthUpdateUsageDescription" = "此应用程序不写入医疗保健数据。";
 "NSLocationWhenInUseUsageDescription" = "lifelify 使用你的位置在主页显示当地天气，并在你为日记添加地点时在地图上显示当前位置。";
+"NSPhotoLibraryAddUsageDescription" = "用于将年度回顾卡片保存到「照片」。";

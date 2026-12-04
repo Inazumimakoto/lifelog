@@ -384,14 +384,14 @@ function buildSingleHtml(slide) {
   let visualSection = '';
   if (slide.layout === 'dual-overlap') {
     visualSection = `
-      <div class="device-stage" style="top: 530px; left: -110px;">
+      <div class="device-stage" style="top: 530px; left: -220px;">
         <div class="iphone-frame" style="width: 930px; height: 2016px; border-radius: 126px; padding: 24px;">
           <div class="iphone-screen" style="border-radius: 104px;">
             <img src="${secondaryUri}" />
           </div>
         </div>
       </div>
-      <div class="device-stage" style="top: 1160px; right: -40px; left: auto;">
+      <div class="device-stage" style="top: 1260px; right: 24px; left: auto;">
         <div class="iphone-frame" style="width: 670px; height: 1452px; border-radius: 96px; padding: 20px; box-shadow: 0 54px 120px rgba(15,23,42,0.28), 0 0 0 2.5px rgba(255,255,255,0.75);">
           <div class="iphone-screen" style="border-radius: 78px;">
             <img src="${mainUri}" />

@@ -1,6 +1,6 @@
 import Foundation
 
-enum HealthSummaryMerging {
+nonisolated enum HealthSummaryMerging {
     /// Preserve stored identity and weather when HealthKit refreshes a day.
     /// Equal refreshes can then skip publishing and SwiftData writes (§6).
     static func merge(existing: [HealthSummary], incoming: [HealthSummary]) -> [HealthSummary] {

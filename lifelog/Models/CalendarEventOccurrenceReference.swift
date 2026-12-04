@@ -2,7 +2,7 @@ import Foundation
 import CryptoKit
 
 /// Identity follows the original slot even when this occurrence is moved.
-struct CalendarEventOccurrenceReference: Hashable, Codable {
+nonisolated struct CalendarEventOccurrenceReference: Hashable, Codable, Sendable {
     var seriesID: UUID
     var originalStartDate: Date
 

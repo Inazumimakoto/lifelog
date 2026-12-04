@@ -1,8 +1,8 @@
 # App Store Connect 海外公開チェックリスト
 
-更新日 2026-12-01
+更新日 2026-12-04
 
-対象ロケールは `ja`、`en`、`ko`、`zh-Hans`、`zh-Hant`、`de`、`fr`、`es`、`pt-BR`、`th`、`it`、`vi`、`id` の13言語。
+アプリ本体の対応言語は `ja`、`en`、`ko`、`zh-Hans`、`zh-Hant`、`de`、`fr`、`es`、`pt-BR`、`th`、`it`、`vi`、`id` の13言語。App Store Connect のメタデータは14ロケール。米国ストアでも利用されるスペイン語（メキシコ）の `es-MX` を追加し、アプリ本体は `es-ES` と同じ `es` を使う。
 
 ## 1. リリース前提
 
@@ -16,9 +16,9 @@
 ## 2. App Store Connect 設定
 
 - Paid Apps Agreement、税務、銀行情報が有効か確認する。
-- 上記13言語のアプリ情報とバージョンのローカライズを作成する。App Store Connect で使う `en-US`、`de-DE`、`fr-FR`、`es-ES` などのコードは Apple の [ロケールコード一覧](https://developer.apple.com/documentation/appstoreconnectapi/managing-metadata-in-your-app-by-using-locale-shortcodes) を確認する。
-- `docs/app-store-localization.md` の App metadata を各ロケールに転記する。
-- スクリーンショットを各ロケールで用意する。スクショ文言はアプリ言語に合わせ、ユーザー保存データ由来の日本語を混ぜない。
+- 上記14ロケールのアプリ情報とバージョンのローカライズを作成する。App Store Connect で使う `en-US`、`de-DE`、`fr-FR`、`es-ES` などのコードは Apple の [ロケールコード一覧](https://developer.apple.com/documentation/appstoreconnectapi/managing-metadata-in-your-app-by-using-locale-shortcodes) を確認する。
+- `docs/app-store-localization.md` の App metadata を各ロケールに転記する。米国向けの `es-MX` にはメキシコ向けのスペイン語原稿と、現地語・英語を組み合わせた専用 Keywords を使う。英語の語は `en-US` と重複しないことを確認する。
+- アプリの13言語のスクリーンショットを用意し、追加の `es-MX` 商品ページにもスペイン語画像が表示されることを確認する。スクショ文言はアプリ言語に合わせ、ユーザー保存データ由来の日本語を混ぜない。
 - Support URL / Privacy URL は `docs/lifelog-support.md` の公開先にする。
 - Privacy Nutrition Label を更新する:
   - HealthKit: 読み取りのみ、第三者提供なし。
@@ -34,7 +34,7 @@
   - `com.inazumimakoto.lifelify.premium.monthly`
   - `com.inazumimakoto.lifelify.premium.yearly`
   - `com.inazumimakoto.lifelify.premium.lifetime`
-- サブスクリプショングループの表示名と、3商品の表示名・説明を `docs/app-store-localization.md` から13言語分入力する。
+- サブスクリプショングループの表示名と、3商品の表示名・説明を `docs/app-store-localization.md` から `es-MX` を含む14ロケール分入力する。
 - Availability:
   - Japan: すべて販売不可。
   - Japan 以外: 販売可。
@@ -47,9 +47,14 @@
 ### `asc` CLI
 
 1. `asc auth status --validate` で認証を確認する。`asc apps list --bundle-id com.inazumimakoto.lifelog` で対象を確認する。
-2. `asc metadata pull --app "$APP_ID" --version "$APP_VERSION" --dir "$METADATA_DIR"` で現行値を取得する。13言語の変更を反映したら、同じ引数で `asc metadata plan` を実行する。計画全体が意図どおりなら `asc metadata approve --all` で承認し、`asc metadata apply --app "$APP_ID" --version "$APP_VERSION" --dir "$METADATA_DIR" --review-dir .asc/metadata/review --confirm` で適用する。
+2. `asc metadata pull --app "$APP_ID" --version "$APP_VERSION" --dir "$METADATA_DIR"` で現行値を取得する。14ロケールの変更を反映し、`asc metadata validate --dir "$METADATA_DIR" --version "$APP_VERSION"` でローカル検証する。同じ取得対象で `asc metadata plan` を実行する。計画全体が意図どおりなら `asc metadata approve --all` で承認し、`asc metadata apply --app "$APP_ID" --version "$APP_VERSION" --dir "$METADATA_DIR" --review-dir .asc/metadata/review --confirm` で適用する。
 3. `asc subscriptions groups list --app "$APP_ID"`、`asc subscriptions list --group-id "$GROUP_ID"`、`asc iap list --app "$APP_ID"` で既存の商品を照合する。サブスクリプションと買い切りの価格・販売地域は `asc subscriptions pricing plan-availability show`、`asc iap pricing availability view` および各 `pricing summary` で確認する。
 4. `asc subscriptions groups versions localizations`、`asc subscriptions versions localizations`、`asc iap versions localizations` で該当するバージョンの翻訳を管理する。インポート時は `--dry-run` で差分を確認し、適用後は `list` で結果を確認する。
+
+### Keywords がバイト数で拒否された場合
+
+- 原稿はカンマを含めて100文字以内。日本語の公開版では99文字・257 UTF-8バイトで、末尾の「バレットジャーナル」まで検索で確認済み。手元の `asc 7.4.0` のオフライン検証はこの原稿を受理し、101文字の場合はエラーを返した。Apple の資料には文字数とバイト数の両方の記載がある。[商品ページのガイド](https://developer.apple.com/app-store/product-page/)・[フィールド仕様](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/)
+- CLI でバイト数エラーが出たロケールは、App Store Connect の Web 画面で全文を保存し、開き直して末尾まで照合する。Web でも拒否された場合は、先頭の優先語を残し、末尾からカンマと語を一組ずつ除いて100 UTF-8バイト以内にする。保存できた値を記録し、次回の計画はその値を基準に確認する。
 
 ## 4. Build / Test
 
@@ -121,8 +126,8 @@
 
 ## 7. 提出直前
 
-- App Store のスクリーンショットとメタデータが13言語で揃っている。
-- サブスクリプショングループと IAP 商品が13言語でローカライズ済み。
+- App Store の14ロケールでメタデータとスクリーンショットの表示を確認した。
+- サブスクリプショングループと IAP 商品が14ロケールでローカライズ済み。
 - Support / Privacy URL が公開 URL でアクセスできる。
 - Firebase Functions を本番へ deploy するタイミングを決める。
 - Push notification capability、Associated Domains、App Groups、Keychain / Sign in with Apple entitlement を確認する。
@@ -134,6 +139,7 @@
 ## 8. リリース後モニタリング
 
 - 1日目: crash、purchase failure、restore failure、FCM notification failure。
+- 7日目: 米国ストアで `en-US`・`es-MX` 固有語による検索結果を確認し、日本では「日記 習慣」「習慣 草」の順位を更新前と比較する。
 - 7日目: locale 別 retention、paywall conversion、review sentiment。
 - 14日目: 月額 / 年額 / 買い切り比率、無料上限到達率。
 - 30日目: 解約傾向、地域別CVR、スクショ/metadataの改善候補。

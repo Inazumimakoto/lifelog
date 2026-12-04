@@ -3,33 +3,36 @@ import HealthKit
 
 extension HealthKitManager {
     /// §4.8: Read the actual ring totals and goals for each historical day.
-    func fetchFitnessData(from start: Date, to endExclusive: Date) async -> [HealthSummary] {
+    func fetchFitnessData(from start: Date, to endExclusive: Date, calendar displayCalendar: Calendar = .current) async -> [HealthSummary] {
         // Activity-summary predicates require Gregorian date components, even
         // when the user's preferred calendar is Japanese or Buddhist.
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = .current
-        guard let lastDay = calendar.date(byAdding: .day, value: -1, to: endExclusive) else { return [] }
+        var gregorian = Calendar(identifier: .gregorian)
+        gregorian.timeZone = displayCalendar.timeZone
+        let calendar = gregorian
+        guard let lastDay = calendar.dateInterval(of: .day, for: endExclusive.addingTimeInterval(-1))?.start else { return [] }
         let components: Set<Calendar.Component> = [.calendar, .timeZone, .era, .year, .month, .day]
-        let predicate = HKQuery.predicate(
-            forActivitySummariesBetweenStart: calendar.dateComponents(components, from: start),
-            end: calendar.dateComponents(components, from: lastDay)
-        )
-        let activities: [HKActivitySummary] = await withCheckedContinuation { continuation in
-            let query = HKActivitySummaryQuery(predicate: predicate) { _, results, error in
-                guard error == nil else {
-                    continuation.resume(returning: [])
+        return await runQuery(fallback: []) { complete in
+            let predicate = HKQuery.predicate(
+                forActivitySummariesBetweenStart: calendar.dateComponents(components, from: start),
+                end: calendar.dateComponents(components, from: lastDay)
+            )
+            return HKActivitySummaryQuery(predicate: predicate) { _, results, error in
+                guard let results, error == nil else {
+                    complete([])
                     return
                 }
-                continuation.resume(returning: results ?? [])
+                let summaries = results.compactMap { activity -> HealthSummary? in
+                    guard let summary = FitnessSummaryMapping.summary(from: activity, calendar: calendar),
+                          summary.date >= start, summary.date < endExclusive else { return nil }
+                    return summary
+                }
+                complete(summaries)
             }
-            healthStore.execute(query)
         }
-        return activities.compactMap { FitnessSummaryMapping.summary(from: $0, calendar: calendar) }
-            .filter { $0.date >= start && $0.date < endExclusive }
     }
 }
 
-enum FitnessSummaryMapping {
+nonisolated enum FitnessSummaryMapping {
     static func summary(from activity: HKActivitySummary, calendar: Calendar) -> HealthSummary? {
         guard let date = calendar.date(from: activity.dateComponents(for: calendar)) else { return nil }
         return summary(from: activity, on: calendar.startOfDay(for: date))

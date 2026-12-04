@@ -1,8 +1,8 @@
 import Foundation
 
 /// Local recurring schedules. See docs/requirements.md §4.2.
-struct EventRecurrenceRule: Hashable, Codable {
-    enum Frequency: String, CaseIterable, Codable {
+nonisolated struct EventRecurrenceRule: Hashable, Codable, Sendable {
+    enum Frequency: String, CaseIterable, Codable, Sendable {
         case daily
         case weekly
     }

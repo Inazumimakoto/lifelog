@@ -10,7 +10,7 @@ import SwiftUI
 import Combine
 
 /// 感情タグを表すモデル
-struct EmotionTag: Identifiable, Codable, Hashable {
+nonisolated struct EmotionTag: Identifiable, Codable, Hashable, Sendable {
     let id: UUID
     var emoji: String
     var name: String
@@ -23,11 +23,11 @@ struct EmotionTag: Identifiable, Codable, Hashable {
         self.moodRange = moodRange
     }
     
-    var displayText: String {
+    @MainActor var displayText: String {
         "\(emoji)\(localizedName)"
     }
 
-    var localizedName: String {
+    @MainActor var localizedName: String {
         BuiltInDisplayName.emotionTag(name)
     }
     

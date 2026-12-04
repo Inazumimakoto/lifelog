@@ -5,3 +5,4 @@
 "NSHealthShareUsageDescription" = "lifelify lee tus pasos y tus datos de sueño y actividad de Salud para mostrar resúmenes diarios y gráficos.";
 "NSHealthUpdateUsageDescription" = "lifelify no escribe datos en Salud.";
 "NSLocationWhenInUseUsageDescription" = "lifelify usa tu ubicación para mostrar el tiempo en Inicio y situarte en el mapa cuando añades un lugar al diario.";
+"NSPhotoLibraryAddUsageDescription" = "Permite que lifelify guarde tu tarjeta del año en Fotos.";

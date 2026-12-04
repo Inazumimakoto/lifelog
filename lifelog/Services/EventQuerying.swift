@@ -14,7 +14,7 @@
 
 import Foundation
 
-enum EventQuerying {
+nonisolated enum EventQuerying {
 
     // MARK: - UserDefaults Keys
 

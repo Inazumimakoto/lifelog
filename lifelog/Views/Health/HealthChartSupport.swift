@@ -23,7 +23,8 @@ enum HealthChartMeasure: String, CaseIterable, Identifiable {
     var unit: String {
         switch self {
         case .steps: return String(localized: "歩")
-        case .sleep, .stand: return String(localized: "時間")
+        case .sleep, .stand:
+            return String(localized: "health.unit.hours", defaultValue: "時間", comment: "Unit following a numeric duration in hours.")
         case .mood, .condition: return "1–5"
         case .activeEnergy: return "kcal"
         case .moveMinutes, .exercise: return String(localized: "分")

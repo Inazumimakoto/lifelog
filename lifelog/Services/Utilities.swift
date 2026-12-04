@@ -182,11 +182,12 @@ extension Date {
         DateFormatter.numericYear.string(from: self)
     }
 
-    /// MM/DD(曜日) 形式
+    /// Date heading with an abbreviated weekday, preserving Japan's compact style.
     var monthDayWeekdayString: String {
-        let dateStr = DateFormatter.japaneseMonthDay.string(from: self)
-        let weekday = DateFormatter.japaneseWeekdayNarrow.string(from: self)
-        return "\(dateStr)(\(weekday))"
+        if AppLocaleProvider.locale.language.languageCode == .japanese {
+            return slashMonthDayWeekdayString
+        }
+        return formatted(.dateTime.month(.abbreviated).day().weekday(.abbreviated))
     }
 }
 

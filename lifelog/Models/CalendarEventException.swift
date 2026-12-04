@@ -1,7 +1,7 @@
 import Foundation
 
 /// A missing replacement skips one slot; a replacement changes only that slot.
-struct CalendarEventException: Identifiable, Hashable, Codable {
+nonisolated struct CalendarEventException: Identifiable, Hashable, Codable, Sendable {
     var id: UUID
     var seriesID: UUID
     var originalStartDate: Date

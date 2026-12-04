@@ -14,12 +14,12 @@
     },
     "slide2": {
       "id": "02-review-calendar",
-      "title": "Kenang bulan ini lewat\nfoto dan suasana hati",
+      "title": "Kilas balik sebulan\nlewat foto dan suasana hati",
       "capture": "01-review-calendar.png"
     },
     "slide3": {
       "id": "03-lockscreen-and-today",
-      "title": "Lihat jadwal di\nLayar Terkunci",
+      "title": "Lihat jadwal di\nlayar terkunci",
       "lockscreenCapture": "03-wallpaper-lockscreen.png",
       "todayCapture": "02-today.png"
     }
@@ -42,7 +42,7 @@
     },
     {
       "id": "06-habits-grass",
-      "title": "Lihat pola kebiasaan\ndi petak berwarna",
+      "title": "Lacak kebiasaan\ndalam peta aktivitas",
       "theme": "mint",
       "layout": "hero-with-widget",
       "capture": "06-habits.png",

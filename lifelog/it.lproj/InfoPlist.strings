@@ -5,3 +5,4 @@
 "NSHealthShareUsageDescription" = "lifelify legge i passi e i dati sul sonno e sull’attività dall’app Salute per mostrarli nei riepiloghi giornalieri e nei grafici.";
 "NSHealthUpdateUsageDescription" = "lifelify non scrive dati nell’app Salute.";
 "NSLocationWhenInUseUsageDescription" = "lifelify usa la tua posizione per mostrare il meteo nella schermata iniziale e indicare dove ti trovi sulla mappa quando aggiungi un luogo al diario.";
+"NSPhotoLibraryAddUsageDescription" = "Consenti a lifelify di salvare la scheda del tuo anno in Foto.";

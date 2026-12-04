@@ -42,7 +42,7 @@
     },
     {
       "id": "06-habits-grass",
-      "title": "Deine Gewohnheiten\nals farbige Jahreskarte",
+      "title": "Deine Gewohnheiten\nim Jahresüberblick",
       "theme": "mint",
       "layout": "hero-with-widget",
       "capture": "06-habits.png",
